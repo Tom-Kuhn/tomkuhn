@@ -1,7 +1,7 @@
 # =============================================================================
 # Selected Impact & Architectural Case Studies
 # Derived strictly from verified achievements in _data/profile.yml.
-# Used as single source of truth across /work/, homepage preview, and /search/.
+# Single source of truth across /work/, homepage preview, and /search/.
 # =============================================================================
 
 - id: ai-counsellor-platform
@@ -12,29 +12,32 @@
   period: "2022 — present"
   domain: "AI Platform Architecture"
   schematic: "ai-platform"
-  schematic_caption: "FIG. 01 — LLM servicing workflow with enterprise compliance guardrails."
+  schematic_caption: "System boundary separating counsellor servicing workflows, compliance guardrails, LLM orchestration, and core enterprise APIs."
   summary: >-
-    Defined the engineering and architectural direction for one of American Express'
-    earliest AI-enabled operational platforms, bringing LLM-driven workflow assistance
-    into globally distributed servicing operations.
+    Engineering and architectural direction for one of American Express' earliest
+    globally deployed LLM-driven operational platforms under strict reliability and
+    compliance constraints.
   challenge: >-
     Travel counsellors operate across distributed global servicing centres under strict
     enterprise reliability, privacy, and regulatory compliance requirements. Introducing
-    large language model assistance required aligning multiple engineering teams and
-    leaders on a shared workflow platform while proving production viability within tight timelines.
+    large language model assistance meant aligning multiple engineering teams and leaders
+    around a shared workflow platform while proving production viability within tight timelines.
   approach: >-
     Led cross-team architectural alignment across engineering and product leadership to
     establish a unified travel-counsellor workflow assistant platform. Defined clear
-    architectural boundaries, operational reliability standards, and compliance-first
-    integration patterns that enabled rapid delivery of the initial production demonstration
-    and subsequent global rollout.
+    service boundaries, operational reliability expectations, and compliance-first
+    integration patterns to ship the initial production demonstration and scale globally.
+  tradeoffs:
+    - "Deterministic compliance guardrails vs. interactive latency: enforced explicit policy, audit, and data-boundary checks around model calls rather than exposing direct LLM responses to servicing workflows."
+    - "Shared platform vs. rapid pilot delivery: designed composable workflow boundaries across multiple teams so the initial demo could ship quickly without locking servicing operations into brittle point integrations."
+    - "Graceful degradation under partial failure: ensured core counsellor servicing workflows remained operable independently of AI assistant availability."
   outcome: >-
     Deployed globally to more than 5,400 travel counsellors, reducing average call handling
     time by approximately 60 seconds while meeting enterprise compliance and reliability standards.
   topics:
-    - AI-Enabled Platform Architecture
+    - AI Platform Architecture
     - Distributed Systems
-    - Cross-Organisational Leadership
+    - Cross-Team Alignment
 
 - id: travel-mobile-platform
   title: "Enterprise Travel mobile app & partner identity architecture"
@@ -44,27 +47,28 @@
   period: "2022 — present"
   domain: "Mobile & Identity Architecture"
   schematic: "mobile-identity"
-  schematic_caption: "FIG. 02 — Partner Identity token flow bridging external and internal APIs."
+  schematic_caption: "Partner Identity token trust boundary governing third-party initiated calls into internal American Express APIs."
   summary: >-
     Architected a new Travel mobile application aligned to enterprise mobile strategy and
-    introduced a Partner Identity token capability enabling secure third-party initiated
-    calls into internal American Express APIs.
+    introduced a Partner Identity token capability bridging third-party calls into internal APIs.
   challenge: >-
     Delivering a modern Travel mobile experience at enterprise scale meant balancing native
-    mobile platform standards with complex cross-boundary security requirements, including
-    integrating external partners that needed governed, auditable access to internal APIs.
+    mobile platform standards with cross-boundary security constraints — specifically enabling
+    external partner journeys to invoke internal APIs safely and auditably.
   approach: >-
-    Designed the target application architecture aligned with enterprise mobile strategy,
-    and partnered with Enterprise Identity and external partner teams through technical
-    influence to specify and introduce a new Partner Identity token mechanism bridging
-    third-party calls safely into internal API ecosystems.
+    Defined the target mobile application architecture aligned to enterprise mobile strategy
+    and partnered through technical influence with Enterprise Identity and external partner
+    teams to introduce a dedicated Partner Identity token mechanism for governed API access.
+  tradeoffs:
+    - "Scoped delegated identity vs. bespoke per-partner gateways: pushed for a reusable Enterprise Identity token standard rather than one-off credential bridges that fragment security governance."
+    - "Enterprise mobile strategy alignment vs. domain delivery speed: adopted shared mobile foundations so capabilities remained maintainable across teams rather than forking an isolated app stack."
   outcome: >-
-    Production Travel mobile application supporting more than 20% of Travel bookings,
-    backed by a reusable Partner Identity token pattern across internal and external boundaries.
+    Production Travel mobile application supporting more than 20% of Travel bookings, backed
+    by a reusable Partner Identity token pattern across internal and external boundaries.
   topics:
     - Mobile Platform Architecture
-    - Enterprise Identity & Security
-    - Enterprise API Ecosystems
+    - Enterprise Identity
+    - API Ecosystems
 
 - id: tls-architecture-governance
   title: "Domain-wide architectural governance across 20+ teams"
@@ -74,25 +78,28 @@
   period: "2022 — present"
   domain: "Architectural Governance"
   schematic: "governance"
-  schematic_caption: "FIG. 03 — Guardrails and review feedback loop spanning 20+ engineering teams."
+  schematic_caption: "Feedback loop translating Enterprise Architecture principles into lightweight domain guardrails across 20+ delivery teams."
   summary: >-
     Defined and institutionalised a Travel & Lounge Services architectural governance
-    framework and review board spanning more than 20 teams and influencing over 250 engineers.
+    framework and review board spanning 20+ teams and influencing more than 250 engineers.
   challenge: >-
-    At enterprise scale across dozens of autonomous delivery teams, architectural decisions
-    easily fragment — leading to duplicated integration patterns, inconsistent operational
-    standards, and opaque technical risk for product and technology leadership.
+    Across dozens of autonomous enterprise teams, architectural decisions easily drift —
+    producing duplicated integration patterns, inconsistent reliability standards, and poor
+    visibility into cross-domain technical risk for product and technology leaders.
   approach: >-
     Partnered with Product and Technology Directors, VPs, and Enterprise Architecture to
-    establish pragmatic architectural guardrails, decision-making standards, and a lightweight
-    domain review board built on influence and clarity rather than top-down bureaucracy.
+    establish pragmatic architectural guardrails, repeatable decision standards, and a domain
+    review board built on technical clarity and influence rather than heavy bureaucracy.
+  tradeoffs:
+    - "Guardrails vs. centralised approval bottlenecks: focused review-board gates on high-blast-radius cross-team contracts and non-reversible decisions so teams kept day-to-day autonomy."
+    - "Decision traceability vs. documentation overhead: standardised concise architectural records tied to enterprise principles instead of heavyweight specification packs no engineer reads."
   outcome: >-
     Institutionalised consistent architectural governance across 20+ teams and 250+ engineers,
     improving cross-team alignment, decision traceability, and long-term platform coherence.
   topics:
     - Architectural Governance
     - Engineering Transformation
-    - Executive Stakeholder Influence
+    - Technical Leadership
 
 - id: global-pay-platform
   title: "Global Pay international money movement architecture"
@@ -102,24 +109,25 @@
   period: "2019 — 2021"
   domain: "Distributed Systems & DDD"
   schematic: "global-pay"
-  schematic_caption: "FIG. 04 — Bounded contexts and C4 modelling for international money movement."
+  schematic_caption: "Domain-Driven Design bounded contexts and C4 modelling aligning internal and external commercial payment platforms."
   summary: >-
     Owned architectural direction and governance for the Global Pay international money
-    movement platform, introducing Domain-Driven Design, C4 modelling, and modern
-    distributed systems practices.
+    movement platform, introducing Domain-Driven Design and C4 modelling across partner groups.
   challenge: >-
     International commercial money movement spans complex settlement workflows, strict
     resiliency expectations, and multiple internal and external platform organisations with
     competing technical and commercial priorities.
   approach: >-
-    Defined clear solution architectures aligned with enterprise strategic direction and
-    modern distributed system principles. Introduced Domain-Driven Design and C4 modelling
-    to give senior stakeholders, engineering teams, and external platform partners a shared,
-    precise architectural vocabulary.
+    Defined solution architectures grounded in modern distributed system principles and
+    enterprise strategic direction. Introduced Domain-Driven Design and C4 modelling to give
+    engineers, senior stakeholders, and external partners one precise architectural language.
+  tradeoffs:
+    - "Explicit bounded contexts vs. tightly coupled legacy workflows: separated domain responsibilities cleanly so settlement and integration logic could evolve independently."
+    - "Layered C4 views vs. ad-hoc diagrams: matched architectural abstraction level to audience (executive context vs. container/component detail) to eliminate ambiguity during cross-org reviews."
   outcome: >-
     Aligned engineering teams, senior stakeholders, and external platform organisations around
-    resilient target architectures and modern architecture communication standards.
+    resilient target architectures and modern architecture communication practices.
   topics:
     - Domain-Driven Design
-    - Distributed Systems Architecture
-    - Event-Driven Architectures
+    - Distributed Systems
+    - Event-Driven Architecture

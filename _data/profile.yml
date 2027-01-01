@@ -4,21 +4,16 @@
 # =============================================================================
 
 bio: |
-  Highly motivated Staff Engineer with extensive experience operating at the intersection between engineering, architecture, and strategic initiatives within a complex enterprise environment. Passionate about solving ambiguous, enterprise-scale problems through systems thinking, architectural leadership, platform modernisation, domain-driven design adoption, and engineering transformation.
+  I work at the intersection of hands-on engineering, systems architecture, and strategic delivery in complex enterprise environments. My focus is solving ambiguous, large-scale technical problems through systems thinking, platform modernisation, Domain-Driven Design, and pragmatic architectural governance.
 
-  Recognised for building alignment through influence rather than authority and for translating strategic objectives into actionable engineering direction, thereby driving engineering and architectural excellence across large organisations. Combines strategic leadership with strong technical depth, remaining actively engaged in architecture definition, design reviews, and hands-on engineering where required.
+  I build alignment through technical clarity and influence rather than authority — translating executive strategy into concrete engineering direction while staying actively engaged in architecture definition, design reviews, and production code where it matters most.
 
 # ---------------------------------------------------------------------------
 # Experience
 # ---------------------------------------------------------------------------
-# Each company has a name, optional headline, a list of roles, and an optional
-# summary paragraph. Roles can be simple (title + dates) or expandable (with
-# bullets). Set `expandable: true` and provide an `id` and `bullets` list for
-# roles that should have a toggle.
-# ---------------------------------------------------------------------------
 experience:
   - company: American Express
-    headline: "Staff Engineer &middot; 2014 &mdash; present"
+    headline: "Staff Engineer · 2014 — present"
     logo: "assets/images/amex_logo.png"
     roles:
       - title: Staff Engineer (Travel & Lounge Services)
@@ -30,9 +25,9 @@ experience:
           - "Architected a new Travel mobile app aligned to the enterprise mobile strategy, supporting more than 20% of Travel bookings."
           - "Defined and institutionalised a TLS-wide architectural governance framework and review board spanning 20+ teams, improving alignment, traceability, and decision consistency."
           - "Influenced Enterprise Identity and external partners to introduce a new Partner Identity token capability enabling third-party initiated calls into internal Amex APIs from the Travel mobile app."
-          - "Lead alignment across multiple engineering teams and leaders for a shared Travel-councillor workflow assistant platform, enabling delivery of the first production demo within tight timelines."
+          - "Led alignment across multiple engineering teams and leaders for a shared travel-counsellor workflow assistant platform, enabling delivery of the first production demo within tight timelines."
           - "Defined the engineering and architectural direction for one of American Express' earliest AI-enabled operational platforms, integrating LLM-driven workflow assistance into globally distributed servicing operations under strict reliability and compliance constraints. Deployed globally to 5,400+ travel counsellors, reducing average call handling time by ~60 seconds."
-      - title: Senior software engineer (Mobile)
+      - title: Senior Software Engineer (Mobile)
         dates: "July 2021 — August 2022"
         expandable: true
         expanded: false
@@ -41,7 +36,7 @@ experience:
           - "Delivered customer-facing Android mobile capabilities using Kotlin within a large-scale enterprise mobile ecosystem."
           - "Contributed to high-quality user experiences with strong focus on accessibility, usability, reliability, and maintainability."
           - "Collaborated closely with product, design, and platform engineering teams to align delivery with enterprise mobile standards."
-      - title: Solutions architect (Commercial Services)
+      - title: Solutions Architect (Commercial Services)
         dates: "January 2019 — July 2021"
         expandable: true
         expanded: false
@@ -51,7 +46,7 @@ experience:
           - "Defined solution architectures aligned with enterprise strategic direction and modern distributed system design principles."
           - "Influenced senior stakeholders, engineering teams, and external platform organisations to align technical and business priorities."
           - "Introduced and applied Domain-Driven Design, C4 modelling, and modern architecture communication practices."
-      - title: Senior software engineer (Global Network)
+      - title: Senior Software Engineer (Global Network)
         dates: "October 2014 — January 2019"
         expandable: true
         expanded: false
@@ -61,18 +56,18 @@ experience:
           - "Led technical delivery across cloud, backend, and integration technologies including .NET, Java, Azure, Docker, and OpenShift."
           - "Acted as technical lead with people leadership responsibilities across multiple initiatives, balancing enterprise priorities, delivery objectives, and operational concerns."
     summary: |
-      Provide strategic engineering and architectural leadership across the Travel & Lounge Services (TLS) domain, influencing more than 250 engineers and partnering closely with Product & Technology Directors, and VPs to shape technical direction and delivery strategy. Define and evolve engineering practices, architectural standards, and decision-making processes aligned with Enterprise Architecture principles.
+      I provide strategic engineering and architectural leadership across the Travel & Lounge Services (TLS) domain, influencing more than 250 engineers and partnering closely with Product and Technology Directors and VPs to shape technical direction and delivery strategy.
 
-      Lead cross-functional initiatives spanning multiple teams, solving complex distributed system and platform modernisation challenges across enterprise environments through executive influence and pragmatic technical leadership. Regularly align diverse stakeholder groups around unified architectural direction, balancing resiliency, scalability, operational risk, delivery constraints, and long-term platform evolution.
+      I lead cross-functional initiatives spanning multiple teams, solving distributed-system and platform modernisation problems across enterprise boundaries while balancing resiliency, operational risk, delivery constraints, and long-term platform evolution.
 
   - company: Bupa Global
-    headline: "Senior Software Engineer &middot; 2011 &mdash; 2014"
-    logo: "assets/images/Bupa logo 2022.png"
+    headline: "Senior Software Engineer · 2011 — 2014"
+    logo: "assets/images/bupa-logo.png"
     roles:
-      - title: Senior software engineer - level 2
+      - title: Senior Software Engineer — Level 2
         dates: "July 2011 — October 2014"
         expandable: true
-        expanded: false
+        expanded: true
         id: role-bupa-senior
         bullets:
           - "Developed and supported enterprise web, desktop, and cloud-based healthcare systems."
@@ -80,13 +75,14 @@ experience:
           - "Collaborated with stakeholders to improve system reliability, maintainability, and delivery outcomes."
 
   - company: Thales
-    headline: "Software Engineer &middot; 2006 &mdash; 2011"
+    headline: "Software Engineer · 2006 — 2011"
     logo: "assets/images/Thales_Logo.svg"
+    logo_wide: true
     roles:
-      - title: Software engineer
+      - title: Software Engineer
         dates: "September 2006 — July 2011"
         expandable: true
-        expanded: false
+        expanded: true
         id: role-thales-eng
         bullets:
           - "Completed a 4-year IET accredited graduate programme focused on embedded and communications systems engineering."
@@ -97,7 +93,7 @@ experience:
 # Education
 # ---------------------------------------------------------------------------
 education:
-  - institution: Sussex University
+  - institution: University of Sussex
     dates: "2003 — 2006"
     degree: "BA Artificial Intelligence — First Class with Honours"
     logo: "assets/images/sussex_logo.jpg"
@@ -110,15 +106,15 @@ skills:
   - category: Core Expertise
     items:
       - Cross-Organisational Technical Leadership
-      - Enterprise-scale decision making
+      - Enterprise-Scale Decision Making
       - Engineering Transformation
-      - Large scale architectural guardrails and governance
+      - Large-Scale Architectural Guardrails & Governance
       - Executive Stakeholder Influence
-      - Technical authority for the domain
+      - Technical Authority for the Domain
   - category: Technical Expertise
     items:
       - Distributed Systems Architecture
-      - Event Driven Architectures
+      - Event-Driven Architectures
       - Enterprise API Ecosystems
       - AI-Enabled Platform Architecture
       - Domain-Driven Design

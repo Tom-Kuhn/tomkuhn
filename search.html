@@ -2,7 +2,7 @@
 layout: default
 title: "Search"
 permalink: /search/
-description: "Search essays and architectural case studies across tomkuhn.co.uk."
+description: "Search essays, architectural case studies, experience, and technical capabilities on tomkuhn.co.uk."
 sitemap: false
 robots: "noindex, follow"
 ---
@@ -11,27 +11,28 @@ robots: "noindex, follow"
     <div class="page-masthead-grid">
       <h1>Search</h1>
       <p class="page-masthead-subtitle">
-        Find essays and architectural case studies by keyword or topic. Press <kbd>/</kbd> at any time to focus the search box.
+        Search essays, architectural case studies, career experience, and technologies. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>&#8984;</kbd>+<kbd>K</kbd>) from any page to jump here.
       </p>
     </div>
   </header>
 
   <search>
     <form id="search-form" class="search-form" action="{{ '/search/' | relative_url }}" method="GET">
-      <label class="form-label" for="search-input">Search essays and selected work</label>
+      <label class="form-label" for="search-input">Search site content</label>
       <div class="search-input-row">
         <input
           type="search"
           id="search-input"
           name="q"
           class="form-control"
-          placeholder="Try distributed systems, governance, leverage, mobile..."
+          placeholder="Try chaos, governance, Kubernetes, Kotlin, Thales..."
           autocomplete="off"
           autocorrect="off"
           autocapitalize="none"
           spellcheck="false"
           enterkeyhint="search">
         <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" id="search-clear" class="btn btn-secondary" hidden>Clear</button>
       </div>
     </form>
 
@@ -40,7 +41,6 @@ robots: "noindex, follow"
   </search>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
@@ -48,54 +48,60 @@ document.addEventListener("DOMContentLoaded", function () {
   var searchData = [
     {% for post in site.posts %}
     {
-      "id": {{ post.url | relative_url | jsonify }},
       "title": {{ post.title | jsonify }},
       "url": {{ post.url | relative_url | jsonify }},
-      "excerpt": {{ post.description | default: post.excerpt | strip_html | truncate: 220 | jsonify }},
+      "excerpt": {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 220 | jsonify }},
       "tags": {{ post.tags | join: " " | jsonify }},
-      "content": {{ post.content | strip_html | truncate: 1200 | jsonify }},
+      "content": {{ post.content | strip_html | normalize_whitespace | jsonify }},
       "type": "Essay",
-      "meta": {{ post.date | date: "%Y-%m-%d" | jsonify }}
+      "meta": {{ post.date | date: "%-d %b %Y" | jsonify }}
     },
     {% endfor %}
     {% for item in site.data.work %}
     {
-      "id": {{ '/work/#' | append: item.id | relative_url | jsonify }},
       "title": {{ item.title | jsonify }},
       "url": {{ '/work/#' | append: item.id | relative_url | jsonify }},
       "excerpt": {{ item.summary | jsonify }},
-      "tags": {{ item.topics | join: " " | jsonify }},
-      "content": {{ item.summary | append: " " | append: item.challenge | append: " " | append: item.approach | append: " " | append: item.outcome | jsonify }},
+      "tags": {{ item.topics | join: " " | append: " " | append: item.domain | append: " " | append: item.organisation | jsonify }},
+      "content": {{ item.summary | append: " " | append: item.challenge | append: " " | append: item.approach | append: " " | append: item.outcome | append: " " | append: item.tradeoffs | join: " " | jsonify }},
       "type": "Case study",
       "meta": {{ item.period | jsonify }}
+    },
+    {% endfor %}
+    {% for company in site.data.profile.experience %}
+    {% for role in company.roles %}
+    {
+      "title": {{ role.title | append: " — " | append: company.company | jsonify }},
+      "url": {{ '/#' | append: role.id | relative_url | jsonify }},
+      "excerpt": {{ role.bullets | first | jsonify }},
+      "tags": {{ company.company | append: " experience career" | jsonify }},
+      "content": {{ role.title | append: " " | append: company.company | append: " " | append: company.summary | append: " " | append: role.bullets | join: " " | jsonify }},
+      "type": "Experience",
+      "meta": {{ role.dates | jsonify }}
+    },
+    {% endfor %}
+    {% endfor %}
+    {% for group in site.data.profile.skills %}
+    {
+      "title": {{ group.category | jsonify }},
+      "url": {{ '/#capabilities' | relative_url | jsonify }},
+      "excerpt": {{ group.items | join: ", " | jsonify }},
+      "tags": {{ group.items | join: " " | jsonify }},
+      "content": {{ group.category | append: " " | append: group.items | join: " " | jsonify }},
+      "type": "Capabilities",
+      "meta": "Profile"
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ];
 
-  var dataMap = {};
-  searchData.forEach(function (doc) {
-    dataMap[doc.id] = doc;
-  });
-
   var input = document.getElementById("search-input");
+  var clearBtn = document.getElementById("search-clear");
   var form = document.getElementById("search-form");
   var statusEl = document.getElementById("search-status");
   var resultsEl = document.getElementById("search-results");
+  var statusTimer = null;
 
-  function buildIndex() {
-    if (typeof window.lunr !== "function") return null;
-    return window.lunr(function () {
-      this.ref("id");
-      this.field("title", { boost: 10 });
-      this.field("tags", { boost: 6 });
-      this.field("content");
-      searchData.forEach(function (doc) {
-        this.add(doc);
-      }, this);
-    });
-  }
-
-  var idx = buildIndex();
+  var arrowSvg = '<svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 
   function escapeHtml(str) {
     return String(str)
@@ -105,59 +111,34 @@ document.addEventListener("DOMContentLoaded", function () {
       .replace(/"/g, "&quot;");
   }
 
-  function simpleFallbackSearch(q) {
-    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return searchData
-      .filter(function (doc) {
-        var hay = (doc.title + " " + doc.tags + " " + doc.content).toLowerCase();
-        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
-      })
-      .map(function (doc) { return { ref: doc.id }; });
+  function announceStatus(text, immediate) {
+    if (statusTimer) clearTimeout(statusTimer);
+    if (immediate) {
+      statusEl.textContent = text;
+      return;
+    }
+    statusTimer = setTimeout(function () {
+      statusEl.textContent = text;
+    }, 320);
   }
 
-  function runSearch(rawQuery, syncUrl) {
-    var query = rawQuery.trim();
+  function scoreDoc(doc, terms) {
+    var title = doc.title.toLowerCase();
+    var tags = doc.tags.toLowerCase();
+    var content = doc.content.toLowerCase();
+    var score = 0;
 
-    if (syncUrl && window.history && window.history.replaceState) {
-      var nextUrl = query ? "{{ '/search/' | relative_url }}?q=" + encodeURIComponent(query) : "{{ '/search/' | relative_url }}";
-      window.history.replaceState(null, "", nextUrl);
+    for (var i = 0; i < terms.length; i++) {
+      var t = terms[i];
+      var inTitle = title.indexOf(t) !== -1;
+      var inTags = tags.indexOf(t) !== -1;
+      var inContent = content.indexOf(t) !== -1;
+      if (!inTitle && !inTags && !inContent) return 0;
+      if (inTitle) score += 10;
+      if (inTags) score += 6;
+      if (inContent) score += 2;
     }
-
-    if (!query) {
-      statusEl.textContent = "Showing all " + searchData.length + " indexed essays and case studies.";
-      renderItems(searchData);
-      return;
-    }
-
-    if (!idx) idx = buildIndex();
-
-    var matches = [];
-    if (idx) {
-      try {
-        matches = idx.search(query + "*");
-      } catch (e) {
-        try {
-          matches = idx.search(query);
-        } catch (err) {
-          matches = simpleFallbackSearch(query);
-        }
-      }
-      if (matches.length === 0) {
-        matches = simpleFallbackSearch(query);
-      }
-    } else {
-      matches = simpleFallbackSearch(query);
-    }
-
-    var items = matches.map(function (m) { return dataMap[m.ref]; }).filter(Boolean);
-    if (items.length === 0) {
-      statusEl.textContent = 'No results found for "' + query + '".';
-      resultsEl.innerHTML = '<p class="index-summary">Try a broader keyword such as architecture, resilience, governance, mobile, or leverage.</p>';
-      return;
-    }
-
-    statusEl.textContent = items.length + " result" + (items.length === 1 ? "" : "s") + ' for "' + query + '".';
-    renderItems(items);
+    return score;
   }
 
   function renderItems(items) {
@@ -166,7 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
       html += '<li class="index-row index-row--split">';
       html += '<div class="index-meta"><span>' + escapeHtml(item.type) + '</span><span>' + escapeHtml(item.meta) + '</span></div>';
       html += '<div class="index-content">';
-      html += '<h2 class="index-title"><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.title) + '</a></h2>';
+      html += '<h2 class="index-title"><a href="' + escapeHtml(item.url) + '"><span>' + escapeHtml(item.title) + '</span>' + arrowSvg + '</a></h2>';
       html += '<p class="index-summary">' + escapeHtml(item.excerpt) + '</p>';
       html += '</div></li>';
     });
@@ -174,20 +155,78 @@ document.addEventListener("DOMContentLoaded", function () {
     resultsEl.innerHTML = html;
   }
 
+  function renderEmpty(query) {
+    var suggestions = ["distributed systems", "governance", "Kubernetes", "leverage", "Thales"];
+    var html = '<p class="index-summary">No matches for "' + escapeHtml(query) + '". Try one of these topics:</p>';
+    html += '<div class="search-suggestions">';
+    suggestions.forEach(function (term) {
+      html += '<button type="button" class="search-chip" data-suggest="' + escapeHtml(term) + '">' + escapeHtml(term) + '</button>';
+    });
+    html += '</div>';
+    resultsEl.innerHTML = html;
+  }
+
+  function runSearch(rawQuery, syncUrl, immediateStatus) {
+    var query = rawQuery.trim();
+    clearBtn.hidden = query.length === 0;
+
+    if (syncUrl && window.history && window.history.replaceState) {
+      var nextUrl = query ? "{{ '/search/' | relative_url }}?q=" + encodeURIComponent(query) : "{{ '/search/' | relative_url }}";
+      window.history.replaceState(null, "", nextUrl);
+    }
+
+    if (!query) {
+      var featured = searchData.filter(function (d) { return d.type === "Essay" || d.type === "Case study"; });
+      announceStatus("Showing " + featured.length + " essays and case studies. Type to also search career roles and technologies.", immediateStatus);
+      renderItems(featured);
+      return;
+    }
+
+    var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var scored = [];
+    searchData.forEach(function (doc) {
+      var s = scoreDoc(doc, terms);
+      if (s > 0) scored.push({ doc: doc, score: s });
+    });
+
+    scored.sort(function (a, b) { return b.score - a.score; });
+
+    if (scored.length === 0) {
+      announceStatus('No results found for "' + query + '".', immediateStatus);
+      renderEmpty(query);
+      return;
+    }
+
+    announceStatus(scored.length + " result" + (scored.length === 1 ? "" : "s") + ' for "' + query + '".', immediateStatus);
+    renderItems(scored.map(function (entry) { return entry.doc; }));
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    runSearch(input.value, true);
+    runSearch(input.value, true, true);
   });
 
   input.addEventListener("input", function () {
-    runSearch(input.value, true);
+    runSearch(input.value, true, false);
+  });
+
+  clearBtn.addEventListener("click", function () {
+    input.value = "";
+    runSearch("", true, true);
+    input.focus();
+  });
+
+  resultsEl.addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-suggest]");
+    if (!chip) return;
+    input.value = chip.getAttribute("data-suggest");
+    runSearch(input.value, true, true);
+    input.focus();
   });
 
   var params = new URLSearchParams(window.location.search);
   var initialQuery = params.get("q") || "";
-  if (initialQuery) {
-    input.value = initialQuery;
-  }
-  runSearch(initialQuery, false);
+  if (initialQuery) input.value = initialQuery;
+  runSearch(initialQuery, false, true);
 });
 </script>

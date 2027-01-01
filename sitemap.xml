@@ -6,19 +6,15 @@ sitemap: false
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{{ site.url }}/</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   </url>
   <url>
     <loc>{{ site.url }}/work/</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   </url>
   <url>
     <loc>{{ site.url }}/writing/</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   </url>
   <url>
     <loc>{{ site.url }}/contact/</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   </url>
   {% for post in site.posts %}
   <url>

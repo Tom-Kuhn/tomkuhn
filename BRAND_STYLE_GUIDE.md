@@ -1,7 +1,7 @@
 # Brand Style Guide — Tom Kuhn
 
-> **Status:** Updated to the **Formal Precision** WCAG 2.2 AAA identity system (replacing the legacy Playfair/Inter/Slate-blue draft).
-> All templates, stylesheets, copy, and assets in this repository must conform to this guide and `DESIGN.md`.
+> Authoritative brand reference for `tomkuhn.co.uk` (synced with `PRODUCT.md` and `DESIGN.md`).
+> All templates, stylesheets, copy, social cards, and assets must conform to this guide.
 
 ---
 
@@ -10,124 +10,41 @@
 | Field | Value |
 |---|---|
 | Name | Tom Kuhn |
-| Positioning | Staff Engineer · Systems Architect |
+| Tagline | Staff Engineer & Systems Architect |
 | Domain | `https://tomkuhn.co.uk` |
-| Brand Values | Precision, architectural authority, quiet clarity, craftsmanship, accessibility |
-| Visual World | **Formal Precision** — monochrome architectural editorial anchored by Deep Signal Pine |
+| Brand Values | Technical precision, architectural authority, quiet clarity, craftsmanship, accessibility |
+| Visual World | **Formal Precision** — light-first architectural editorial with Signal Pine (`#03573B` / `#7ADBB9`) and explicit dark mode |
 
 ---
 
-## 2. Colour Palette (WCAG 2.2 AAA Verified)
+## 2. Colour Tokens (WCAG 2.2 AAA Verified)
 
-Every text/background combination on this site must meet or exceed **WCAG 2.2 Level AAA (7:1 normal text, 4.5:1 large text)** and **≥ 3:1 non-text contrast** for interactive boundaries, icons, and focus indicators in both Light and Dark themes.
-
-### Light Mode (Default)
-
-```css
-:root {
-  --bg-canvas:     #FAFBF9; /* Archival stone-white ground */
-  --bg-surface:    #F1F3EF; /* Secondary mineral surface / code blocks */
-  --bg-elevated:   #FFFFFF; /* Inputs, logo plates */
-
-  --ink-primary:   #111312; /* Graphite ink — 17.97:1 on canvas */
-  --ink-secondary: #353D39; /* Narrative prose — 10.77:1 on canvas */
-  --ink-muted:     #444E49; /* Metadata, dates, captions — 8.32:1 on canvas */
-
-  --accent:        #0A4F3C; /* Deep Signal Pine — 9.21:1 on canvas */
-  --accent-hover:  #063629; /* Deepest pine — 12.91:1 on canvas */
-  --accent-subtle: #E4EFEA; /* Soft pine wash */
-  --accent-ink:    #FFFFFF; /* On solid --accent — 9.56:1 */
-
-  --border-subtle: #D4D9D5; /* Architectural hairline dividers */
-  --border-strong: #59635D; /* Interactive control borders — 6.01:1 */
-  --border-ink:    #111312; /* Structural anchor rules */
-
-  --error:         #8C161D; /* Validation error ink — 9.00:1 */
-  --error-bg:      #FBF0F1;
-  --focus-ring:    #0A4F3C; /* 3px solid outline, 3px offset */
-}
-```
-
-### Dark Mode (Obsidian Pine)
-
-```css
-/* Applied via prefers-color-scheme: dark or explicit <meta name="color-scheme" content="dark"> */
-:root {
-  --bg-canvas:     #0D100F; /* Deep ink-pine ground */
-  --bg-surface:    #151B18; /* Secondary dark surface */
-  --bg-elevated:   #1C2420; /* Inputs, code blocks, modals */
-
-  --ink-primary:   #F5F7F5; /* Archival chalk — 17.76:1 on canvas */
-  --ink-secondary: #CCD6D1; /* Narrative prose — 12.85:1 on canvas */
-  --ink-muted:     #AEBCB5; /* Metadata, dates — 9.71:1 on canvas */
-
-  --accent:        #7ADBB9; /* Luminous Mineral Pine — 11.53:1 on canvas */
-  --accent-hover:  #A1EBD1; /* Brighter pine highlight — 13.95:1 on canvas */
-  --accent-subtle: #142B23; /* Deep pine wash */
-  --accent-ink:    #0A1410; /* On solid --accent — 11.30:1 */
-
-  --border-subtle: #28332E; /* Architectural hairline dividers */
-  --border-strong: #84948C; /* Interactive borders — 4.99:1 on elevated */
-  --border-ink:    #E6ECE8; /* Structural anchor rules */
-
-  --error:         #FF9DA3; /* Validation error ink — 9.66:1 */
-  --error-bg:      #2B1416;
-  --focus-ring:    #7ADBB9;
-}
-```
-
-### Colour Rules
-
-- Use **Graphite Ink on Stone-White** (Light) and **Archival Chalk on Obsidian Pine** (Dark) for 90%+ of every layout.
-- Reserve **Deep Signal Pine / Mineral Pine** strictly for interactive links, active navigation indicators, primary actions, focus rings, and deliberate architectural markers.
-- Never convey state, links, or active navigation by colour alone: pair with underlines, structural bars, icons, or text labels.
-- No gradients, neon accents, purple tints, glow halos, or low-contrast grey text.
+- **Light (Default):** Canvas `#FAFBF9`, Surface `#F1F3EF`, Elevated `#FFFFFF`, Primary Ink `#111312` (17.97:1), Secondary Ink `#353D39` (10.77:1), Muted Ink `#444E49` (8.32:1), **Signal Pine** `#03573B` (8.25:1 on canvas, 7.67:1 on surface, 7.64:1 on `#E4F3EC`), Hover `#023D29` (11.73:1), Strong Border `#59635D` (6.01:1), Error `#8C161D` (9.00:1).
+- **Dark (Toggle):** Canvas `#0D100F`, Surface `#151B18`, Elevated `#1C2420`, Primary Ink `#F5F7F5` (17.76:1), Secondary Ink `#CCD6D1` (12.85:1), Muted Ink `#AEBCB5` (9.71:1), **Mineral Pine** `#7ADBB9` (11.53:1), Hover `#A1EBD1` (13.95:1), Subtle `#142B23`, Strong Border `#84948C` (6.01:1), Error `#FF9DA3` (9.66:1).
+- **Rules:** Never convey links or states by colour alone; never place interactive controls on invisible hover backgrounds; keep gradients, drop shadows, and neon accents out of the palette.
 
 ---
 
-## 3. Typography
+## 3. Typography Rules
 
-Self-hosted variable WOFF2 fonts live in `assets/fonts/` (SIL Open Font License 1.1):
-
-```css
-:root {
-  --font-display: 'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif:   'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
-}
-```
-
-### Typographic Rules
-
-- **Bold architectural display:** `H1` uses `Familjen Grotesk` at `font-weight: 700` with tight tracking (`-0.03em` to `-0.035em`), tight leading (`1.04–1.08`), and `text-wrap: balance`.
-- **Editorial reading comfort:** Long-form writing and case study essays use `Source Serif 4` at `1.125rem` (`18px`), `line-height: 1.72`, capped at `66ch` line length (WCAG AAA SC 1.4.8).
-- **Honest monospace:** Use `JetBrains Mono` strictly for code, technical identifiers, ISO/tabular dates, and numerical metrics (`font-variant-numeric: tabular-nums`) — never for decorative eyebrow labels.
-- **No tiny text:** Minimum font size across the entire site is `0.8125rem` (`13px`).
-- **Sentence case:** Use natural sentence case for all headings and navigation labels.
+- **Display titles (`--font-display`):** `Newsreader` at lighter editorial weights (`400` for H1/H2, `500` for wordmark, titles, essay H2s). Never bold `700` serif, and never on buttons, form controls, or metadata.
+- **Body & UI (`--font-body`):** `Public Sans` (`400` prose, `500` nav/labels, `600` buttons/subheads/scope figures).
+- **Monospace (`--font-mono`):** `JetBrains Mono` strictly for code snippets, interactive `#tags`, architectural tags, Technologies stack, and diagram labels — never dates, dates metadata, or personal interests.
+- **Dates:** UK editorial format consistently across all pages (`10 Feb 2026` in indexes, `10 February 2026` in essay headers).
 
 ---
 
-## 4. Wordmark, Portrait & Third-Party Logos
+## 4. Wordmark, Favicons, Portrait & Third-Party Logos
 
-- **Wordmark:** Pure typographic wordmark (`Tom Kuhn`) set in `Familjen Grotesk` `700` with tight tracking and a subtle structural pine rule/square register mark — no circular monogram avatar badge.
-- **Portrait (`assets/images/tk.jpeg`):** Styled as a crisp monochrome high-contrast editorial portrait (`grayscale(100%) contrast(1.08)`), square or 4:5 frame, sharp `2px` corners, framed within a `1px` architectural hairline border.
-- **Company & University Logos:** Always display American Express, Bupa Global, Thales, and University of Sussex logos in their **original brand colours** inside uniform white square/rectangular plates (`background: #FFFFFF; border: 1px solid var(--border-subtle);`) so they stay legible in both Light and Dark themes.
+- **Wordmark:** Clean `Newsreader` `500` typographic wordmark (`Tom Kuhn`) with no decorative bar or avatar icon.
+- **Favicons & OG Card:** Unified `TK` Newsreader monogram on `#0D100F` with `#03573B` top accent rule (`favicon.svg`, root `/favicon.ico`, PNG icons) and synced 1200×630 `og-image.png`.
+- **Portrait (`assets/images/tk.jpeg`):** Full-colour 1:1 editorial crop inside a `--bg-surface` frame on screen; monochrome in `@media print`.
+- **Employer & University logos:** Original brand colours inside white plates (`amex_logo.png`, `bupa-logo.png`, `sussex_logo.jpg`; `.logo-plate--wide` for `Thales_Logo.svg`).
 
 ---
 
-## 5. Tone of Voice
+## 5. Voice & Copy Standards
 
-- Write in first person ("I", not "we").
-- Direct, specific, grounded in real engineering outcomes and trade-offs.
-- Prefer short, clear sentences in active voice; avoid corporate filler, hype, and unverified metrics.
+- First person (`"I"`), active voice, grounded in concrete systems decisions and verifiable outcomes.
+- Sentence case for section headings and UI labels; consistent Title Case for formal role titles.
 - Retain the employer disclaimer in the site footer on every page.
-
----
-
-## 6. Layout, Components & Accessibility Floor
-
-- **Single unified chrome:** Top architectural header + footer across every page; never reintroduce a collapsible sidebar or third-party CSS CDN (no Tailwind Play CDN, UIKit, or Font Awesome).
-- **Architectural rules over cards:** Separate entries using crisp `1px` hairline rules and grid columns instead of rounded drop-shadow cards or tag pill clouds.
-- **Touch targets:** All interactive controls (nav links, buttons, toggles, form inputs, disclosure rows) enforce `min-block-size: 44px` (48px on form inputs) per WCAG 2.2 AAA SC 2.5.5.
-- **Native HTML first:** `<details>`/`<summary>` for career role disclosures, `<dialog>` for mobile navigation, `<search>` landmark for search, `<form>` with explicit `<label for>` and `aria-describedby` validation.
-- **Forced Colors & Motion:** Support `@media (forced-colors: active)` and `@media (prefers-reduced-motion: reduce)` everywhere.

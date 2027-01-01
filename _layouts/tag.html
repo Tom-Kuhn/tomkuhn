@@ -21,26 +21,21 @@ image: /assets/images/og-image.png
     {% assign mins = words | plus: 219 | divided_by: 220 %}
     <li class="index-row index-row--split">
       <div class="index-meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
         <span>{{ mins }} min read</span>
       </div>
       <div class="index-content">
         <h2 class="index-title">
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <a href="{{ post.url | relative_url }}">
+            <span>{{ post.title }}</span>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </h2>
         {% if post.description %}
         <p class="index-summary">{{ post.description }}</p>
         {% elsif post.excerpt %}
         <p class="index-summary">{{ post.excerpt | strip_html | truncate: 200 }}</p>
         {% endif %}
-        <div class="index-foot">
-          <a href="{{ post.url | relative_url }}" class="text-action-link" aria-label="Read essay: {{ post.title }}">
-            Read essay
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
       </div>
     </li>
     {% endfor %}
@@ -49,12 +44,12 @@ image: /assets/images/og-image.png
   <p class="index-summary">No essays tagged with this topic yet.</p>
   {% endif %}
 
-  <div class="editorial-band">
+  <div class="surface-band">
     <a href="{{ '/writing/' | relative_url }}" class="text-action-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5M12 19l-7-7 7-7"/>
       </svg>
-      View all writing
+      All writing
     </a>
   </div>
 </div>

@@ -52,7 +52,7 @@
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: var(--text-body);
     line-height: var(--leading-body);
     min-block-size: 100dvh;
@@ -70,56 +70,69 @@
     color: var(--ink-primary);
   }
 
-  h1, h2, h3, h4 {
+  /* Display Serif strictly for major headings (balanced 400–500 editorial weights) */
+  h1, h2 {
     font-family: var(--font-display);
     color: var(--ink-primary);
-    font-weight: 700;
+    font-weight: 400;
     text-wrap: balance;
+    font-optical-sizing: auto;
   }
 
   h1 {
     font-size: var(--text-h1);
     line-height: var(--leading-tight);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
   }
 
   h2 {
     font-size: var(--text-h2);
-    font-weight: 600;
     line-height: 1.18;
     letter-spacing: -0.02em;
   }
 
-  h3 {
-    font-size: var(--text-h3);
+  h3, h4 {
+    font-family: var(--font-body);
+    color: var(--ink-primary);
     font-weight: 600;
     line-height: var(--leading-snug);
     letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
   }
 
   p {
     text-wrap: pretty;
   }
 
+  /* High-contrast accessible link styling (underline >= 7.6:1, never colour alone) */
   a {
     color: var(--accent);
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: color-mix(in oklab, var(--accent) 55%, transparent);
-    transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    text-decoration-color: currentColor;
+    transition: color var(--dur-fast) var(--ease-out), text-decoration-thickness var(--dur-fast) var(--ease-out);
   }
 
   a:hover {
     color: var(--accent-hover);
-    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
   }
 
-  /* High-contrast WCAG AAA keyboard focus indicator */
+  /* High-contrast WCAG 2.2 AAA keyboard focus indicator */
   :where(a[href], button, summary, input, textarea, select, [tabindex]):focus-visible {
     outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
     border-radius: var(--radius-xs);
+  }
+
+  /* Programmatic skip-link target should not clip a focus ring under sticky header */
+  main[tabindex="-1"]:focus {
+    outline: none;
   }
 
   code, pre, kbd {
@@ -151,8 +164,7 @@
 }
 
 @layer utilities {
-  .visually-hidden:where(:not(:focus-within, :active)),
-  .sr-only:where(:not(:focus-within, :active)) {
+  .visually-hidden:where(:not(:focus-within, :active)) {
     position: absolute !important;
     clip-path: inset(50%) !important;
     overflow: hidden !important;
@@ -175,7 +187,7 @@
     align-items: center;
     background-color: var(--ink-primary);
     color: var(--bg-canvas);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-weight: 600;
     font-size: var(--text-sm);
     text-decoration: none;
@@ -187,15 +199,11 @@
     color: var(--bg-canvas);
   }
 
-  .mono-meta {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-muted);
-    letter-spacing: 0.01em;
-  }
-
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+
+  .print-only {
+    display: none;
   }
 }

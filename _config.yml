@@ -27,6 +27,7 @@ social:
   links:
     - https://github.com/tom-kuhn
     - https://www.linkedin.com/in/tom-c-kuhn
+    - https://x.com/Tom_Kuhn
 
 defaults:
   - scope:
@@ -38,13 +39,10 @@ defaults:
       type: posts
     values:
       layout: post
-      author: Tom Kuhn
-  - scope:
-      path: "tag"
-    values:
-      sitemap: false
-      robots: "noindex, follow"
-      image: /assets/images/og-image.png
+
+sass:
+  style: compressed
+  sourcemap: never
 
 highlighter: rouge
 markdown: kramdown
@@ -53,7 +51,6 @@ kramdown:
 
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
   - jekyll-archives
 
 jekyll-archives:

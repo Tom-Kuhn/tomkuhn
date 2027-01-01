@@ -8,7 +8,7 @@ layout: default
 <article class="container">
   <header class="article-header">
     <div class="article-meta-bar">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
       <span>{{ reading_minutes }} min read</span>
       <span>{{ words }} words</span>
     </div>
@@ -25,11 +25,6 @@ layout: default
         <span class="article-meta-value">{{ site.title }}</span>
       </div>
 
-      <div class="article-meta-block">
-        <span class="article-meta-label">Published</span>
-        <time class="article-meta-value tabular" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      </div>
-
       {% if page.tags.size > 0 %}
       <div class="article-meta-block">
         <span class="article-meta-label">Topics</span>
@@ -37,7 +32,7 @@ layout: default
           {% for tag in page.tags %}
           {% assign tag_slug = tag | slugify %}
           <li>
-            <a href="{{ '/tag/' | append: tag_slug | append: '/' | relative_url }}" class="topic-link">#{{ tag }}</a>
+            <a href="{{ '/tag/' | append: tag_slug | append: '/' | relative_url }}" class="topic-link" aria-label="Essays tagged {{ tag }}">#{{ tag }}</a>
           </li>
           {% endfor %}
         </ul>
@@ -61,7 +56,7 @@ layout: default
 
   <footer class="article-footer no-print">
     {% if page.previous or page.next %}
-    <nav class="article-pager" aria-label="Adjacent articles">
+    <nav class="article-pager" aria-label="Adjacent essays">
       {% if page.previous %}
       <a href="{{ page.previous.url | relative_url }}" class="article-pager-card">
         <span class="article-pager-dir">Previous essay</span>
@@ -85,10 +80,10 @@ layout: default
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5M12 19l-7-7 7-7"/>
         </svg>
-        Back to writing index
+        All writing
       </a>
       <a href="{{ '/contact/' | relative_url }}" class="text-action-link">
-        Discuss this topic
+        Contact Tom Kuhn about {{ page.title }}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>

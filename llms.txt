@@ -1,0 +1,23 @@
+# Tom Kuhn
+
+> Staff Engineer and Systems Architect based in the United Kingdom. Designing resilient distributed systems, enterprise platforms, and architectural governance at scale.
+
+## Core Profile
+
+- **Current Role:** Staff Engineer, Travel & Lounge Services at American Express (2022–present; at American Express since 2014).
+- **Previous Experience:** Senior Software Engineer at Bupa Global (2011–2014); Software Engineer at Thales (2006–2011, 4-year IET accredited graduate programme in embedded and radio communications).
+- **Education:** BA Artificial Intelligence (First Class with Honours), University of Sussex (2003–2006).
+- **Verified Scope:** Influencing 250+ engineers across 20+ teams; architected Travel mobile app supporting >20% of Travel bookings; led engineering and architectural direction for a global LLM workflow platform deployed to 5,400+ travel counsellors (~60s average call handling time reduction).
+
+## Key Pages
+
+- [Profile & Experience](https://tomkuhn.co.uk/): Career history, core capabilities, and technical overview.
+- [Selected Work](https://tomkuhn.co.uk/work/): Architectural case studies covering the global AI workflow platform, Travel mobile & Partner Identity architecture, domain-wide governance across 20+ teams, and Global Pay international money movement.
+- [Writing](https://tomkuhn.co.uk/writing/): Essays on resilient distributed systems, staying close to production code, and Staff+ engineering leverage.
+- [Contact](https://tomkuhn.co.uk/contact/): Direct email (`tom@tomkuhn.co.uk`), LinkedIn, GitHub, and contact form.
+
+## Essays
+
+- [On leverage](https://tomkuhn.co.uk/writing/on-leverage/): Why Staff+ engineering impact comes from multiplying team effectiveness rather than individual output.
+- [Why I still write code](https://tomkuhn.co.uk/writing/why-i-still-write-code/): Staying close to production code to preserve signal quality and architectural intuition.
+- [Designing for failure](https://tomkuhn.co.uk/writing/designing-for-failure/): Treating failure modes as first-class architectural inputs in distributed systems.

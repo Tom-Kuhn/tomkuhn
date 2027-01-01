@@ -1,13 +1,64 @@
+{% assign canonical_url = page.url | replace:'index.html','' | absolute_url %}
+{% assign robots_meta = page.robots | default: layout.robots %}
+{% assign og_image_url = page.image | default: '/assets/images/og-image.png' | absolute_url %}
+{% assign og_image_alt = page.image_alt | default: 'Tom Kuhn — Staff Engineer and Systems Architect' %}
+{% if page.url == "/" %}
+  {% assign page_title = site.title | append: " — " | append: site.tagline %}
+{% elsif page.layout == "tag" %}
+  {% assign page_title = "Essays tagged #" | append: page.title | append: " | " | append: site.title %}
+{% elsif page.seo_title %}
+  {% assign page_title = page.seo_title %}
+{% elsif page.title %}
+  {% assign page_title = page.title | append: " | " | append: site.title %}
+{% else %}
+  {% assign page_title = site.title | append: " — " | append: site.tagline %}
+{% endif %}
+{% if page.layout == "tag" %}
+  {% assign page_desc = "Technical essays by Tom Kuhn filed under #" | append: page.title | append: "." %}
+{% else %}
+  {% assign page_desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
+{% endif %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAFBF9">
 <script>
-try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark'){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}
+try{if(localStorage.getItem('color-scheme')==='dark'){document.querySelector('meta[name="color-scheme"]').content='dark';document.querySelector('meta[name="theme-color"]').content='#0D100F';}}catch(e){}
 </script>
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFBF9">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D100F">
+
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ page_desc | escape }}">
+<meta name="author" content="{{ site.author.name }}">
+{% if robots_meta %}<meta name="robots" content="{{ robots_meta }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_desc | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ og_image_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ og_image_alt | escape }}">
+{% if page.layout == "post" %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:author" content="{{ site.url }}/">
+{% endif %}
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@{{ site.twitter.username }}">
+<meta name="twitter:creator" content="@{{ site.author.twitter }}">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page_desc | escape }}">
+<meta name="twitter:image" content="{{ og_image_url }}">
+<meta name="twitter:image:alt" content="{{ og_image_alt | escape }}">
 
 <!-- Favicons -->
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
@@ -15,20 +66,8 @@ try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark'){docum
 <link rel="manifest" href="{{ '/assets/images/site.webmanifest' | relative_url }}">
 
 <!-- Preload primary self-hosted variable fonts -->
-<link rel="preload" href="{{ '/assets/fonts/familjen-grotesk-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-
-{% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
-
-{% if page.url == "/" %}
-<title>{{ site.title }} — {{ site.tagline }}</title>
-{% seo title=false %}
-{% else %}
-{% seo %}
-{% endif %}
-{% unless page.image %}
-<meta property="og:image" content="{{ '/assets/images/og-image.png' | absolute_url }}">
-{% endunless %}
+<link rel="preload" href="{{ '/assets/fonts/public-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/newsreader-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 {% feed_meta %}
 {% include schema.html %}

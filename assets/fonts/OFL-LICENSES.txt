@@ -1,13 +1,13 @@
 Self-hosted variable web fonts (WOFF2) — SIL Open Font License 1.1
 
-1. Familjen Grotesk
-   Copyright 2021 The Familjen Grotesk Project Authors
-   https://github.com/Familjen-Studio/Familjen-Grotesk
+1. Newsreader
+   Copyright 2020 The Newsreader Project Authors (Production Type)
+   https://github.com/productiontype/Newsreader
    Licensed under the SIL Open Font License, Version 1.1.
 
-2. Source Serif 4
-   Copyright 2014–2023 Adobe (http://www.adobe.com/)
-   https://github.com/adobe-fonts/source-serif
+2. Public Sans
+   Copyright 2019 United States Web Design System (USWDS)
+   https://github.com/uswds/public-sans
    Licensed under the SIL Open Font License, Version 1.1.
 
 3. JetBrains Mono

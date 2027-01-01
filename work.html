@@ -1,8 +1,10 @@
 ---
 layout: default
 title: "Selected Work"
+seo_title: "Selected Work — Systems Architecture Case Studies | Tom Kuhn"
 permalink: /work/
-description: "Selected architectural case studies by Tom Kuhn — Staff Engineer and systems architect covering AI operational platforms, Travel mobile architecture, governance across 20+ teams, and Global Pay."
+flush_bottom: true
+description: "Architectural case studies by Tom Kuhn covering global AI platforms, Travel mobile & Partner Identity, governance across 20+ teams, and Global Pay."
 ---
 <div class="container">
   <header class="page-masthead">
@@ -13,11 +15,13 @@ description: "Selected architectural case studies by Tom Kuhn — Staff Engineer
       </p>
     </div>
   </header>
+</div>
 
-  <div class="dossier-list">
+<section class="surface-band" aria-label="Architectural case studies">
+  <div class="container dossier-list">
     {% for item in site.data.work %}
     <article class="dossier-item" id="{{ item.id }}">
-      <aside class="dossier-rail" aria-label="Case study metadata for {{ item.title }}">
+      <aside class="dossier-rail" aria-label="Metadata for {{ item.title }}">
         <dl class="dossier-facts">
           <div class="dossier-fact">
             <dt>Organisation</dt>
@@ -37,15 +41,21 @@ description: "Selected architectural case studies by Tom Kuhn — Staff Engineer
           </div>
         </dl>
 
-        <figure class="dossier-schematic">
-          {% include work-schematic.html type=item.schematic %}
-          <figcaption class="dossier-schematic-caption">{{ item.schematic_caption }}</figcaption>
-        </figure>
+        <ul class="dossier-tags" aria-label="Architectural focus areas">
+          {% for topic in item.topics %}
+          <li class="dossier-tag">{{ topic }}</li>
+          {% endfor %}
+        </ul>
       </aside>
 
       <div class="dossier-body">
         <h2 class="dossier-title">{{ item.title }}</h2>
         <p class="dossier-lead">{{ item.summary }}</p>
+
+        <figure class="dossier-schematic">
+          {% include work-schematic.html type=item.schematic %}
+          <figcaption class="dossier-schematic-caption">{{ item.schematic_caption }}</figcaption>
+        </figure>
 
         <div class="dossier-columns">
           <div>
@@ -58,35 +68,40 @@ description: "Selected architectural case studies by Tom Kuhn — Staff Engineer
           </div>
         </div>
 
+        {% if item.tradeoffs.size > 0 %}
+        <div class="dossier-tradeoffs">
+          <h3 class="dossier-subhead">Key architectural trade-offs</h3>
+          <ul class="dossier-tradeoff-list">
+            {% for tradeoff in item.tradeoffs %}
+            <li>{{ tradeoff }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
         <div class="dossier-outcome">
-          <p class="dossier-outcome-label">Verified outcome</p>
+          <p class="dossier-outcome-label">Delivered outcome</p>
           <p class="dossier-outcome-text">{{ item.outcome }}</p>
         </div>
-
-        <ul class="topic-list" aria-label="Key architectural themes">
-          {% for topic in item.topics %}
-          <li class="topic-static">{{ topic }}</li>
-          {% endfor %}
-        </ul>
       </div>
     </article>
     {% endfor %}
   </div>
+</section>
 
-  <section class="editorial-band" aria-labelledby="work-cta-heading">
-    <div class="editorial-band-grid">
-      <div class="band-aside">
-        <h2 id="work-cta-heading">Further detail</h2>
-      </div>
-      <div>
-        <p class="dossier-lead dossier-cta-lead">
-          For full role history across American Express, Bupa Global, and Thales, review the complete profile or reach out directly to discuss systems architecture and Principal-level roles.
-        </p>
-        <div class="hero-actions">
-          <a href="{{ '/#experience' | relative_url }}" class="btn btn-secondary">View full experience</a>
-          <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Get in touch</a>
-        </div>
+<section class="surface-band surface-band--tinted" aria-labelledby="work-cta-heading">
+  <div class="container editorial-band-grid">
+    <div class="band-aside">
+      <h2 id="work-cta-heading">Further detail</h2>
+    </div>
+    <div>
+      <p class="dossier-lead dossier-cta-lead">
+        For full career progression across American Express, Bupa Global, and Thales, review the complete profile or get in touch to talk systems architecture.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Tom Kuhn</a>
+        <a href="{{ '/#experience' | relative_url }}" class="btn btn-secondary">View full experience</a>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>

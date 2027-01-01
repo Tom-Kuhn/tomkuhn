@@ -1,7 +1,8 @@
 ---
 layout: default
 permalink: /
-description: "Tom Kuhn — Staff Engineer and systems architect designing resilient distributed systems, enterprise platforms, and high-leverage engineering organisations."
+flush_bottom: true
+description: "Tom Kuhn — Staff Engineer and systems architect designing resilient distributed systems, enterprise platforms, and high-leverage engineering teams."
 ---
 {% assign profile = site.data.profile %}
 {% assign real_posts = site.posts | where_exp: "post", "post.tags.size > 0" %}
@@ -14,20 +15,29 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
         Staff Engineer architecting resilient systems at enterprise scale.
       </h1>
       <p class="hero-lead">
-        Twenty years spanning regulated embedded systems, enterprise platforms, and strategic technical leadership — currently shaping architecture and engineering direction across 250+ engineers at American Express.
+        Twenty years spanning regulated embedded systems, enterprise platforms, and technical leadership, currently shaping architecture and engineering direction across 250+ engineers at American Express.
       </p>
+
+      <p class="print-only">
+        <span>{{ site.email }}</span>
+        <span>{{ site.url }}</span>
+        <span>United Kingdom</span>
+      </p>
+
       <div class="hero-actions">
         <a href="{{ '/work/' | relative_url }}" class="btn btn-primary">
           Selected work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
         </a>
-        <a href="{{ '/contact/' | relative_url }}" class="btn btn-secondary">Get in touch</a>
+        <a href="{{ '/contact/' | relative_url }}" class="btn btn-secondary">Contact Tom Kuhn</a>
         <button type="button" class="btn btn-secondary" data-print-cv>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-            <rect x="6" y="14" width="12" height="8"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
           </svg>
           Print CV
         </button>
@@ -36,13 +46,8 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
 
     <figure class="portrait-plate">
       <div class="portrait-frame">
-        <img
-          src="{{ '/assets/images/tk.jpeg' | relative_url }}"
-          alt="Portrait of Tom Kuhn outdoors"
-          width="400"
-          height="400"
-          fetchpriority="high"
-          class="portrait-img">
+        <img src="{{ '/assets/images/tk.jpeg' | relative_url }}" alt="Portrait of Tom Kuhn outdoors" width="400"
+          height="400" fetchpriority="high" class="portrait-img">
       </div>
       <figcaption class="portrait-caption">
         <span class="portrait-caption-name">{{ site.title }}</span>
@@ -51,60 +56,72 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
     </figure>
   </div>
 
-  <!-- Verified Scope Ledger (grounded strictly in _data/profile.yml) -->
-  <div class="scope-ledger" role="list" aria-label="Verified scope highlights">
-    <div class="scope-cell" role="listitem">
+  <!-- Verified Scope Ledger (native <ul>, strictly grounded in _data/profile.yml) -->
+  <ul class="scope-ledger" aria-label="Career scope highlights">
+    <li class="scope-cell">
       <span class="scope-value">250+ engineers</span>
       <span class="scope-label">Influenced across 20+ teams within American Express Travel &amp; Lounge Services.</span>
-    </div>
-    <div class="scope-cell" role="listitem">
+    </li>
+    <li class="scope-cell">
       <span class="scope-value">5,400+ counsellors</span>
-      <span class="scope-label">Served globally by an LLM workflow platform cutting average call handling by ~60s.</span>
-    </div>
-    <div class="scope-cell" role="listitem">
+      <span class="scope-label">Served globally by an LLM workflow platform cutting average call handling by
+        ~60s.</span>
+    </li>
+    <li class="scope-cell">
       <span class="scope-value">&gt;20% bookings</span>
-      <span class="scope-label">Supported by the Travel mobile application architected to enterprise mobile strategy.</span>
-    </div>
-  </div>
+      <span class="scope-label">Supported by the Travel mobile application architected to enterprise mobile
+        strategy.</span>
+    </li>
+  </ul>
 </section>
 
 <!-- Profile / About -->
-<section class="editorial-band container" id="about" aria-labelledby="about-heading">
-  <div class="editorial-band-grid">
+<section class="surface-band" id="about" aria-labelledby="about-heading">
+  <div class="container editorial-band-grid">
     <div class="band-aside">
       <h2 id="about-heading">Profile</h2>
-      <p class="band-description">Operating at the intersection of architecture, hands-on engineering, and executive alignment.</p>
+      <p class="band-description">Operating at the intersection of architecture, hands-on engineering, and executive
+        alignment.</p>
     </div>
 
     <div>
       <div class="bio-prose">
         {% assign bio_paragraphs = profile.bio | strip | split: "
 
-" %}
+        " %}
         {% for para in bio_paragraphs %}
-          <p>{{ para | strip }}</p>
+        <p>{{ para | strip }}</p>
         {% endfor %}
       </div>
 
       <div class="direct-channels">
         <a href="mailto:{{ site.email }}" class="text-action-link">{{ site.email }}</a>
-        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" class="text-action-link" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/{{ site.github_username }}" class="text-action-link" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" class="text-action-link" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+          <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <span class="visually-hidden"> (opens in new tab)</span>
+        </a>
+        <a href="https://github.com/{{ site.github_username }}" class="text-action-link" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <span class="visually-hidden"> (opens in new tab)</span>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Selected Impact Preview -->
-<section class="editorial-band container no-print" id="selected-work" aria-labelledby="work-preview-heading">
-  <div class="editorial-band-grid">
+<!-- Selected Work Preview (Tinted Surface Band) -->
+<section class="surface-band surface-band--tinted no-print" id="selected-work" aria-labelledby="work-preview-heading">
+  <div class="container editorial-band-grid">
     <div class="band-aside">
       <h2 id="work-preview-heading">Selected work</h2>
-      <p class="band-description">Flagship systems, governance frameworks, and enterprise platform transformations.</p>
+      <p class="band-description">Flagship systems, architectural trade-offs, and enterprise platform transformations.</p>
       <a href="{{ '/work/' | relative_url }}" class="text-action-link">
-        Full case studies
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
+        View all case studies
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
       </a>
     </div>
@@ -118,7 +135,10 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
         </div>
         <div class="index-content">
           <h3 class="index-title">
-            <a href="{{ '/work/#' | append: item.id | relative_url }}">{{ item.title }}</a>
+            <a href="{{ '/work/#' | append: item.id | relative_url }}">
+              <span>{{ item.title }}</span>
+              <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
           </h3>
           <p class="index-summary">{{ item.summary }}</p>
         </div>
@@ -130,15 +150,16 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
 
 <!-- Recent Writing -->
 {% if real_posts.size > 0 %}
-<section class="editorial-band container no-print" id="writing" aria-labelledby="writing-heading">
-  <div class="editorial-band-grid">
+<section class="surface-band no-print" id="writing" aria-labelledby="writing-heading">
+  <div class="container editorial-band-grid">
     <div class="band-aside">
       <h2 id="writing-heading">Recent writing</h2>
-      <p class="band-description">Notes on designing resilient systems, staying close to code, and engineering leverage.</p>
+      <p class="band-description">Essays on resilient systems, staying close to code, and Staff+ engineering leverage.</p>
       <a href="{{ '/writing/' | relative_url }}" class="text-action-link">
         All writing
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
       </a>
     </div>
@@ -149,12 +170,15 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
       {% assign mins = words | plus: 219 | divided_by: 220 %}
       <li class="index-row index-row--split">
         <div class="index-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
           <span>{{ mins }} min read</span>
         </div>
         <div class="index-content">
           <h3 class="index-title">
-            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <a href="{{ post.url | relative_url }}">
+              <span>{{ post.title }}</span>
+              <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
           </h3>
           {% if post.description %}
           <p class="index-summary">{{ post.description }}</p>
@@ -169,12 +193,13 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
 </section>
 {% endif %}
 
-<!-- Experience Ledger -->
-<section class="editorial-band editorial-band--anchor container" id="experience" aria-labelledby="experience-heading">
-  <div class="editorial-band-grid">
+<!-- Experience Ledger (Tinted Surface Band) -->
+<section class="surface-band surface-band--tinted" id="experience" aria-labelledby="experience-heading">
+  <div class="container editorial-band-grid">
     <div class="band-aside">
       <h2 id="experience-heading">Experience</h2>
-      <p class="band-description">Career progression from regulated embedded engineering to enterprise Staff architecture.</p>
+      <p class="band-description">Career progression from regulated embedded engineering to enterprise Staff
+        architecture.</p>
     </div>
 
     <div class="career-list">
@@ -184,13 +209,12 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
         <div class="company-head">
           <div class="company-identity">
             {% if company.logo %}
-            <div class="logo-plate">
+            <div class="logo-plate{% if company.logo_wide %} logo-plate--wide{% endif %}">
               <img
-                src="{{ company.logo | replace: ' ', '%20' | relative_url }}"
+                src="{{ company.logo | relative_url }}"
                 alt="{{ company.company }} logo"
-                width="40"
-                height="40"
-                decoding="async">
+                width="{% if company.logo_wide %}96{% else %}40{% endif %}"
+                height="{% if company.logo_wide %}12{% else %}40{% endif %}">
             </div>
             {% endif %}
             <div>
@@ -213,9 +237,9 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
         <div class="company-summary">
           {% assign summary_paragraphs = company.summary | strip | split: "
 
-" %}
+          " %}
           {% for spara in summary_paragraphs %}
-            <p>{{ spara | strip }}</p>
+          <p>{{ spara | strip }}</p>
           {% endfor %}
         </div>
         {% endif %}
@@ -225,8 +249,9 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
           <details class="role-disclosure" id="{{ role.id }}" {% if role.expanded %}open{% endif %}>
             <summary class="role-summary">
               <span class="role-summary-left">
-                <svg class="role-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6"/>
+                <svg class="role-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
                 </svg>
                 <span class="role-title">{{ role.title }}</span>
               </span>
@@ -248,9 +273,9 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
   </div>
 </section>
 
-<!-- Education -->
-<section class="editorial-band container" id="education" aria-labelledby="education-heading">
-  <div class="editorial-band-grid">
+<!-- Education & Capabilities -->
+<section class="surface-band" id="education" aria-labelledby="education-heading">
+  <div class="container editorial-band-grid">
     <div class="band-aside">
       <h2 id="education-heading">Education</h2>
     </div>
@@ -262,11 +287,10 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
           {% if edu.logo %}
           <div class="logo-plate">
             <img
-              src="{{ edu.logo | replace: ' ', '%20' | relative_url }}"
+              src="{{ edu.logo | relative_url }}"
               alt="{{ edu.institution }} logo"
               width="40"
-              height="40"
-              decoding="async">
+              height="40">
           </div>
           {% endif %}
           <div>
@@ -281,19 +305,19 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
   </div>
 </section>
 
-<!-- Capabilities Matrix -->
-<section class="editorial-band container" id="capabilities" aria-labelledby="capabilities-heading">
-  <div class="editorial-band-grid">
+<section class="surface-band" id="capabilities" aria-labelledby="capabilities-heading">
+  <div class="container editorial-band-grid">
     <div class="band-aside">
       <h2 id="capabilities-heading">Capabilities</h2>
-      <p class="band-description">Core leadership domains, systems architecture specialisms, and primary engineering stack.</p>
+      <p class="band-description">Core leadership domains, systems architecture specialisms, and primary engineering
+        stack.</p>
     </div>
 
     <div class="capabilities-grid">
       {% for group in profile.skills %}
       <div class="capability-group">
         <h3 class="capability-heading">{{ group.category }}</h3>
-        <ul class="capability-list {% if group.category == 'Technologies' or group.category == 'Personal Interests' %}capability-list--inline{% endif %}">
+        <ul class="capability-list{% if group.category == 'Technologies' %} capability-list--tech{% elsif group.category == 'Personal Interests' %} capability-list--prose{% endif %}">
           {% for skill in group.items %}
           <li>{{ skill }}</li>
           {% endfor %}

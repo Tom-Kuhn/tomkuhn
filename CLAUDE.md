@@ -12,19 +12,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a custom Jekyll 4.4 static site deployed to GitHub Pages (`https://tomkuhn.co.uk`):
 
-- `_config.yml` — Site configuration (title, tagline, email, SEO/Twitter defaults, plugins)
-- `_data/profile.yml` — Career history, bio, education, and capabilities powering `/`
-- `_data/work.yml` — Selected Impact architectural case studies powering `/work/`, homepage preview, and `/search/`
-- `_posts/` — Long-form essays in `YEAR-MONTH-DAY-title.md` format (`/writing/:title/`)
-- `_layouts/` & `_includes/` — Shared architectural templates, header/footer, inline SVGs, and JSON-LD schema
-- `_sass/` & `assets/css/main.scss` — Modular bespoke SCSS (Formal Precision WCAG 2.2 AAA system, `@media print` CV)
-- `assets/fonts/` — Self-hosted SIL OFL variable WOFF2 fonts (`Familjen Grotesk`, `Source Serif 4`, `JetBrains Mono`)
+- `_config.yml` — Site configuration (title, tagline, email, Twitter/social metadata, compressed Sass, plugins)
+- `_data/profile.yml` — First-person bio, career history, education, and capabilities powering `/` and `/search/`
+- `_data/work.yml` — Selected Work architectural case studies (with trade-offs and schematics) powering `/work/`, `/` preview, and `/search/`
+- `_posts/` — Technical essays in `YEAR-MONTH-DAY-title.md` format (`/writing/:title/`)
+- `_layouts/` & `_includes/` — Shared architectural templates, frosted top header, unified JSON-LD `@graph` (`schema.html`), bespoke SEO tags (`head.html`), and adaptive SVG schematics (`work-schematic.html`)
+- `_sass/` & `assets/css/main.scss` — Modular bespoke compressed SCSS (Formal Precision WCAG 2.2 AAA system, `@media print` CV)
+- `assets/fonts/` — Self-hosted SIL OFL variable WOFF2 fonts (`Newsreader`, `Public Sans`, `JetBrains Mono`)
+- `sitemap.xml`, `robots.txt`, `llms.txt`, `favicon.ico` — Root SEO, GEO, and browser metadata assets
 - `_site/` — Generated output directory (ignored in git)
 
 ## Key Architecture
 
-- **Theme**: Custom (no Minima, Tailwind CDN, UIKit, or Font Awesome dependencies)
-- **Plugins**: `jekyll-feed`, `jekyll-seo-tag`, `jekyll-archives`, `jekyll-sitemap`
+- **Theme**: Custom zero-CDN architecture (no Minima, Tailwind CDN, UIKit, Font Awesome, Google Fonts CDN, or jsDelivr Lunr)
+- **Plugins**: `jekyll-feed`, `jekyll-archives`
 - **Design & Product Docs**: `PRODUCT.md`, `DESIGN.md`, and `BRAND_STYLE_GUIDE.md` — all frontend changes must conform to the Formal Precision WCAG 2.2 AAA system.
 
 ## Agent Hooks

@@ -1,10 +1,10 @@
 /* ==========================================================================
    Formal Precision — Progressive Client Enhancements
-   - Two-state WCAG AAA theme toggle synced with <meta name="color-scheme">
+   - Two-state Light/Dark toggle synced with color-scheme & theme-color metas
    - Native <dialog> mobile navigation drawer
    - Expand all / Collapse all controls for career <details> disclosures
    - Automatic full-expansion of <details> during CV printing
-   - Keyboard accessibility for scrollable code blocks + '/' search shortcut
+   - Keyboard accessibility for scrollable code blocks + Cmd/Ctrl+K shortcut
    ========================================================================== */
 
 (function () {
@@ -12,10 +12,8 @@
 
   var STORAGE_KEY = "color-scheme";
   var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-
-  function getSystemScheme() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  var themeToggle = document.getElementById("theme-toggle");
 
   function getStoredScheme() {
     try {
@@ -27,37 +25,36 @@
   }
 
   function applyColorScheme(value) {
-    if (!colorSchemeMeta) return;
-    colorSchemeMeta.content = value === "light" || value === "dark" ? value : "light dark";
+    var scheme = value === "dark" ? "dark" : "light";
+    if (colorSchemeMeta) {
+      colorSchemeMeta.content = scheme;
+    }
+    if (themeColorMeta) {
+      themeColorMeta.content = scheme === "dark" ? "#0D100F" : "#FAFBF9";
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(scheme === "dark"));
+    }
   }
 
-  /* Two-state toggle: switches to opposite of currently rendered scheme;
-     removes stored override when returning to current system preference. */
-  var themeToggle = document.getElementById("theme-toggle");
+  /* Sync initial aria-pressed state */
+  applyColorScheme(getStoredScheme() || (colorSchemeMeta ? colorSchemeMeta.content : "light"));
+
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      var system = getSystemScheme();
-      var current = getStoredScheme() || system;
+      var current = (colorSchemeMeta && colorSchemeMeta.content === "dark") ? "dark" : "light";
       var target = current === "dark" ? "light" : "dark";
-
-      if (target === system) {
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {}
-        applyColorScheme("light dark");
-      } else {
-        try {
-          localStorage.setItem(STORAGE_KEY, target);
-        } catch (e) {}
-        applyColorScheme(target);
-      }
+      try {
+        localStorage.setItem(STORAGE_KEY, target);
+      } catch (e) {}
+      applyColorScheme(target);
     });
   }
 
   /* Keep theme synced across open tabs */
   window.addEventListener("storage", function (event) {
     if (event.key === STORAGE_KEY) {
-      applyColorScheme(event.newValue);
+      applyColorScheme(event.newValue || "light");
     }
   });
 
@@ -65,7 +62,6 @@
   var drawer = document.getElementById("mobile-drawer");
   var openBtn = document.getElementById("mobile-menu-open");
   var closeBtn = document.getElementById("mobile-menu-close");
-  var drawerPanel = drawer ? drawer.querySelector(".mobile-drawer-panel") : null;
 
   if (drawer && openBtn && typeof drawer.showModal === "function") {
     openBtn.addEventListener("click", function () {
@@ -164,27 +160,17 @@
     }
   });
 
-  /* ── Keyboard shortcut: '/' or Cmd/Ctrl+K to open or focus Search ── */
+  /* ── Global Cmd/Ctrl+K shortcut to open or focus Search ── */
   document.addEventListener("keydown", function (event) {
-    var active = document.activeElement;
-    var inEditable =
-      active &&
-      (active.tagName === "INPUT" ||
-        active.tagName === "TEXTAREA" ||
-        active.tagName === "SELECT" ||
-        active.isContentEditable);
-
     var isCmdK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
-    var isSlash = !event.metaKey && !event.ctrlKey && !event.altKey && event.key === "/";
-
-    if (!isCmdK && !(isSlash && !inEditable)) return;
+    if (!isCmdK) return;
 
     var searchInput = document.getElementById("search-input");
     if (searchInput) {
       event.preventDefault();
       searchInput.focus();
       searchInput.select();
-    } else if (isCmdK) {
+    } else {
       event.preventDefault();
       window.location.href = "/search/";
     }

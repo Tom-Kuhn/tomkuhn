@@ -1,12 +1,13 @@
 /* ==========================================================================
    Formal Precision — Design Tokens & WCAG 2.2 AAA Light/Dark Theme Mapping
-   Every text/ground combination is verified >= 7.7:1 (AAA).
+   Default polarity: Light. Dark theme activates via explicit toggle.
+   Every text/ground combination is verified >= 7.6:1 (WCAG 2.2 AAA).
    Interactive boundaries and focus indicators are verified >= 4.9:1.
    ========================================================================== */
 
 @layer tokens {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
 
     /* ── Light Theme (Default) ── */
     --bg-canvas:     #FAFBF9;
@@ -17,9 +18,10 @@
     --ink-secondary: #353D39;
     --ink-muted:     #444E49;
 
-    --accent:        #0A4F3C;
-    --accent-hover:  #063629;
-    --accent-subtle: #E4EFEA;
+    /* Signal Pine: 8.25:1 on canvas, 7.67:1 on surface, 7.64:1 on accent-subtle */
+    --accent:        #03573B;
+    --accent-hover:  #023D29;
+    --accent-subtle: #E4F3EC;
     --accent-ink:    #FFFFFF;
 
     --border-subtle: #D4D9D5;
@@ -28,40 +30,40 @@
 
     --error:         #8C161D;
     --error-bg:      #FBF0F1;
-    --focus-ring:    #0A4F3C;
+    --focus-ring:    #03573B;
 
     /* Syntax tokens (WCAG AAA on --bg-surface #F1F3EF) */
-    --code-keyword:  #0A4F3C;
+    --code-keyword:  #03573B;
     --code-string:   #6B2D0F;
     --code-comment:  #444E49;
     --code-number:   #1B437A;
     --code-type:     #582266;
 
-    /* ── Typography ── */
-    --font-display: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-serif:   "Source Serif 4", Georgia, "Times New Roman", serif;
+    /* ── Typography (Strictly separated voices) ── */
+    --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-body:    "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono:    "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 
-    --text-display: clamp(2.625rem, 5.8vw, 4.5rem);
-    --text-h1:      clamp(2.125rem, 4.2vw, 3.375rem);
-    --text-h2:      clamp(1.5rem, 2.5vw, 2.0625rem);
+    --text-display: clamp(2.625rem, 6vw, 4.75rem);
+    --text-h1:      clamp(2.25rem, 4.5vw, 3.625rem);
+    --text-h2:      clamp(1.625rem, 2.7vw, 2.25rem);
     --text-h3:      clamp(1.1875rem, 1.5vw, 1.375rem);
-    --text-lead:    clamp(1.125rem, 1.4vw, 1.3125rem);
-    --text-body:    1.0625rem;
-    --text-prose:   1.125rem;
+    --text-lead:    clamp(1.125rem, 1.35vw, 1.25rem);
+    --text-body:    1rem;
+    --text-prose:   1.0625rem;
     --text-sm:      0.9375rem;
     --text-xs:      0.8125rem;
 
-    --leading-display: 1.04;
+    --leading-display: 1.06;
     --leading-tight:   1.14;
-    --leading-snug:    1.3;
+    --leading-snug:    1.32;
     --leading-body:    1.62;
     --leading-prose:   1.74;
 
-    /* ── Layout & Spacing ── */
+    /* ── Layout & Spacing (3 consolidated breakpoints: 44rem, 54rem, 60rem) ── */
     --container-max: 72rem;
     --measure-prose: 65ch;
-    --gutter-x:      clamp(1.25rem, 4vw, 3rem);
+    --gutter-x:      clamp(1rem, 4vw, 3rem);
     --header-height: 4.5rem;
 
     --space-1:  0.25rem;
@@ -85,11 +87,7 @@
     --dur-med:  240ms;
   }
 
-  /* Reflect explicit <meta name="color-scheme"> override in CSS */
-  :root:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
-  }
-
+  /* Explicit Dark Theme (toggled via <meta name="color-scheme" content="dark">) */
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
 
@@ -101,6 +99,7 @@
     --ink-secondary: #CCD6D1;
     --ink-muted:     #AEBCB5;
 
+    /* Luminous Mineral Pine: 11.53:1 on canvas, 10.53:1 on surface, 9.57:1 on elevated */
     --accent:        #7ADBB9;
     --accent-hover:  #A1EBD1;
     --accent-subtle: #142B23;
@@ -119,38 +118,6 @@
     --code-comment:  #AEBCB5;
     --code-number:   #9BC8FF;
     --code-type:     #DDB4F6;
-  }
-
-  /* Follow OS dark preference when user has not pinned light */
-  @media (prefers-color-scheme: dark) {
-    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-      --bg-canvas:     #0D100F;
-      --bg-surface:    #151B18;
-      --bg-elevated:   #1C2420;
-
-      --ink-primary:   #F5F7F5;
-      --ink-secondary: #CCD6D1;
-      --ink-muted:     #AEBCB5;
-
-      --accent:        #7ADBB9;
-      --accent-hover:  #A1EBD1;
-      --accent-subtle: #142B23;
-      --accent-ink:    #0A1410;
-
-      --border-subtle: #28332E;
-      --border-strong: #84948C;
-      --border-ink:    #E6ECE8;
-
-      --error:         #FF9DA3;
-      --error-bg:      #2B1416;
-      --focus-ring:    #7ADBB9;
-
-      --code-keyword:  #7ADBB9;
-      --code-string:   #F2C58F;
-      --code-comment:  #AEBCB5;
-      --code-number:   #9BC8FF;
-      --code-type:     #DDB4F6;
-    }
   }
 
   /* Forced Colors Mode (Windows High Contrast) */

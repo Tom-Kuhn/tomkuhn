@@ -1,15 +1,16 @@
 ---
 layout: default
 title: "Contact"
+seo_title: "Contact Tom Kuhn — Staff Engineer & Systems Architect"
 permalink: /contact/
-description: "Get in touch with Tom Kuhn — Staff Engineer and systems architect based in the UK. Open to thoughtful conversations on Principal engineering roles, distributed systems, and architecture."
+description: "Contact Tom Kuhn, UK-based Staff Engineer and systems architect, for conversations on Principal engineering roles, distributed systems, and architecture."
 ---
 <div class="container">
   <header class="page-masthead">
     <div class="page-masthead-grid">
       <h1>Contact</h1>
       <p class="page-masthead-subtitle">
-        Happy to hear from engineering leaders, recruiters, and engineers discussing Principal-level roles, distributed systems, or architectural challenges.
+        Always glad to hear from engineering leaders, peers, and teams discussing distributed systems, architectural challenges, or Principal-level opportunities.
       </p>
     </div>
   </header>
@@ -18,7 +19,7 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
     <div>
       <h2>Direct channels</h2>
       <p class="dossier-text contact-intro">
-        Send a message via the form or reach me directly by email or LinkedIn. I typically respond within a few days.
+        Based in the United Kingdom (GMT/BST). Send a note via the form or reach me directly by email or LinkedIn. I typically respond within a few days.
       </p>
 
       <ul class="contact-channels">
@@ -29,15 +30,23 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
           </a>
         </li>
         <li>
-          <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" class="contact-channel-link" target="_blank" rel="noopener">
+          <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" class="contact-channel-link" target="_blank" rel="noopener noreferrer">
             <span class="contact-channel-label">LinkedIn</span>
-            <span class="contact-channel-value">linkedin.com/in/{{ site.linkedin_username }}</span>
+            <span class="contact-channel-value">
+              linkedin.com/in/{{ site.linkedin_username }}
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              <span class="visually-hidden"> (opens in new tab)</span>
+            </span>
           </a>
         </li>
         <li>
-          <a href="https://github.com/{{ site.github_username }}" class="contact-channel-link" target="_blank" rel="noopener">
+          <a href="https://github.com/{{ site.github_username }}" class="contact-channel-link" target="_blank" rel="noopener noreferrer">
             <span class="contact-channel-label">GitHub</span>
-            <span class="contact-channel-value">github.com/{{ site.github_username }}</span>
+            <span class="contact-channel-value">
+              github.com/{{ site.github_username }}
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              <span class="visually-hidden"> (opens in new tab)</span>
+            </span>
           </a>
         </li>
       </ul>
@@ -45,13 +54,15 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
 
     <section aria-labelledby="contact-form-heading">
       <h2 id="contact-form-heading" class="contact-form-heading">Send a message</h2>
+      <p class="contact-required-note">Fields marked <span class="form-required" aria-hidden="true">*</span> are required.</p>
 
       <form
         id="contact-form"
         action="https://formspree.io/f/{{ site.formspree_id }}"
         method="POST"
-        class="contact-form"
-        novalidate>
+        class="contact-form">
+
+        <div id="form-error-summary" class="form-error-summary" role="alert" tabindex="-1" hidden></div>
 
         <!-- Honeypot anti-spam field hidden from users and assistive tech -->
         <div class="form-honeypot" aria-hidden="true">
@@ -72,7 +83,7 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
             autocomplete="name"
             enterkeyhint="next"
             aria-describedby="contact-name-error">
-          <span id="contact-name-error" class="form-error" role="alert"></span>
+          <span id="contact-name-error" class="form-error"></span>
         </div>
 
         <div class="form-field">
@@ -93,11 +104,11 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
             enterkeyhint="next"
             aria-describedby="contact-email-hint contact-email-error">
           <span id="contact-email-hint" class="form-hint">Used only to reply to your message.</span>
-          <span id="contact-email-error" class="form-error" role="alert"></span>
+          <span id="contact-email-error" class="form-error"></span>
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="contact-subject">Subject</label>
+          <label class="form-label" for="contact-subject">Subject (optional)</label>
           <input
             class="form-control"
             type="text"
@@ -117,7 +128,7 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
             required
             rows="6"
             aria-describedby="contact-message-error"></textarea>
-          <span id="contact-message-error" class="form-error" role="alert"></span>
+          <span id="contact-message-error" class="form-error"></span>
         </div>
 
         <div>
@@ -138,15 +149,25 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
   var form = document.getElementById("contact-form");
   if (!form) return;
 
+  /* Progressively disable browser popup bubbles only when JS validation runs */
+  form.noValidate = true;
+
+  var summaryEl = document.getElementById("form-error-summary");
   var statusEl = document.getElementById("form-status");
   var submitBtn = document.getElementById("contact-submit");
+  var submitting = false;
+
+  var errorIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+
   var fields = [
     {
+      id: "contact-name",
       el: document.getElementById("contact-name"),
       err: document.getElementById("contact-name-error"),
       validate: function (v) { return v.trim().length > 0 ? "" : "Please enter your name."; }
     },
     {
+      id: "contact-email",
       el: document.getElementById("contact-email"),
       err: document.getElementById("contact-email-error"),
       validate: function (v) {
@@ -155,6 +176,7 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
       }
     },
     {
+      id: "contact-message",
       el: document.getElementById("contact-message"),
       err: document.getElementById("contact-message-error"),
       validate: function (v) { return v.trim().length > 0 ? "" : "Please include a short message."; }
@@ -164,11 +186,27 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
   function showError(field, msg) {
     if (msg) {
       field.el.setAttribute("aria-invalid", "true");
-      field.err.textContent = "Error: " + msg;
+      field.err.innerHTML = errorIconSvg + "<span>Error: " + msg + "</span>";
     } else {
       field.el.removeAttribute("aria-invalid");
       field.err.textContent = "";
     }
+  }
+
+  function renderSummary(invalidFields) {
+    if (!summaryEl) return;
+    if (invalidFields.length === 0) {
+      summaryEl.hidden = true;
+      summaryEl.innerHTML = "";
+      return;
+    }
+    var html = '<p class="form-error-summary-title">Please fix the following before sending:</p><ul>';
+    invalidFields.forEach(function (item) {
+      html += '<li><a href="#' + item.field.id + '">' + item.msg + '</a></li>';
+    });
+    html += "</ul>";
+    summaryEl.innerHTML = html;
+    summaryEl.hidden = false;
   }
 
   fields.forEach(function (field) {
@@ -187,22 +225,31 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
   });
 
   form.addEventListener("submit", function (event) {
-    var firstInvalid = null;
+    if (submitting) {
+      event.preventDefault();
+      return;
+    }
+
+    var invalidFields = [];
     fields.forEach(function (field) {
       var msg = field.validate(field.el.value);
       showError(field, msg);
-      if (msg && !firstInvalid) firstInvalid = field.el;
+      if (msg) invalidFields.push({ field: field, msg: msg });
     });
 
-    if (firstInvalid) {
+    renderSummary(invalidFields);
+
+    if (invalidFields.length > 0) {
       event.preventDefault();
-      firstInvalid.focus();
+      invalidFields[0].field.el.focus();
       return;
     }
 
     if (!window.fetch) return;
     event.preventDefault();
-    submitBtn.disabled = true;
+    submitting = true;
+    submitBtn.setAttribute("aria-disabled", "true");
+    submitBtn.setAttribute("aria-busy", "true");
     submitBtn.textContent = "Sending...";
     statusEl.removeAttribute("data-state");
     statusEl.textContent = "";
@@ -215,6 +262,7 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
       .then(function (res) {
         if (res.ok) {
           form.reset();
+          renderSummary([]);
           statusEl.textContent = "Message sent. Thank you — I will reply as soon as I can.";
         } else {
           throw new Error("Submission failed");
@@ -222,10 +270,12 @@ description: "Get in touch with Tom Kuhn — Staff Engineer and systems architec
       })
       .catch(function () {
         statusEl.setAttribute("data-state", "error");
-        statusEl.textContent = "Unable to send via the form right now. Please email {{ site.email }} directly.";
+        statusEl.innerHTML = 'Unable to send via the form right now. Please email <a href="mailto:{{ site.email }}">{{ site.email }}</a> directly.';
       })
       .finally(function () {
-        submitBtn.disabled = false;
+        submitting = false;
+        submitBtn.removeAttribute("aria-disabled");
+        submitBtn.removeAttribute("aria-busy");
         submitBtn.textContent = "Send message";
       });
   });
