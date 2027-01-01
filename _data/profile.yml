@@ -23,7 +23,7 @@ experience:
         id: role-amex-staff
         bullets:
           - "Architected a new Travel mobile app aligned to the enterprise mobile strategy, supporting more than 20% of Travel bookings."
-          - "Defined and institutionalised a TLS-wide architectural governance framework and review board spanning 20+ teams, improving alignment, traceability, and decision consistency."
+          - "Established a TLS-wide architectural governance framework and review board across 20+ teams, improving alignment, traceability, and decision consistency."
           - "Influenced Enterprise Identity and external partners to introduce a new Partner Identity token capability enabling third-party initiated calls into internal Amex APIs from the Travel mobile app."
           - "Led alignment across multiple engineering teams and leaders for a shared travel-counsellor workflow assistant platform, enabling delivery of the first production demo within tight timelines."
           - "Defined the engineering and architectural direction for one of American Express' earliest AI-enabled operational platforms, integrating LLM-driven workflow assistance into globally distributed servicing operations under strict reliability and compliance constraints. Deployed globally to 5,400+ travel counsellors, reducing average call handling time by ~60 seconds."
@@ -58,7 +58,7 @@ experience:
     summary: |
       I provide strategic engineering and architectural leadership across the Travel & Lounge Services (TLS) domain, influencing more than 250 engineers and partnering closely with Product and Technology Directors and VPs to shape technical direction and delivery strategy.
 
-      I lead cross-functional initiatives spanning multiple teams, solving distributed-system and platform modernisation problems across enterprise boundaries while balancing resiliency, operational risk, delivery constraints, and long-term platform evolution.
+      I lead cross-functional initiatives across multiple teams, solving distributed-system and platform modernisation problems across enterprise boundaries while balancing resilience, operational risk, delivery constraints, and long-term platform evolution.
 
   - company: Bupa Global
     headline: "Senior Software Engineer · 2011 — 2014"

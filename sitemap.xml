@@ -16,7 +16,8 @@ sitemap: false
   <url>
     <loc>{{ site.url }}/contact/</loc>
   </url>
-  {% for post in site.posts %}
+  {% assign real_posts = site.posts | where_exp: "post", "post.tags.size > 0" %}
+  {% for post in real_posts %}
   <url>
     <loc>{{ post.url | absolute_url }}</loc>
     <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>

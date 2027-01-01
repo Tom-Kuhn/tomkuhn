@@ -10,14 +10,14 @@
 **World:** *Formal Precision* — modern technical editorial built on alternating subtle cool surface bands, Obsidian (`#1C1D21`) ink/canvas anchoring, Architectural Cobalt accents, generous spacing, restrained architectural schematics, and strictly separated typography.
 
 - **Spatial grouping over rule clutter:** Top-level page rhythm alternates full-bleed `--bg-canvas` (`#F8F9FB`) and `--bg-surface` (`#EFF2F6`) bands instead of stacking heavy dark divider lines. Hairline `1px` rules (`--border-subtle`) appear only between adjacent list items or sibling case studies, never under the last item in a list.
-- **Frosted architectural chrome:** Sticky top navigation shares `--bg-surface` with the footer (with translucent `backdrop-filter: blur(14px)` where supported, opaque fallback, and `prefers-reduced-transparency: reduce` respect).
+- **Frosted architectural chrome:** Sticky top navigation shares `--bg-surface` with the footer (using `95%` `color-mix` opacity + `backdrop-filter: blur(14px)` so scrolled text maintains `>= 7.5:1` AAA contrast, opaque fallback, `prefers-reduced-transparency: reduce` respect, and a restrained scrolled elevation shadow).
 - **Breakpoints (consolidated to 3 tiers):** `44rem` (704px — desktop nav & 2-col layouts), `54rem` (864px — masthead & footer columns), `60rem` (960px — 4fr/8fr asymmetric editorial bands & sticky rails).
 
 ---
 
 ## 2. Colour System (Verified WCAG 2.2 AAA)
 
-The site defaults to **Light Mode** (`<meta name="color-scheme" content="light">`) using **Obsidian (`#1C1D21`)** as primary ink on cool alabaster paper, and switches cleanly to **Obsidian Dark Mode (`#1C1D21` canvas)** via the persisted header toggle (keeping `<meta name="theme-color">` and `aria-pressed` synchronized).
+The site defaults to **Light Mode** (`<meta name="color-scheme" content="light">`) using **Obsidian (`#1C1D21`)** as primary ink on cool alabaster paper, and switches cleanly to **Obsidian Dark Mode (`#1C1D21` canvas)** via the persisted header toggle (keeping `<meta name="theme-color">` and `aria-pressed` synchronised).
 
 ### Light Mode (Default — Cool Alabaster + Obsidian Ink)
 
@@ -25,7 +25,7 @@ The site defaults to **Light Mode** (`<meta name="color-scheme" content="light">
 |---|---|---|---|
 | `--bg-canvas` | `#F8F9FB` | Primary page ground | — |
 | `--bg-surface` | `#EFF2F6` | Alternating bands, header, footer, code/schematic surface | — |
-| `--bg-elevated` | `#FFFFFF` | Inputs, hover button fills, logo plates | — |
+| `--bg-elevated` | `#FFFFFF` | Inputs, hover button fills (logo plates explicitly use `#FFFFFF` in both themes) | — |
 | `--ink-primary` | `#1C1D21` | Obsidian — display headings, primary copy | **15.98:1** on canvas · **15.00:1** on surface |
 | `--ink-secondary` | `#383C47` | Supporting narrative prose | **10.46:1** on canvas · **9.81:1** on surface |
 | `--ink-muted` | `#474C59` | Dates, reading time, captions, metadata labels | **8.15:1** on canvas · **7.65:1** on surface |
@@ -48,7 +48,7 @@ The site defaults to **Light Mode** (`<meta name="color-scheme" content="light">
 | `--bg-elevated` | `#2A2D35` | Inputs, hover button fills, modals | — |
 | `--ink-primary` | `#F4F6FA` | Display headings, primary copy | **15.56:1** on canvas · **14.16:1** on surface |
 | `--ink-secondary` | `#D0D6E2` | Narrative prose | **11.55:1** on canvas · **10.50:1** on surface |
-| `--ink-muted` | `#B3BCCA` | Metadata, dates, captions | **8.79:1** on canvas · **8.00:1** on surface |
+| `--ink-muted` | `#BAC3D1` | Metadata, dates, captions | **9.47:1** on canvas · **8.62:1** on surface · **7.75:1** on elevated |
 | `--accent` | `#9CC4FF` | Luminous Cobalt — links, active bars, primary CTAs | **9.42:1** on canvas · **8.57:1** on surface · **7.71:1** on elevated |
 | `--accent-hover` | `#BDDAFF` | Hover highlight ink | **11.74:1** on canvas |
 | `--accent-subtle` | `#1E2D45` | Deep cobalt tint wash | **7.75:1** with `--accent` · **9.65:1** with `--accent-hover` |
@@ -78,6 +78,7 @@ Self-hosted SIL OFL variable WOFF2 fonts live in `assets/fonts/` (zero external 
 ## 4. Imagery, Schematics & Print CV
 
 - **Portrait (`assets/images/tk.jpeg`):** Full-colour 1:1 crop framed inside a clean `--bg-surface` border plate across both screen and print.
-- **Employer & University logos:** Preserved in original brand colours inside crisp white `.logo-plate` containers (`amex_logo.png`, `bupa-logo.png`, `sussex_logo.jpg` square; `Thales_Logo.svg` in `.logo-plate--wide` so the wide wordmark remains legible).
-- **Architectural schematics (`_includes/work-schematic.html`):** Full-width (`640×164`) adaptive SVG system boundary diagrams on `/work/` pairing with concrete NDA-safe architectural trade-offs and delivered outcomes.
-- **Print CV (`_sass/_print.scss`):** Compact 2-page A4 executive layout with `.print-only` contact letterhead, auto-expanded `<details>` role bullets, and `break-after: avoid` on company headers without trapping multi-role employers across page boundaries.
+- **Employer & University logos:** Preserved in original brand colours inside crisp `#FFFFFF` `.logo-plate` containers in both Light and Dark themes (`amex_logo.png`, `bupa-logo.png`, `sussex_logo.jpg` square; `Thales_Logo.svg` in `.logo-plate--wide` so the wide wordmark remains legible).
+- **Interactive architectural schematics (`_includes/work-schematic.html`):** Full-width (`640×164`, horizontally scrollable on narrow phones) adaptive SVG system boundary diagrams on `/work/` over a subtle drafting dot-grid, with clickable `01`–`04` node inspectors and an `aria-live="polite"` architecture readout paired with concrete NDA-safe trade-offs and delivered outcomes.
+- **Navigation, search & motion:** Sticky section jump bars (`44rem+`, static on smaller viewports) with scroll-spy on `/` and `/work/`; native `<dialog>` `Cmd/Ctrl+K` Command Palette (`role="combobox"` + `role="listbox"` + `aria-activedescendant`); essay `2px` scroll-driven reading progress hairline and `"On this page"` TOC spy; WAAPI smooth role accordion (only the most recent American Express Staff Engineer role open on load, with `#role-*` hash auto-expansion); `200ms` Moon↔Sun theme swap with colour cross-fade; all motion honours `prefers-reduced-motion: reduce`.
+- **Print CV (`_sass/_print.scss`):** Compact 2-page A4 executive layout with `.print-only` contact letterhead, full-colour portrait, light-token reset (so printing from Dark Mode stays crisp), auto-expanded `<details>` role bullets, and `break-after: avoid` on company headers without trapping multi-role employers across page boundaries.

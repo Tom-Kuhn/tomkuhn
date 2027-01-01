@@ -280,6 +280,33 @@
     });
   });
 
+  /* Support Command Palette Print CV action navigated from subpages (/?print=cv) */
+  if (window.location.search.indexOf("print=cv") !== -1) {
+    var printParams = new URLSearchParams(window.location.search);
+    if (printParams.get("print") === "cv") {
+      if (window.history && window.history.replaceState) {
+        printParams.delete("print");
+        var cleanSearch = printParams.toString();
+        window.history.replaceState(null, "", window.location.pathname + (cleanSearch ? "?" + cleanSearch : "") + window.location.hash);
+      }
+      setTimeout(function () { window.print(); }, 180);
+    }
+  }
+
+  /* Auto-open collapsed role disclosure when navigated via #role-* hash */
+  function openHashRoleDisclosure() {
+    var hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    var target = document.getElementById(hash.slice(1));
+    if (target && target.matches("details.role-disclosure") && !target.open) {
+      cancelRoleAnimation(target);
+      target.open = true;
+      syncAllToggleButtons();
+    }
+  }
+  openHashRoleDisclosure();
+  window.addEventListener("hashchange", openHashRoleDisclosure);
+
   /* ── Accessible scrollable code blocks ── */
   document.querySelectorAll(".article-prose pre").forEach(function (pre) {
     if (!pre.hasAttribute("tabindex")) {
@@ -332,9 +359,11 @@
     });
   });
 
-  /* ── Deterministic scroll spy helper (handles short sections & bottom-of-page) ── */
-  function attachScrollSpy(targets, links, attrName, offsetPx) {
+  /* ── Deterministic scroll spy helper (measures live sticky bars) ── */
+  function attachScrollSpy(targets, links, attrName) {
     if (!targets.length || !links.length) return;
+    var clickLockId = null;
+    var clickLockTimer = null;
 
     function setActive(id) {
       links.forEach(function (link) {
@@ -346,7 +375,20 @@
       });
     }
 
+    function getStickyOffset() {
+      var header = document.querySelector(".site-header");
+      var subnav = document.querySelector(".work-jump-bar");
+      var h = header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
+      var s = subnav && getComputedStyle(subnav).position === "sticky" ? subnav.offsetHeight : 0;
+      return h + s + 52;
+    }
+
     function syncActive() {
+      if (clickLockId) {
+        setActive(clickLockId);
+        return;
+      }
+      var offsetPx = getStickyOffset();
       var activeId = targets[0].id;
       var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
       if (atBottom) {
@@ -364,19 +406,22 @@
     window.addEventListener("scroll", syncActive, { passive: true });
     links.forEach(function (link) {
       link.addEventListener("click", function () {
-        setActive(link.getAttribute(attrName));
+        clickLockId = link.getAttribute(attrName);
+        setActive(clickLockId);
+        if (clickLockTimer) clearTimeout(clickLockTimer);
+        clickLockTimer = setTimeout(function () { clickLockId = null; }, 650);
       });
     });
     syncActive();
   }
 
-  /* ── Case-study jump bar active scroll spy on /work/ ── */
+  /* ── Case-study & profile jump bar active scroll spy ── */
   var workJumpLinks = Array.prototype.slice.call(document.querySelectorAll(".work-jump-link[data-jump-target]"));
   if (workJumpLinks.length > 0) {
     var workTargets = workJumpLinks
       .map(function (l) { return document.getElementById(l.getAttribute("data-jump-target")); })
       .filter(Boolean);
-    attachScrollSpy(workTargets, workJumpLinks, "data-jump-target", 180);
+    attachScrollSpy(workTargets, workJumpLinks, "data-jump-target");
   }
 
   /* ── Essay "On this page" TOC builder & active section spy ── */
@@ -399,14 +444,15 @@
         tocLinks.push(a);
       });
       articleToc.hidden = false;
-      attachScrollSpy(proseHeadings, tocLinks, "data-toc-target", 160);
+      attachScrollSpy(proseHeadings, tocLinks, "data-toc-target");
     }
   }
 
-  /* ── Instant Cmd/Ctrl+K Command Palette (<dialog id="command-palette">) ── */
+  /* ── Instant Cmd/Ctrl+K Command Palette (<dialog id="command-palette">, WAI-ARIA combobox) ── */
   var cmdDialog = document.getElementById("command-palette");
   var cmdInput = document.getElementById("cmd-input");
   var cmdResults = document.getElementById("cmd-results");
+  var cmdEmpty = document.getElementById("cmd-empty");
   var cmdStatus = document.getElementById("cmd-status");
   var cmdClose = document.getElementById("cmd-close");
   var cmdDataEl = document.getElementById("cmd-index-data");
@@ -428,6 +474,17 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function syncCmdActiveDescendant() {
+    if (!cmdInput) return;
+    if (cmdCurrentMatches.length > 0 && cmdActiveIndex >= 0 && cmdActiveIndex < cmdCurrentMatches.length) {
+      cmdInput.setAttribute("aria-activedescendant", "cmd-opt-" + cmdActiveIndex);
+      cmdInput.setAttribute("aria-expanded", "true");
+    } else {
+      cmdInput.removeAttribute("aria-activedescendant");
+      cmdInput.setAttribute("aria-expanded", "false");
+    }
   }
 
   function renderCmdResults(rawQuery) {
@@ -466,10 +523,19 @@
     cmdActiveIndex = 0;
 
     if (!matches.length) {
-      cmdResults.innerHTML = '<li class="cmd-empty">No matching pages, roles, or actions for "' + escapeCmdHtml(rawQuery) + '".</li>';
+      cmdResults.innerHTML = "";
+      cmdResults.hidden = true;
+      if (cmdEmpty) {
+        cmdEmpty.textContent = 'No matching pages, roles, or actions for "' + rawQuery + '".';
+        cmdEmpty.hidden = false;
+      }
       if (cmdStatus) cmdStatus.textContent = "No results found.";
+      syncCmdActiveDescendant();
       return;
     }
+
+    cmdResults.hidden = false;
+    if (cmdEmpty) cmdEmpty.hidden = true;
 
     var html = "";
     var lastGroup = "";
@@ -479,7 +545,7 @@
         html += '<li class="cmd-group-heading" role="presentation">' + escapeCmdHtml(item.group) + "</li>";
       }
       var selected = idx === 0 ? "true" : "false";
-      html += '<li role="presentation"><button type="button" class="cmd-option" role="option" data-cmd-idx="' + idx + '" aria-selected="' + selected + '">';
+      html += '<li role="presentation"><button type="button" id="cmd-opt-' + idx + '" class="cmd-option" role="option" tabindex="-1" data-cmd-idx="' + idx + '" aria-selected="' + selected + '">';
       html += '<span class="cmd-option-title">' + escapeCmdHtml(item.title) + "</span>";
       html += '<span class="cmd-option-meta">' + escapeCmdHtml(item.meta || "") + "</span>";
       html += "</button></li>";
@@ -488,17 +554,19 @@
     if (cmdStatus) {
       cmdStatus.textContent = matches.length + " option" + (matches.length === 1 ? "" : "s") + " available.";
     }
+    syncCmdActiveDescendant();
   }
 
-  function updateCmdSelection(nextIdx) {
+  function updateCmdSelection(nextIdx, scrollIntoView) {
     if (!cmdCurrentMatches.length) return;
     cmdActiveIndex = (nextIdx + cmdCurrentMatches.length) % cmdCurrentMatches.length;
     var opts = cmdResults.querySelectorAll(".cmd-option");
     opts.forEach(function (opt, idx) {
       var isSel = idx === cmdActiveIndex;
       opt.setAttribute("aria-selected", String(isSel));
-      if (isSel) opt.scrollIntoView({ block: "nearest" });
+      if (isSel && scrollIntoView !== false) opt.scrollIntoView({ block: "nearest" });
     });
+    syncCmdActiveDescendant();
   }
 
   function executeCmdItem(item) {
@@ -558,10 +626,16 @@
       cmdInput.addEventListener("keydown", function (event) {
         if (event.key === "ArrowDown") {
           event.preventDefault();
-          updateCmdSelection(cmdActiveIndex + 1);
+          updateCmdSelection(cmdActiveIndex + 1, true);
         } else if (event.key === "ArrowUp") {
           event.preventDefault();
-          updateCmdSelection(cmdActiveIndex - 1);
+          updateCmdSelection(cmdActiveIndex - 1, true);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          updateCmdSelection(0, true);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          updateCmdSelection(cmdCurrentMatches.length - 1, true);
         } else if (event.key === "Enter") {
           event.preventDefault();
           executeCmdItem(cmdCurrentMatches[cmdActiveIndex]);
@@ -570,6 +644,15 @@
     }
 
     if (cmdResults) {
+      cmdResults.addEventListener("mousemove", function (event) {
+        var btn = event.target.closest(".cmd-option[data-cmd-idx]");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-cmd-idx"));
+        if (idx !== cmdActiveIndex) {
+          updateCmdSelection(idx, false);
+        }
+      });
+
       cmdResults.addEventListener("click", function (event) {
         var btn = event.target.closest(".cmd-option[data-cmd-idx]");
         if (!btn) return;
@@ -580,6 +663,9 @@
     /* Progressive header Search icon opens Command Palette on standard left-click */
     var headerSearchLink = document.querySelector('.site-header a.header-icon-btn[href*="/search/"]');
     if (headerSearchLink) {
+      if (!document.getElementById("search-input")) {
+        headerSearchLink.setAttribute("aria-haspopup", "dialog");
+      }
       headerSearchLink.addEventListener("click", function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         var pageSearch = document.getElementById("search-input");

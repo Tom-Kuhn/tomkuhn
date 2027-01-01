@@ -16,8 +16,7 @@ platforms, and high-leverage engineering teams."
         Staff Engineer architecting resilient systems at enterprise scale.
       </h1>
       <p class="hero-lead">
-        Twenty years spanning different engineering disciplines, regulated enterprise platforms, and technical
-        leadership. Currently shaping architecture and engineering direction across 250+ engineers at American Express.
+        Twenty years across different engineering disciplines, regulated enterprise platforms, and technical leadership. Currently shaping architecture and engineering direction across 250+ engineers at American Express.
       </p>
 
       <p class="print-only">
@@ -117,22 +116,16 @@ platforms, and high-leverage engineering teams."
 </div>
 
 <!-- Profile / About -->
-<section class="surface-band home-section" id="about" aria-labelledby="about-heading">
+<section class="surface-band" id="about" aria-labelledby="about-heading">
   <div class="container editorial-band-grid">
     <div class="band-aside">
       <h2 id="about-heading">Profile</h2>
-      <p class="band-description">Operating at the intersection of architecture, engineering, and strategic initiatives.
-      </p>
+      <p class="band-description">Hands-on architecture, engineering, and strategic delivery.</p>
     </div>
 
     <div>
       <div class="bio-prose">
-        {% assign bio_paragraphs = profile.bio | strip | split: "
-
-        " %}
-        {% for para in bio_paragraphs %}
-        <p>{{ para | strip }}</p>
-        {% endfor %}
+        {{ profile.bio | markdownify }}
       </div>
 
       <div class="direct-channels">
@@ -290,20 +283,14 @@ platforms, and high-leverage engineering teams."
 
         {% if company.summary %}
         <div class="company-summary">
-          {% assign summary_paragraphs = company.summary | strip | split: "
-
-          " %}
-          {% for spara in summary_paragraphs %}
-          <p>{{ spara | strip }}</p>
-          {% endfor %}
+          {{ company.summary | markdownify }}
         </div>
         {% endif %}
 
         <div id="{{ group_id }}" class="roles-stack">
           {% assign is_first_company = forloop.first %}
           {% for role in company.roles %}
-          <details class="role-disclosure" id="{{ role.id }}" {% if is_first_company and forloop.first %} open{% endif
-            %}>
+          <details class="role-disclosure" id="{{ role.id }}"{% if is_first_company and forloop.first %} open{% endif %}>
             <summary class="role-summary">
               <span class="role-summary-left">
                 <svg class="role-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -390,4 +377,3 @@ platforms, and high-leverage engineering teams."
     </div>
   </div>
 </section>
-                                                                                                                                        

@@ -24,7 +24,7 @@
 
   @supports (backdrop-filter: blur(1px)) and (background-color: color-mix(in oklab, white 80%, transparent)) {
     .site-header {
-      background-color: color-mix(in oklab, var(--bg-surface) 86%, transparent);
+      background-color: color-mix(in oklab, var(--bg-surface) 95%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-block-end: 1px solid color-mix(in oklab, var(--bg-surface) 86%, var(--ink-primary) 14%);
@@ -431,11 +431,20 @@
     align-items: center;
     justify-content: space-between;
     min-block-size: 52px;
-    padding-block: var(--space-3);
+    padding: var(--space-3) var(--space-2);
     font-family: var(--font-body);
     font-size: 1.125rem;
     font-weight: 500;
     color: var(--ink-primary);
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .mobile-drawer-link:hover,
+  .mobile-drawer-link:focus-visible {
+    background-color: var(--accent-subtle);
+    color: var(--accent);
     text-decoration: none;
   }
 
@@ -686,6 +695,14 @@
     .header-icon-btn[aria-current="page"]::after {
       background-color: Highlight;
     }
+
+    .cmd-option[aria-selected="true"],
+    .work-jump-link[aria-current="location"],
+    .article-toc-link[aria-current="location"],
+    .bp-node-btn[aria-pressed="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
 
   /* ── Native Command Palette Modal (<dialog id="command-palette">) ── */
@@ -798,8 +815,8 @@
   }
 
   .cmd-input:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: -2px;
+    outline: 3px solid var(--focus-ring);
+    outline-offset: -3px;
     border-radius: var(--radius-xs);
   }
 
@@ -859,7 +876,6 @@
     transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
-  .cmd-option:hover,
   .cmd-option[aria-selected="true"] {
     background-color: var(--accent-subtle);
     color: var(--accent);
@@ -878,7 +894,6 @@
     flex-shrink: 0;
   }
 
-  .cmd-option:hover .cmd-option-meta,
   .cmd-option[aria-selected="true"] .cmd-option-meta {
     color: var(--accent);
   }
@@ -887,6 +902,10 @@
     padding: var(--space-6) var(--space-4);
     font-size: var(--text-sm);
     color: var(--ink-muted);
+  }
+
+  .cmd-empty[hidden] {
+    display: none;
   }
 
   .cmd-footer {
@@ -899,6 +918,10 @@
     border-block-start: 1px solid var(--border-subtle);
     font-size: var(--text-xs);
     color: var(--ink-muted);
+  }
+
+  .cmd-footer kbd {
+    font-size: var(--text-xs);
   }
 
   .cmd-hint {

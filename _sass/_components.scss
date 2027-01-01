@@ -60,6 +60,11 @@
     text-decoration: none;
   }
 
+  .surface-band--tinted .btn-secondary:hover,
+  .surface-band--tinted .btn-secondary:focus-visible {
+    background-color: var(--bg-elevated);
+  }
+
   .text-action-link {
     display: inline-flex;
     align-items: center;
@@ -751,7 +756,7 @@
     padding: 0.28rem 0.65rem;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--ink-primary);
     background-color: var(--bg-surface);
     border: 1px solid var(--border-strong);
@@ -785,13 +790,20 @@
   }
 
   /* ── Work / Selected Impact Case Study Dossier & Sticky Jump Index ── */
+  /* Static on mobile (< 44rem) so wrapped rows never consume 35%+ of phone height; sticky at >= 44rem */
   .work-jump-bar {
-    position: sticky;
-    inset-block-start: var(--header-height);
+    position: static;
     z-index: 90;
     background-color: var(--bg-canvas);
     border-block: 1px solid var(--border-subtle);
     margin-block-end: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  @media (min-width: 44rem) {
+    .work-jump-bar {
+      position: sticky;
+      inset-block-start: var(--header-height);
+    }
   }
 
   .work-jump-bar--flush {
@@ -799,14 +811,9 @@
     border-block-start: 0;
   }
 
-  .surface-band[id] {
-    scroll-margin-top: 4.5rem;
-  }
-
-  @media (min-width: 44rem) {
-    .surface-band[id] {
-      scroll-margin-top: 1.5rem;
-    }
+  .surface-band[id],
+  .role-disclosure[id] {
+    scroll-margin-top: var(--space-4);
   }
 
   @media (max-height: 36rem) {
@@ -825,8 +832,7 @@
 
   @media (min-width: 44rem) {
     .work-jump-nav {
-      flex-wrap: nowrap;
-      gap: var(--space-1);
+      gap: 0.15rem var(--space-1);
     }
   }
 
@@ -846,7 +852,7 @@
     transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
-  @media (min-width: 44rem) {
+  @media (min-width: 54rem) {
     .work-jump-link {
       gap: 0.45rem;
       padding-inline: 0.75rem;
@@ -887,7 +893,7 @@
     border-block-start: 1px solid var(--border-subtle);
     display: grid;
     gap: var(--space-6);
-    scroll-margin-top: 2.5rem;
+    scroll-margin-top: var(--space-4);
   }
 
   .dossier-item:first-child {
@@ -1036,6 +1042,7 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-xs);
     padding: var(--space-3);
+    overflow-x: auto;
   }
 
   @media (min-width: 44rem) {
@@ -1046,6 +1053,7 @@
 
   .dossier-schematic svg {
     inline-size: 100%;
+    min-inline-size: 28rem;
     block-size: auto;
   }
 
@@ -1077,7 +1085,7 @@
   .dossier-schematic[data-active-node="n3"] .bp-node[data-node="n3"] .bp-idx,
   .dossier-schematic[data-active-node="n4"] .bp-node[data-node="n4"] .bp-idx {
     fill: var(--accent);
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .bp-controls {
@@ -1262,6 +1270,16 @@
     }
   }
 
+  @media (max-height: 30rem) {
+    .reading-progress {
+      inset-block-start: 0;
+    }
+
+    .article-sidebar {
+      position: static;
+    }
+  }
+
   @keyframes reading-progress-fill {
     from { transform: scaleX(0); }
     to   { transform: scaleX(1); }
@@ -1378,7 +1396,7 @@
     padding: 0.25rem 0.5rem;
     font-family: var(--font-body);
     font-size: var(--text-xs);
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--ink-secondary);
     text-decoration: none;
     border-radius: var(--radius-xs);
@@ -1553,7 +1571,8 @@
     color: var(--ink-primary);
   }
 
-  .article-pager-card:hover .article-pager-title {
+  .article-pager-card:hover .article-pager-title,
+  .article-pager-card:focus-visible .article-pager-title {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -1606,15 +1625,29 @@
     justify-content: space-between;
     gap: var(--space-4);
     min-block-size: 56px;
-    padding-block: var(--space-3);
+    padding: var(--space-3) var(--space-2);
+    margin-inline: calc(var(--space-2) * -1);
+    border-radius: var(--radius-xs);
     text-decoration: none;
     color: var(--ink-primary);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
   .contact-channel-link:hover,
   .contact-channel-link:focus-visible {
-    color: var(--accent);
+    background-color: var(--accent-subtle);
     text-decoration: none;
+  }
+
+  .contact-channel-link:hover .contact-channel-label,
+  .contact-channel-link:focus-visible .contact-channel-label {
+    color: var(--accent);
+  }
+
+  .contact-channel-link:hover .contact-channel-value,
+  .contact-channel-link:focus-visible .contact-channel-value {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
   }
 
   .contact-channel-label {
@@ -1669,6 +1702,9 @@
   }
 
   .form-error-summary a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
     color: var(--error);
     font-weight: 500;
   }
@@ -1688,7 +1724,7 @@
 
   .form-required {
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .form-hint {
@@ -1722,7 +1758,7 @@
   .form-control:focus-visible {
     border-color: var(--accent);
     outline: 3px solid var(--focus-ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   .form-control:user-invalid,

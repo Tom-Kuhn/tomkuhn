@@ -62,6 +62,7 @@ jekyll-archives:
     tag: '/tag/:name/'
 
 exclude:
+  - AUDIT_PROMPT.md
   - CLAUDE.md
   - BRAND_STYLE_GUIDE.md
   - PRODUCT.md

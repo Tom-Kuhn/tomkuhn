@@ -11,17 +11,20 @@
         type="search"
         id="cmd-input"
         class="cmd-input"
+        role="combobox"
+        aria-expanded="false"
+        aria-autocomplete="list"
+        aria-controls="cmd-results"
         placeholder="Search essays, case studies, roles, or actions..."
         autocomplete="off"
-        spellcheck="false"
-        aria-autocomplete="list"
-        aria-controls="cmd-results">
+        spellcheck="false">
       <button type="button" id="cmd-close" class="cmd-close-btn" aria-label="Close command palette">
         <kbd>Esc</kbd>
       </button>
     </div>
 
     <div id="cmd-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <p id="cmd-empty" class="cmd-empty" hidden></p>
     <ul id="cmd-results" class="cmd-results" role="listbox" aria-label="Search results and actions"></ul>
 
     <div class="cmd-footer">
@@ -47,7 +50,7 @@
     "title": "Print executive CV (2-page A4)",
     "meta": "Action",
     "action": "print-cv",
-    "url": "{{ '/' | relative_url }}",
+    "url": "{{ '/?print=cv' | relative_url }}",
     "keywords": "print cv resume pdf a4 download"
   },
   {

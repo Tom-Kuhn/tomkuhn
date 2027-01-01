@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-`tomkuhn.co.uk` is Tom Kuhn's personal professional storefront and technical publication. It demonstrates Principal-level architectural depth, enterprise-scale systems judgment, and engineering leadership through verifiable career evidence, architectural trade-offs, and focused technical writing — positioning Tom as a high-trust senior IC hire without job-seeking banners.
+`tomkuhn.co.uk` is Tom Kuhn's personal professional storefront and technical publication. It demonstrates Principal-level architectural depth, enterprise-scale systems judgement, and engineering leadership through verifiable career evidence, architectural trade-offs, and focused technical writing — positioning Tom as a high-trust senior IC hire without job-seeking banners.
 
 ## Positioning
 
@@ -23,7 +23,7 @@ Over 20 years of progression from regulated embedded communications engineering 
 
 - **Stack:** Jekyll 4.4 static site built via GitHub Actions (`.github/workflows/jekyll.yml`) and hosted on GitHub Pages at `https://tomkuhn.co.uk`.
 - **Content sources:** Structured career data in `_data/profile.yml`, real impact case studies with architectural trade-offs in `_data/work.yml`, and Markdown essays in `_posts/` served under `/writing/:title/`.
-- **Integrations:** Formspree contact form (`mzdkkoqy`), `jekyll-feed` (RSS/Atom), `jekyll-archives` (tag archives), custom `sitemap.xml`, `llms.txt`, unified JSON-LD `@graph`, and zero-dependency client-side full-text search on `/search/`.
+- **Integrations:** Formspree contact form (`mzdkkoqy`), `jekyll-feed` (RSS/Atom), `jekyll-archives` (tag archives), custom `sitemap.xml`, `llms.txt`, unified JSON-LD `@graph`, zero-dependency client-side full-text search on `/search/`, and a `Cmd/Ctrl+K` Command Palette.
 
 ## Capabilities and Constraints
 
@@ -31,7 +31,7 @@ Over 20 years of progression from regulated embedded communications engineering 
 - **Preserve URL equity:** Keep `/`, `/work/`, `/writing/`, `/writing/:title/`, `/tag/:name/`, `/contact/`, `/search/`, and `/404.html` intact.
 - **Maintain employer boundary:** Retain the footer employer disclaimer verbatim and keep hiring posture quietly authority-first.
 - **SEO & GEO accuracy:** Single unified JSON-LD `@graph` per page, `@Tom_Kuhn` Twitter/X metadata, `noindex, follow` on `/tag/*`, `/search/`, and `/404.html`, synced 1200×630 `og:image`, clean `sitemap.xml`, and `llms.txt`.
-- **Print-ready CV:** Dedicated `@media print` stylesheet with clean A4 pagination and auto-expanded role disclosures.
+- **Print-ready CV:** Dedicated `@media print` stylesheet with compact 2-page A4 pagination, full-colour portrait, and auto-expanded role disclosures.
 
 ## Brand Commitments
 
@@ -50,5 +50,5 @@ Over 20 years of progression from regulated embedded communications engineering 
 ## Accessibility & Inclusion
 
 - **Target standard:** WCAG 2.2 Level AAA across every page in both Light and Dark themes.
-- **Contrast:** ≥ 7.65:1 for all text/ground pairs (including Architectural Cobalt / Luminous Cobalt on subtle surface washes), ≥ 4.98:1 for interactive borders and focus rings, ≥ 3:1 (using `currentColor`) for link underlines.
+- **Contrast:** ≥ 7.65:1 for all text/ground token pairs (including Architectural Cobalt / Luminous Cobalt on subtle surface washes and elevated surfaces, and ≥ 7.5:1 across frosted navigation chrome), ≥ 4.98:1 for interactive borders and focus rings, ≥ 3:1 (using `currentColor`) for link underlines.
 - **Interaction:** ≥ 44×44px target sizes (SC 2.5.5), 320px reflow without horizontal overflow (SC 1.4.10), `<= 65ch` prose measure & `>= 1.55` line-height (SC 1.4.8), explicit new-tab cues (SC 3.2.5), progressive form validation with error summary, Forced Colors Mode, and `prefers-reduced-motion` / `prefers-reduced-transparency` compliance.

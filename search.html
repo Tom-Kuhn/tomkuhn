@@ -11,7 +11,7 @@ robots: "noindex, follow"
     <div class="page-masthead-grid">
       <h1>Search</h1>
       <p class="page-masthead-subtitle">
-        Search essays, architectural case studies, career experience, and technologies. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>&#8984;</kbd>+<kbd>K</kbd>) from any page to jump here.
+        Search essays, architectural case studies, career experience, and technologies. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>&#8984;</kbd>+<kbd>K</kbd>) from any page for quick search, or filter everything below.
       </p>
     </div>
   </header>
@@ -37,7 +37,11 @@ robots: "noindex, follow"
     </form>
 
     <div id="search-status" class="search-status" role="status" aria-live="polite" aria-atomic="true"></div>
-    <div id="search-results"></div>
+    <div id="search-results">
+      <noscript>
+        <p class="index-summary">JavaScript is required for instant filtering. Browse <a href="{{ '/work/' | relative_url }}">Selected work</a>, <a href="{{ '/writing/' | relative_url }}">Writing</a>, or the <a href="{{ '/' | relative_url }}">full profile</a> directly.</p>
+      </noscript>
+    </div>
   </search>
 </div>
 
@@ -45,8 +49,9 @@ robots: "noindex, follow"
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 
+  {% assign real_posts = site.posts | where_exp: "post", "post.tags.size > 0" %}
   var searchData = [
-    {% for post in site.posts %}
+    {% for post in real_posts %}
     {
       "title": {{ post.title | jsonify }},
       "url": {{ post.url | relative_url | jsonify }},
@@ -58,36 +63,40 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     {% endfor %}
     {% for item in site.data.work %}
+    {% assign item_topics = item.topics | join: " " %}
+    {% assign item_tradeoffs = item.tradeoffs | join: " " %}
     {
       "title": {{ item.title | jsonify }},
       "url": {{ '/work/#' | append: item.id | relative_url | jsonify }},
       "excerpt": {{ item.summary | jsonify }},
-      "tags": {{ item.topics | join: " " | append: " " | append: item.domain | append: " " | append: item.organisation | jsonify }},
-      "content": {{ item.summary | append: " " | append: item.challenge | append: " " | append: item.approach | append: " " | append: item.outcome | append: " " | append: item.tradeoffs | join: " " | jsonify }},
+      "tags": {{ item_topics | append: " " | append: item.domain | append: " " | append: item.organisation | jsonify }},
+      "content": {{ item.summary | append: " " | append: item.challenge | append: " " | append: item.approach | append: " " | append: item.outcome | append: " " | append: item_tradeoffs | jsonify }},
       "type": "Case study",
       "meta": {{ item.period | jsonify }}
     },
     {% endfor %}
     {% for company in site.data.profile.experience %}
     {% for role in company.roles %}
+    {% assign role_bullets_text = role.bullets | join: " " %}
     {
       "title": {{ role.title | append: " — " | append: company.company | jsonify }},
       "url": {{ '/#' | append: role.id | relative_url | jsonify }},
       "excerpt": {{ role.bullets | first | jsonify }},
       "tags": {{ company.company | append: " experience career" | jsonify }},
-      "content": {{ role.title | append: " " | append: company.company | append: " " | append: company.summary | append: " " | append: role.bullets | join: " " | jsonify }},
+      "content": {{ role.title | append: " " | append: company.company | append: " " | append: company.summary | append: " " | append: role_bullets_text | jsonify }},
       "type": "Experience",
       "meta": {{ role.dates | jsonify }}
     },
     {% endfor %}
     {% endfor %}
     {% for group in site.data.profile.skills %}
+    {% assign group_items_text = group.items | join: " " %}
     {
       "title": {{ group.category | jsonify }},
       "url": {{ '/#capabilities' | relative_url | jsonify }},
       "excerpt": {{ group.items | join: ", " | jsonify }},
-      "tags": {{ group.items | join: " " | jsonify }},
-      "content": {{ group.category | append: " " | append: group.items | join: " " | jsonify }},
+      "tags": {{ group_items_text | jsonify }},
+      "content": {{ group.category | append: " " | append: group_items_text | jsonify }},
       "type": "Capabilities",
       "meta": "Profile"
     }{% unless forloop.last %},{% endunless %}

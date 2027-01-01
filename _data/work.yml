@@ -140,8 +140,8 @@
       label: "Traceable Decisions"
       detail: "Concise architectural records linking domain trade-offs directly to enterprise principles and operational constraints."
   summary: >-
-    Defined and institutionalised a Travel & Lounge Services architectural governance
-    framework and review board spanning 20+ teams and influencing more than 250 engineers.
+    Built a Travel & Lounge Services architectural governance framework and review board
+    covering 20+ teams and more than 250 engineers.
   challenge: >-
     Across dozens of autonomous enterprise teams, architectural decisions easily drift,
     producing duplicated integration patterns, inconsistent reliability standards, and poor
@@ -194,8 +194,8 @@
     Owned architectural direction and governance for the Global Pay international money
     movement platform, introducing Domain-Driven Design and C4 modelling across partner groups.
   challenge: >-
-    International commercial money movement spans complex settlement workflows, strict
-    resiliency expectations, and multiple internal and external platform organisations with
+    International commercial money movement involves complex settlement workflows, strict
+    resilience expectations, and multiple internal and external platform organisations with
     competing technical and commercial priorities.
   approach: >-
     Defined solution architectures grounded in modern distributed system principles and

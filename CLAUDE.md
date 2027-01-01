@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **Install dependencies**: `bundle install`
 - **Serve site locally**: `bundle exec jekyll serve` (with auto-rebuild)
-- **Build site**: `bundle exec jekyll build`
+- **Build site (production)**: `JEKYLL_ENV=production bundle exec jekyll build`
 
 ## Project Structure
 
@@ -16,10 +16,12 @@ This is a custom Jekyll 4.4 static site deployed to GitHub Pages (`https://tomku
 - `_data/profile.yml` — First-person bio, career history, education, and capabilities powering `/` and `/search/`
 - `_data/work.yml` — Selected Work architectural case studies (with trade-offs and schematics) powering `/work/`, `/` preview, and `/search/`
 - `_posts/` — Technical essays in `YEAR-MONTH-DAY-title.md` format (`/writing/:title/`)
-- `_layouts/` & `_includes/` — Shared architectural templates, frosted top header, unified JSON-LD `@graph` (`schema.html`), bespoke SEO tags (`head.html`), and adaptive SVG schematics (`work-schematic.html`)
-- `_sass/` & `assets/css/main.scss` — Modular bespoke compressed SCSS (Formal Precision WCAG 2.2 AAA system, `@media print` CV)
+- `_layouts/` & `_includes/` — Shared architectural templates, frosted top header (`header.html`), `Cmd/Ctrl+K` Command Palette (`command-palette.html`), unified JSON-LD `@graph` (`schema.html`), bespoke SEO tags (`head.html`), and interactive SVG schematics (`work-schematic.html`)
+- `_sass/` & `assets/css/main.scss` — Modular bespoke compressed SCSS (Formal Precision WCAG 2.2 AAA system, 2-page A4 `@media print` CV)
 - `assets/fonts/` — Self-hosted SIL OFL variable WOFF2 fonts (`Newsreader`, `Public Sans`, `JetBrains Mono`)
+- `assets/js/main.js` — Theme toggle, mobile drawer, Command Palette, client-side search, WAAPI role disclosures, sticky jump-bar & TOC scroll-spy, blueprint node inspector, and progressive contact validation
 - `sitemap.xml`, `robots.txt`, `llms.txt`, `favicon.ico` — Root SEO, GEO, and browser metadata assets
+- `README.md`, `PRODUCT.md`, `DESIGN.md`, `BRAND_STYLE_GUIDE.md`, `AUDIT_PROMPT.md` — Project documentation and reusable sitewide audit prompt (excluded from `_site/`)
 - `_site/` — Generated output directory (ignored in git)
 
 ## Key Architecture

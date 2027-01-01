@@ -16,6 +16,12 @@
     scroll-padding-top: calc(var(--header-height) + var(--space-8));
   }
 
+  @media (min-width: 44rem) {
+    html:has(.work-jump-bar) {
+      scroll-padding-top: calc(var(--header-height) + var(--subnav-height) + var(--space-6));
+    }
+  }
+
   body,
   h1, h2, h3, h4, h5, h6,
   p, figure, blockquote, dl, dd {
@@ -156,29 +162,6 @@
     margin-block: var(--space-10);
   }
 
-  /* Gentle 200ms colour cross-fade applied strictly during interactive theme toggles */
-  @media (prefers-reduced-motion: no-preference) {
-    html.theme-transitioning,
-    html.theme-transitioning body,
-    html.theme-transitioning .site-header,
-    html.theme-transitioning .site-footer,
-    html.theme-transitioning .surface-band,
-    html.theme-transitioning .surface-band--tinted,
-    html.theme-transitioning .portrait-frame,
-    html.theme-transitioning .dossier-schematic,
-    html.theme-transitioning .dossier-outcome,
-    html.theme-transitioning .btn,
-    html.theme-transitioning .form-control,
-    html.theme-transitioning .article-pager-card,
-    html.theme-transitioning .capability-list--tech li,
-    html.theme-transitioning .dossier-tags li {
-      transition:
-        background-color 200ms var(--ease-out),
-        color 200ms var(--ease-out),
-        border-color 200ms var(--ease-out);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     a, button, summary {
       transition: none !important;
@@ -187,6 +170,33 @@
 }
 
 @layer utilities {
+  /* Gentle 200ms colour cross-fade in @layer utilities so it cleanly wins over layout/component transitions */
+  @media (prefers-reduced-motion: no-preference) {
+    html.theme-transitioning,
+    html.theme-transitioning body,
+    html.theme-transitioning .site-header,
+    html.theme-transitioning .site-footer,
+    html.theme-transitioning .surface-band,
+    html.theme-transitioning .surface-band--tinted,
+    html.theme-transitioning .work-jump-bar,
+    html.theme-transitioning .portrait-frame,
+    html.theme-transitioning .dossier-schematic,
+    html.theme-transitioning .bp-canvas,
+    html.theme-transitioning .bp-readout,
+    html.theme-transitioning .bp-node-btn,
+    html.theme-transitioning .dossier-outcome,
+    html.theme-transitioning .btn,
+    html.theme-transitioning .toggle-all-btn,
+    html.theme-transitioning .form-control,
+    html.theme-transitioning .article-pager-card,
+    html.theme-transitioning .tech-chip-pill,
+    html.theme-transitioning .dossier-tag {
+      transition:
+        background-color 200ms var(--ease-out),
+        color 200ms var(--ease-out),
+        border-color 200ms var(--ease-out);
+    }
+  }
   .visually-hidden:where(:not(:focus-within, :active)) {
     position: absolute !important;
     clip-path: inset(50%) !important;

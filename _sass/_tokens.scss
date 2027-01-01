@@ -2,7 +2,7 @@
    Formal Precision — Design Tokens & WCAG 2.2 AAA Light/Dark Theme Mapping
    Palette: Architectural Cobalt + Obsidian (#1C1D21)
    Default polarity: Light. Dark theme activates via explicit toggle.
-   Every text/ground combination is verified >= 7.65:1 (WCAG 2.2 AAA).
+   Every text/ground token combination is verified >= 7.65:1 (WCAG 2.2 AAA).
    Interactive boundaries and focus indicators are verified >= 4.98:1.
    ========================================================================== */
 
@@ -28,7 +28,6 @@
 
     --border-subtle: #D4DAE3;
     --border-strong: #5A6170;
-    --border-ink:    #1C1D21;
 
     --error:         #8E1722;
     --error-bg:      #FBF0F2;
@@ -78,12 +77,8 @@
     --space-8:  2rem;
     --space-10: 2.5rem;
     --space-12: 3rem;
-    --space-16: 4rem;
-    --space-20: 5rem;
-    --space-24: 6rem;
 
     --radius-xs: 2px;
-    --radius-sm: 4px;
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --dur-fast: 150ms;
@@ -100,7 +95,8 @@
 
     --ink-primary:   #F4F6FA;
     --ink-secondary: #D0D6E2;
-    --ink-muted:     #B3BCCA;
+    /* #BAC3D1: 9.47:1 on canvas, 8.62:1 on surface, 7.75:1 on elevated */
+    --ink-muted:     #BAC3D1;
 
     /* Luminous Cobalt: 9.42:1 on canvas, 8.57:1 on surface, 7.71:1 on elevated, 7.75:1 on subtle */
     --accent:        #9CC4FF;
@@ -110,16 +106,15 @@
 
     --border-subtle: #323640;
     --border-strong: #939CAD;
-    --border-ink:    #E6EAF2;
 
     --error:         #FFA3AB;
     --error-bg:      #331A1F;
     --focus-ring:    #9CC4FF;
 
-    /* Syntax tokens (WCAG AAA >= 8.00:1 on --bg-surface #23252B) */
+    /* Syntax tokens (WCAG AAA >= 8.57:1 on --bg-surface #23252B) */
     --code-keyword:  #9CC4FF;
     --code-string:   #F2C994;
-    --code-comment:  #B3BCCA;
+    --code-comment:  #BAC3D1;
     --code-number:   #85DCDA;
     --code-type:     #D9B6F8;
   }
@@ -139,7 +134,6 @@
       --accent-ink:    CanvasText;
       --border-subtle: ButtonBorder;
       --border-strong: ButtonBorder;
-      --border-ink:    CanvasText;
       --focus-ring:    Highlight;
     }
   }

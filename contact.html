@@ -54,7 +54,7 @@ description: "Contact Tom Kuhn, UK-based Staff Engineer and systems architect, f
 
     <section aria-labelledby="contact-form-heading">
       <h2 id="contact-form-heading" class="contact-form-heading">Send a message</h2>
-      <p class="contact-required-note">Fields marked <span class="form-required" aria-hidden="true">*</span> are required.</p>
+      <p class="contact-required-note">Fields marked with an asterisk (<span class="form-required" aria-hidden="true">*</span>) are required.</p>
 
       <form
         id="contact-form"
@@ -83,7 +83,7 @@ description: "Contact Tom Kuhn, UK-based Staff Engineer and systems architect, f
             autocomplete="name"
             enterkeyhint="next"
             aria-describedby="contact-name-error">
-          <span id="contact-name-error" class="form-error"></span>
+          <span id="contact-name-error" class="form-error" aria-live="polite"></span>
         </div>
 
         <div class="form-field">
@@ -104,7 +104,7 @@ description: "Contact Tom Kuhn, UK-based Staff Engineer and systems architect, f
             enterkeyhint="next"
             aria-describedby="contact-email-hint contact-email-error">
           <span id="contact-email-hint" class="form-hint">Used only to reply to your message.</span>
-          <span id="contact-email-error" class="form-error"></span>
+          <span id="contact-email-error" class="form-error" aria-live="polite"></span>
         </div>
 
         <div class="form-field">
@@ -128,7 +128,7 @@ description: "Contact Tom Kuhn, UK-based Staff Engineer and systems architect, f
             required
             rows="6"
             aria-describedby="contact-message-error"></textarea>
-          <span id="contact-message-error" class="form-error"></span>
+          <span id="contact-message-error" class="form-error" aria-live="polite"></span>
         </div>
 
         <div>
@@ -241,7 +241,13 @@ description: "Contact Tom Kuhn, UK-based Staff Engineer and systems architect, f
 
     if (invalidFields.length > 0) {
       event.preventDefault();
-      invalidFields[0].field.el.focus();
+      statusEl.removeAttribute("data-state");
+      statusEl.textContent = "";
+      if (summaryEl) {
+        summaryEl.focus();
+      } else {
+        invalidFields[0].field.el.focus();
+      }
       return;
     }
 
