@@ -67,7 +67,7 @@ experience:
       - title: Senior Software Engineer — Level 2
         dates: "July 2011 — October 2014"
         expandable: true
-        expanded: true
+        expanded: false
         id: role-bupa-senior
         bullets:
           - "Developed and supported enterprise web, desktop, and cloud-based healthcare systems."
@@ -82,7 +82,7 @@ experience:
       - title: Software Engineer
         dates: "September 2006 — July 2011"
         expandable: true
-        expanded: true
+        expanded: false
         id: role-thales-eng
         bullets:
           - "Completed a 4-year IET accredited graduate programme focused on embedded and communications systems engineering."

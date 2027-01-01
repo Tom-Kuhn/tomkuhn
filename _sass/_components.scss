@@ -87,6 +87,30 @@
     flex-shrink: 0;
   }
 
+  /* Directional arrow nudges (arrows only — non-arrow button icons stay still) */
+  .arrow-right,
+  .arrow-left,
+  .ext-icon {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(a, button):hover .arrow-right,
+    :where(a, button):focus-visible .arrow-right {
+      transform: translateX(3px);
+    }
+
+    :where(a, button):hover .arrow-left,
+    :where(a, button):focus-visible .arrow-left {
+      transform: translateX(-3px);
+    }
+
+    :where(a, button):hover .ext-icon,
+    :where(a, button):focus-visible .ext-icon {
+      transform: translate(2px, -2px);
+    }
+  }
+
   /* ── Homepage Storefront Hero ── */
   .hero-storefront {
     padding-block: clamp(2.75rem, 6vw, 5rem) clamp(2.5rem, 4.5vw, 3.75rem);
@@ -316,12 +340,15 @@
     letter-spacing: -0.015em;
   }
 
-  /* WCAG AAA 44px target height + clear persistent link affordance */
+  /* WCAG AAA 44px target height + right-aligned directional arrow across all index sections */
   .index-title a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    inline-size: 100%;
     min-block-size: 44px;
+    padding-block: 0.35rem;
     color: var(--ink-primary);
     text-decoration: none;
   }
@@ -329,6 +356,7 @@
   .index-title a .row-arrow {
     inline-size: 1rem;
     block-size: 1rem;
+    margin-block-start: 0.32em;
     color: var(--accent);
     flex-shrink: 0;
     transition: transform var(--dur-fast) var(--ease-out);
@@ -521,6 +549,10 @@
     border-block-end: 1px solid var(--border-subtle);
   }
 
+  .role-disclosure.is-animating {
+    overflow: hidden;
+  }
+
   .role-disclosure:last-child {
     border-block-end: 0;
   }
@@ -560,11 +592,22 @@
     flex-shrink: 0;
     color: var(--accent);
     transform: rotate(-90deg);
-    transition: transform 200ms var(--ease-out);
+    transition: transform var(--dur-fast) var(--ease-out);
   }
 
   .role-disclosure[open] > .role-summary .role-chevron {
     transform: rotate(0deg);
+  }
+
+  .role-disclosure[data-state="closing"] > .role-summary .role-chevron {
+    transform: rotate(-90deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .role-disclosure:not([open]) > .role-summary:hover .role-chevron,
+    .role-disclosure:not([open]) > .role-summary:focus-visible .role-chevron {
+      transform: translateX(3px) rotate(-90deg);
+    }
   }
 
   .role-title {
@@ -579,22 +622,6 @@
     font-size: var(--text-xs);
     font-variant-numeric: tabular-nums;
     color: var(--ink-muted);
-  }
-
-  .role-disclosure::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    contain: layout;
-  }
-
-  .role-disclosure:not([open])::details-content {
-    block-size: 0;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .role-disclosure::details-content {
-      transition: block-size 240ms var(--ease-out), content-visibility 240ms allow-discrete;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -940,6 +967,35 @@
   }
 
   /* ── Article / Post Layout & Long-form Editorial Prose ── */
+  /* Scroll-driven reading progress hairline tucked beneath the sticky header */
+  .reading-progress {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reading-progress {
+        display: block;
+        position: fixed;
+        inset-block-start: var(--header-height);
+        inset-inline: 0;
+        block-size: 2px;
+        background-color: var(--accent);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        z-index: 95;
+        pointer-events: none;
+        animation: reading-progress-fill linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @keyframes reading-progress-fill {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
   .article-header {
     padding-block: clamp(2.75rem, 5.5vw, 4.5rem) clamp(2rem, 3.5vw, 2.75rem);
   }

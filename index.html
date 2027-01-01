@@ -27,7 +27,7 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
       <div class="hero-actions">
         <a href="{{ '/work/' | relative_url }}" class="btn btn-primary">
           Selected work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
@@ -123,7 +123,7 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
       <p class="band-description">Flagship systems, architectural trade-offs, and enterprise platform transformations.</p>
       <a href="{{ '/work/' | relative_url }}" class="text-action-link">
         View all case studies
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
@@ -161,7 +161,7 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
       <p class="band-description">Essays on resilient systems, staying close to code, and Staff+ engineering leverage.</p>
       <a href="{{ '/writing/' | relative_url }}" class="text-action-link">
         All writing
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
@@ -249,8 +249,9 @@ description: "Tom Kuhn — Staff Engineer and systems architect designing resili
         {% endif %}
 
         <div id="{{ group_id }}" class="roles-stack">
+          {% assign is_first_company = forloop.first %}
           {% for role in company.roles %}
-          <details class="role-disclosure" id="{{ role.id }}" {% if role.expanded %}open{% endif %}>
+          <details class="role-disclosure" id="{{ role.id }}"{% if is_first_company and forloop.first %} open{% endif %}>
             <summary class="role-summary">
               <span class="role-summary-left">
                 <svg class="role-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
