@@ -10,22 +10,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Structure
 
-This is a Jekyll static site using the Minima theme:
+This is a custom Jekyll 4.4 static site deployed to GitHub Pages (`https://tomkuhn.co.uk`):
 
-- `_config.yml` - Site configuration (title, email, baseurl, plugins)
-- `_posts/` - Blog posts in `YEAR-MONTH-DAY-title.markdown` format
-- `index.markdown` - Home page (uses `layout: home`)
-- Other `.markdown` files are pages (e.g., `about.markdown`)
-- `_site/` - Generated output directory (ignored in git)
+- `_config.yml` — Site configuration (title, tagline, email, SEO/Twitter defaults, plugins)
+- `_data/profile.yml` — Career history, bio, education, and capabilities powering `/`
+- `_data/work.yml` — Selected Impact architectural case studies powering `/work/`, homepage preview, and `/search/`
+- `_posts/` — Long-form essays in `YEAR-MONTH-DAY-title.md` format (`/writing/:title/`)
+- `_layouts/` & `_includes/` — Shared architectural templates, header/footer, inline SVGs, and JSON-LD schema
+- `_sass/` & `assets/css/main.scss` — Modular bespoke SCSS (Formal Precision WCAG 2.2 AAA system, `@media print` CV)
+- `assets/fonts/` — Self-hosted SIL OFL variable WOFF2 fonts (`Familjen Grotesk`, `Source Serif 4`, `JetBrains Mono`)
+- `_site/` — Generated output directory (ignored in git)
 
 ## Key Architecture
 
-- **Theme**: Custom (no Minima dependency — all layouts in `_layouts/`, all includes in `_includes/`)
-- **Plugins**: jekyll-feed, jekyll-seo-tag, jekyll-archives, jekyll-sitemap
-- **Styling**: Tailwind CSS (Play CDN) + UIKit 3 + custom SCSS at `assets/css/main.scss`
-- **Template language**: Liquid (in `.html` layouts and includes)
-- **Content format**: Markdown with YAML front matter
-- **Brand guidelines**: `BRAND_STYLE_GUIDE.md` — all frontend changes must conform to this
+- **Theme**: Custom (no Minima, Tailwind CDN, UIKit, or Font Awesome dependencies)
+- **Plugins**: `jekyll-feed`, `jekyll-seo-tag`, `jekyll-archives`, `jekyll-sitemap`
+- **Design & Product Docs**: `PRODUCT.md`, `DESIGN.md`, and `BRAND_STYLE_GUIDE.md` — all frontend changes must conform to the Formal Precision WCAG 2.2 AAA system.
 
 ## Agent Hooks
 

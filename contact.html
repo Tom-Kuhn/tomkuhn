@@ -1,83 +1,233 @@
 ---
 layout: default
-title: Contact
-subtitle: "I'm always happy to hear from engineers, teams, and companies building interesting things."
-show_page_header: true
+title: "Contact"
 permalink: /contact/
-description: "Get in touch with Tom Kuhn — Staff Engineer and distributed systems architect based in the UK. Open to consulting, speaking engagements, and collaboration."
+description: "Get in touch with Tom Kuhn — Staff Engineer and systems architect based in the UK. Open to thoughtful conversations on Principal engineering roles, distributed systems, and architecture."
 ---
-
-<div>
+<div class="container">
+  <header class="page-masthead">
+    <div class="page-masthead-grid">
+      <h1>Contact</h1>
+      <p class="page-masthead-subtitle">
+        Happy to hear from engineering leaders, recruiters, and engineers discussing Principal-level roles, distributed systems, or architectural challenges.
+      </p>
+    </div>
+  </header>
 
   <div class="contact-grid">
-
-    <!-- Left: info + direct links -->
     <div>
-      <h2 class="card-title" style="margin-bottom: 1rem">Get in touch</h2>
-      <p class="body-text" style="margin-bottom: 2rem">
-        Whether you're exploring a collaboration, want to talk architecture, or are considering me for a role —
-        send a message and I'll respond within a few days.
+      <h2>Direct channels</h2>
+      <p class="dossier-text contact-intro">
+        Send a message via the form or reach me directly by email or LinkedIn. I typically respond within a few days.
       </p>
 
-      <div class="contact-info-links">
-        <a href="mailto:{{ site.email }}" class="icon-link">
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-          {{ site.email }}
-        </a>
-        <a href="https://linkedin.com/in/{{ site.linkedin_username }}" class="icon-link" target="_blank" rel="noopener">
-          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-          linkedin.com/in/{{ site.linkedin_username }}
-        </a>
-        <a href="https://github.com/{{ site.github_username }}" class="icon-link" target="_blank" rel="noopener">
-          <i class="fa-brands fa-github" aria-hidden="true"></i>
-          github.com/{{ site.github_username }}
-        </a>
-      </div>
+      <ul class="contact-channels">
+        <li>
+          <a href="mailto:{{ site.email }}" class="contact-channel-link">
+            <span class="contact-channel-label">Email</span>
+            <span class="contact-channel-value">{{ site.email }}</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" class="contact-channel-link" target="_blank" rel="noopener">
+            <span class="contact-channel-label">LinkedIn</span>
+            <span class="contact-channel-value">linkedin.com/in/{{ site.linkedin_username }}</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/{{ site.github_username }}" class="contact-channel-link" target="_blank" rel="noopener">
+            <span class="contact-channel-label">GitHub</span>
+            <span class="contact-channel-value">github.com/{{ site.github_username }}</span>
+          </a>
+        </li>
+      </ul>
     </div>
 
-    <!-- Right: UIKit form -->
-    <form
-      action="https://formspree.io/f/{{ site.formspree_id }}"
-      method="POST"
-      class="contact-form">
+    <section aria-labelledby="contact-form-heading">
+      <h2 id="contact-form-heading" class="contact-form-heading">Send a message</h2>
 
-      <div>
-        <label class="uk-form-label form-label" for="contact-name">Name</label>
-        <div class="uk-form-controls">
-          <input class="uk-input" type="text" id="contact-name" name="name" placeholder="Your name" required autocomplete="name">
+      <form
+        id="contact-form"
+        action="https://formspree.io/f/{{ site.formspree_id }}"
+        method="POST"
+        class="contact-form"
+        novalidate>
+
+        <!-- Honeypot anti-spam field hidden from users and assistive tech -->
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="contact-website">Leave this field blank</label>
+          <input type="text" id="contact-website" name="_gotcha" tabindex="-1" autocomplete="off">
         </div>
-      </div>
 
-      <div>
-        <label class="uk-form-label form-label" for="contact-email">Email</label>
-        <div class="uk-form-controls">
-          <input class="uk-input" type="email" id="contact-email" name="email" placeholder="you@example.com" required autocomplete="email">
+        <div class="form-field">
+          <label class="form-label" for="contact-name">
+            Name <span class="form-required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="form-control"
+            type="text"
+            id="contact-name"
+            name="name"
+            required
+            autocomplete="name"
+            enterkeyhint="next"
+            aria-describedby="contact-name-error">
+          <span id="contact-name-error" class="form-error" role="alert"></span>
         </div>
-      </div>
 
-      <div>
-        <label class="uk-form-label form-label" for="contact-subject">Subject</label>
-        <div class="uk-form-controls">
-          <input class="uk-input" type="text" id="contact-subject" name="subject" placeholder="What's on your mind?">
+        <div class="form-field">
+          <label class="form-label" for="contact-email">
+            Email <span class="form-required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="form-control"
+            type="email"
+            id="contact-email"
+            name="email"
+            required
+            autocomplete="email"
+            inputmode="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="contact-email-hint contact-email-error">
+          <span id="contact-email-hint" class="form-hint">Used only to reply to your message.</span>
+          <span id="contact-email-error" class="form-error" role="alert"></span>
         </div>
-      </div>
 
-      <div>
-        <label class="uk-form-label form-label" for="contact-message">Message</label>
-        <div class="uk-form-controls">
-          <textarea class="uk-textarea" id="contact-message" name="message" placeholder="Your message..." required rows="5"></textarea>
+        <div class="form-field">
+          <label class="form-label" for="contact-subject">Subject</label>
+          <input
+            class="form-control"
+            type="text"
+            id="contact-subject"
+            name="subject"
+            enterkeyhint="next">
         </div>
-      </div>
 
-      <div>
-        <button type="submit" class="uk-button uk-button-default submit-btn">
-          Send message
-        </button>
-      </div>
+        <div class="form-field">
+          <label class="form-label" for="contact-message">
+            Message <span class="form-required" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            class="form-control"
+            id="contact-message"
+            name="message"
+            required
+            rows="6"
+            aria-describedby="contact-message-error"></textarea>
+          <span id="contact-message-error" class="form-error" role="alert"></span>
+        </div>
 
-      <div aria-live="polite" aria-atomic="true" class="sr-only" id="form-status"></div>
+        <div>
+          <button type="submit" id="contact-submit" class="btn btn-primary">
+            Send message
+          </button>
+        </div>
 
-    </form>
-
+        <div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
+      </form>
+    </section>
   </div>
 </div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("contact-form");
+  if (!form) return;
+
+  var statusEl = document.getElementById("form-status");
+  var submitBtn = document.getElementById("contact-submit");
+  var fields = [
+    {
+      el: document.getElementById("contact-name"),
+      err: document.getElementById("contact-name-error"),
+      validate: function (v) { return v.trim().length > 0 ? "" : "Please enter your name."; }
+    },
+    {
+      el: document.getElementById("contact-email"),
+      err: document.getElementById("contact-email-error"),
+      validate: function (v) {
+        if (!v.trim()) return "Please enter your email address.";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Please enter a valid email address (for example, name@company.com).";
+      }
+    },
+    {
+      el: document.getElementById("contact-message"),
+      err: document.getElementById("contact-message-error"),
+      validate: function (v) { return v.trim().length > 0 ? "" : "Please include a short message."; }
+    }
+  ];
+
+  function showError(field, msg) {
+    if (msg) {
+      field.el.setAttribute("aria-invalid", "true");
+      field.err.textContent = "Error: " + msg;
+    } else {
+      field.el.removeAttribute("aria-invalid");
+      field.err.textContent = "";
+    }
+  }
+
+  fields.forEach(function (field) {
+    var touched = false;
+    field.el.addEventListener("blur", function () {
+      if (touched || field.el.value.trim().length > 0) {
+        showError(field, field.validate(field.el.value));
+      }
+    });
+    field.el.addEventListener("input", function () {
+      touched = true;
+      if (field.el.getAttribute("aria-invalid") === "true") {
+        showError(field, field.validate(field.el.value));
+      }
+    });
+  });
+
+  form.addEventListener("submit", function (event) {
+    var firstInvalid = null;
+    fields.forEach(function (field) {
+      var msg = field.validate(field.el.value);
+      showError(field, msg);
+      if (msg && !firstInvalid) firstInvalid = field.el;
+    });
+
+    if (firstInvalid) {
+      event.preventDefault();
+      firstInvalid.focus();
+      return;
+    }
+
+    if (!window.fetch) return;
+    event.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    statusEl.removeAttribute("data-state");
+    statusEl.textContent = "";
+
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" }
+    })
+      .then(function (res) {
+        if (res.ok) {
+          form.reset();
+          statusEl.textContent = "Message sent. Thank you — I will reply as soon as I can.";
+        } else {
+          throw new Error("Submission failed");
+        }
+      })
+      .catch(function () {
+        statusEl.setAttribute("data-state", "error");
+        statusEl.textContent = "Unable to send via the form right now. Please email {{ site.email }} directly.";
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send message";
+      });
+  });
+})();
+</script>

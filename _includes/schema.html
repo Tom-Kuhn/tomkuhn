@@ -1,0 +1,132 @@
+{% assign canonical_url = page.url | replace:'index.html','' | absolute_url %}
+{% assign og_image_url = page.image | default: '/assets/images/og-image.png' | absolute_url %}
+{% if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "{{ site.url }}/#profilepage",
+      "url": "{{ site.url }}/",
+      "name": "{{ site.title }} — {{ site.tagline }}",
+      "description": {{ page.description | default: site.description | jsonify }},
+      "inLanguage": "en-GB",
+      "mainEntity": { "@id": "{{ site.url }}/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": {{ site.title | jsonify }},
+      "url": "{{ site.url }}/",
+      "image": "{{ '/assets/images/tk.jpeg' | absolute_url }}",
+      "email": "mailto:{{ site.email }}",
+      "jobTitle": "Staff Engineer",
+      "description": {{ site.description | jsonify }},
+      "worksFor": {
+        "@type": "Organization",
+        "name": "American Express"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Sussex"
+      },
+      "sameAs": [
+        "https://github.com/{{ site.github_username }}",
+        "https://www.linkedin.com/in/{{ site.linkedin_username }}"
+      ],
+      "knowsAbout": [
+        "Distributed Systems Architecture",
+        "Event-Driven Architecture",
+        "Domain-Driven Design",
+        "AI-Enabled Platform Architecture",
+        "Enterprise API Ecosystems",
+        "Mobile Platform Architecture",
+        "Enterprise Identity and Security",
+        "Technical Leadership"
+      ]
+    }
+  ]
+}
+</script>
+{% elsif page.layout == "post" %}
+{% assign word_count = page.content | strip_html | number_of_words %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ canonical_url }}#article",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | default: page.excerpt | strip_html | strip_newlines | jsonify }},
+      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+      "wordCount": {{ word_count }},
+      "inLanguage": "en-GB",
+      "image": {{ og_image_url | jsonify }},
+      "keywords": {{ page.tags | join: ", " | jsonify }},
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ canonical_url | jsonify }}
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": {{ site.title | jsonify }},
+        "url": "{{ site.url }}/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": {{ site.title | jsonify }}
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Profile",
+          "item": "{{ site.url }}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "{{ site.url }}/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.title | jsonify }},
+          "item": {{ canonical_url | jsonify }}
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% elsif page.url != "/404.html" and page.url != "/search/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Profile",
+      "item": "{{ site.url }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ page.title | jsonify }},
+      "item": {{ canonical_url | jsonify }}
+    }
+  ]
+}
+</script>
+{% endif %}

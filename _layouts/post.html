@@ -1,27 +1,98 @@
 ---
 layout: default
 ---
-<article style="max-width: 680px">
+{% assign words = content | strip_html | number_of_words %}
+{% assign reading_minutes = words | plus: 219 | divided_by: 220 %}
+{% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
 
-  <p class="post-date" style="margin-bottom: 2.5rem">{{ page.date | date: "%B %-d, %Y" }}</p>
+<article class="container">
+  <header class="article-header">
+    <div class="article-meta-bar">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
+      <span>{{ reading_minutes }} min read</span>
+      <span>{{ words }} words</span>
+    </div>
+    <h1 class="article-title">{{ page.title }}</h1>
+    {% if page.description %}
+    <p class="article-deck">{{ page.description }}</p>
+    {% endif %}
+  </header>
 
-  <div class="prose max-w-none">
-    {{ content }}
+  <div class="article-body-grid">
+    <aside class="article-sidebar" aria-label="Article details">
+      <div class="article-meta-block">
+        <span class="article-meta-label">Author</span>
+        <span class="article-meta-value">{{ site.title }}</span>
+      </div>
+
+      <div class="article-meta-block">
+        <span class="article-meta-label">Published</span>
+        <time class="article-meta-value tabular" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      </div>
+
+      {% if page.tags.size > 0 %}
+      <div class="article-meta-block">
+        <span class="article-meta-label">Topics</span>
+        <ul class="topic-list">
+          {% for tag in page.tags %}
+          {% assign tag_slug = tag | slugify %}
+          <li>
+            <a href="{{ '/tag/' | append: tag_slug | append: '/' | relative_url }}" class="topic-link">#{{ tag }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="no-print">
+        <a href="{{ '/writing/' | relative_url }}" class="text-action-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          All writing
+        </a>
+      </div>
+    </aside>
+
+    <div class="article-prose">
+      {{ content }}
+    </div>
   </div>
 
-  <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 0.5px solid #E2E4EA">
-    {% if page.tags.size > 0 %}
-      <div class="tag-group" style="margin-bottom: 2rem">
-        {% for tag in page.tags %}
-          <a href="{{ site.baseurl }}/tag/{{ tag | slugify }}" class="tag-pill">{{ tag }}</a>
-        {% endfor %}
-      </div>
+  <footer class="article-footer no-print">
+    {% if page.previous or page.next %}
+    <nav class="article-pager" aria-label="Adjacent articles">
+      {% if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}" class="article-pager-card">
+        <span class="article-pager-dir">Previous essay</span>
+        <span class="article-pager-title">{{ page.previous.title }}</span>
+      </a>
+      {% else %}
+      <div></div>
+      {% endif %}
+
+      {% if page.next %}
+      <a href="{{ page.next.url | relative_url }}" class="article-pager-card article-pager-card--next">
+        <span class="article-pager-dir">Next essay</span>
+        <span class="article-pager-title">{{ page.next.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
     {% endif %}
 
-    <a href="{{ "/writing/" | relative_url }}" class="icon-link">
-      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-      Back to writing
-    </a>
+    <div class="index-foot">
+      <a href="{{ '/writing/' | relative_url }}" class="text-action-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to writing index
+      </a>
+      <a href="{{ '/contact/' | relative_url }}" class="text-action-link">
+        Discuss this topic
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
   </footer>
-
 </article>

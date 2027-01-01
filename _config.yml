@@ -1,11 +1,12 @@
 title: Tom Kuhn
-tagline: "Staff Engineer · Architect · Problem solver"
+tagline: "Staff Engineer & Systems Architect"
 email: tom@tomkuhn.co.uk
 description: >-
-  Staff Engineer and architect with a passion for building scalable, resilient systems
-  and growing high-performing engineering teams.
+  Staff Engineer and systems architect designing resilient distributed systems,
+  enterprise platforms, and high-leverage engineering organisations.
 baseurl: ""
 url: "https://tomkuhn.co.uk"
+lang: en-GB
 github_username: tom-kuhn
 linkedin_username: tom-c-kuhn
 formspree_id: mzdkkoqy
@@ -18,14 +19,32 @@ author:
 permalink: /writing/:title/
 
 twitter:
-  username: tomkuhn
-  card: summary
+  username: Tom_Kuhn
+  card: summary_large_image
 
 social:
   name: Tom Kuhn
   links:
     - https://github.com/tom-kuhn
     - https://www.linkedin.com/in/tom-c-kuhn
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/og-image.png
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: Tom Kuhn
+  - scope:
+      path: "tag"
+    values:
+      sitemap: false
+      robots: "noindex, follow"
+      image: /assets/images/og-image.png
 
 highlighter: rouge
 markdown: kramdown
@@ -36,7 +55,6 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-archives
-  - jekyll-sitemap
 
 jekyll-archives:
   enabled:
@@ -46,14 +64,18 @@ jekyll-archives:
   permalinks:
     tag: '/tag/:name/'
 
-jekyll-sitemap:
-  exclude_glob:
-    - tag/**
-
 exclude:
   - CLAUDE.md
   - BRAND_STYLE_GUIDE.md
+  - PRODUCT.md
+  - DESIGN.md
+  - README.md
+  - LICENSE
   - Gemfile
   - Gemfile.lock
   - .gitignore
   - .idea/
+  - .claude/
+  - .opencode/
+  - .impeccable/
+  - .unslop-anything/

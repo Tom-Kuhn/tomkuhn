@@ -1,71 +1,36 @@
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>
+try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark'){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}
+</script>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D100F">
 
 <!-- Favicons -->
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
-<link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
+<link rel="manifest" href="{{ '/assets/images/site.webmanifest' | relative_url }}">
+
+<!-- Preload primary self-hosted variable fonts -->
+<link rel="preload" href="{{ '/assets/fonts/familjen-grotesk-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
 {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
+
+{% if page.url == "/" %}
+<title>{{ site.title }} — {{ site.tagline }}</title>
+{% seo title=false %}
+{% else %}
 {% seo %}
+{% endif %}
+{% unless page.image %}
+<meta property="og:image" content="{{ '/assets/images/og-image.png' | absolute_url }}">
+{% endunless %}
+
 {% feed_meta %}
+{% include schema.html %}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
-
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
-
-<!-- UIKit -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.6/dist/css/uikit.min.css" />
-
-<!-- Tailwind (Play CDN with Typography plugin) -->
-<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-<script>
-  tailwind.config = {
-    corePlugins: { preflight: false },
-    theme: {
-      extend: {
-        fontFamily: {
-          display: ['"Playfair Display"', 'Georgia', 'serif'],
-          sans:    ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-          mono:    ['"Fira Code"', '"Cascadia Code"', '"Source Code Pro"', 'Menlo', 'monospace'],
-        },
-        colors: {
-          obsidian: '#1C1D21',
-          slate:    '#2E3039',
-          storm:    '#5B6070',
-          mist:     '#E2E4EA',
-          cloud:    '#F5F6F8',
-          accent: {
-            50:  '#EBF0F4',
-            100: '#C4CED8',
-            400: '#7A95A8',
-            600: '#4D7287',
-            800: '#2C4F61',
-          },
-        },
-        typography: {
-          DEFAULT: {
-            css: {
-              color: '#1C1D21',
-              maxWidth: 'none',
-              h2: { fontFamily: '"Playfair Display", Georgia, serif', fontWeight: '500', color: '#1C1D21' },
-              h3: { fontFamily: 'Inter, sans-serif', fontWeight: '500', color: '#1C1D21' },
-              a: { color: '#4D7287', textDecoration: 'none', '&:hover': { color: '#2C4F61' } },
-              code: { backgroundColor: '#F5F6F8', borderRadius: '4px', padding: '2px 6px', fontWeight: '400' },
-              'code::before': { content: 'none' },
-              'code::after':  { content: 'none' },
-              pre: { backgroundColor: '#F5F6F8', border: '0.5px solid #E2E4EA' },
-              blockquote: { borderLeftColor: '#4D7287', fontStyle: 'italic', color: '#5B6070' },
-              strong: { color: '#1C1D21' },
-            }
-          }
-        }
-      }
-    }
-  }
-</script>
-
-<link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

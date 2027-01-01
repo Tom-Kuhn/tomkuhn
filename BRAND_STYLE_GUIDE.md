@@ -1,457 +1,133 @@
-# Brand Style Guide
+# Brand Style Guide — Tom Kuhn
 
-> This file is intended as a reference for AI-assisted development (e.g. Claude Code).
-> When generating website code, always follow the tokens, rules, and guidelines defined here.
-
----
-
-## 1. Brand identity
-
-| Field        | Value                                                    |
-|--------------|----------------------------------------------------------|
-| Name         | Tom Kuhn                                                 |
-| Tagline      | Staff Engineer · Architect · Problem solver              |
-| Brand values | Professional, competent, leadership, calm, modern, clean |
+> **Status:** Updated to the **Formal Precision** WCAG 2.2 AAA identity system (replacing the legacy Playfair/Inter/Slate-blue draft).
+> All templates, stylesheets, copy, and assets in this repository must conform to this guide and `DESIGN.md`.
 
 ---
 
-## 2. Colour palette
+## 1. Brand Identity
 
-### CSS custom properties — include these in your `:root`
+| Field | Value |
+|---|---|
+| Name | Tom Kuhn |
+| Positioning | Staff Engineer · Systems Architect |
+| Domain | `https://tomkuhn.co.uk` |
+| Brand Values | Precision, architectural authority, quiet clarity, craftsmanship, accessibility |
+| Visual World | **Formal Precision** — monochrome architectural editorial anchored by Deep Signal Pine |
+
+---
+
+## 2. Colour Palette (WCAG 2.2 AAA Verified)
+
+Every text/background combination on this site must meet or exceed **WCAG 2.2 Level AAA (7:1 normal text, 4.5:1 large text)** and **≥ 3:1 non-text contrast** for interactive boundaries, icons, and focus indicators in both Light and Dark themes.
+
+### Light Mode (Default)
 
 ```css
 :root {
-  /* Core neutral scale */
-  --color-obsidian:  #1C1D21; /* Brand primary — nav, headings, hero sections */
-  --color-slate:     #2E3039; /* Secondary dark — subheadings, dark surfaces */
-  --color-storm:     #5B6070; /* Muted text — captions, meta, secondary labels */
-  --color-mist:      #E2E4EA; /* Borders and dividers */
-  --color-cloud:     #F5F6F8; /* Background surfaces, card fills */
-  --color-white:     #FFFFFF; /* Canvas / page background */
+  --bg-canvas:     #FAFBF9; /* Archival stone-white ground */
+  --bg-surface:    #F1F3EF; /* Secondary mineral surface / code blocks */
+  --bg-elevated:   #FFFFFF; /* Inputs, logo plates */
 
-  /* Accent — slate blue (cool, desaturated) */
-  --color-accent-50:  #EBF0F4; /* Tint fills, tag backgrounds */
-  --color-accent-100: #C4CED8; /* Hover states */
-  --color-accent-400: #7A95A8; /* Accent mid — decorative elements */
-  --color-accent-600: #4D7287; /* Primary accent — links, CTAs, buttons */
-  --color-accent-800: #2C4F61; /* Pressed / dark accent states */
+  --ink-primary:   #111312; /* Graphite ink — 17.97:1 on canvas */
+  --ink-secondary: #353D39; /* Narrative prose — 10.77:1 on canvas */
+  --ink-muted:     #444E49; /* Metadata, dates, captions — 8.32:1 on canvas */
+
+  --accent:        #0A4F3C; /* Deep Signal Pine — 9.21:1 on canvas */
+  --accent-hover:  #063629; /* Deepest pine — 12.91:1 on canvas */
+  --accent-subtle: #E4EFEA; /* Soft pine wash */
+  --accent-ink:    #FFFFFF; /* On solid --accent — 9.56:1 */
+
+  --border-subtle: #D4D9D5; /* Architectural hairline dividers */
+  --border-strong: #59635D; /* Interactive control borders — 6.01:1 */
+  --border-ink:    #111312; /* Structural anchor rules */
+
+  --error:         #8C161D; /* Validation error ink — 9.00:1 */
+  --error-bg:      #FBF0F1;
+  --focus-ring:    #0A4F3C; /* 3px solid outline, 3px offset */
 }
 ```
 
-### Colour usage rules
+### Dark Mode (Obsidian Pine)
 
-- **Obsidian** (`#1C1D21`) — navigation bars, page headers, footers, hero sections, primary text on light backgrounds.
-- **Slate** (`#2E3039`) — secondary dark surfaces, icon backgrounds, dark card variants.
-- **Storm** (`#5B6070`) — subheadings, captions, placeholder text, meta information.
-- **Mist** (`#E2E4EA`) — horizontal rules, card borders, input borders, dividers.
-- **Cloud** (`#F5F6F8`) — page background, card fills, section alternates.
-- **White** (`#FFFFFF`) — content canvas, modal backgrounds, form fields.
-- **Accent 600** (`#4D7287`) — all interactive elements: buttons, links, focus rings, active states.
-- **Accent 400** (`#7A95A8`) — decorative accents, icon strokes, subtle highlights.
-- **Accent 50** (`#EBF0F4`) — badge and tag backgrounds, light tint fills.
+```css
+/* Applied via prefers-color-scheme: dark or explicit <meta name="color-scheme" content="dark"> */
+:root {
+  --bg-canvas:     #0D100F; /* Deep ink-pine ground */
+  --bg-surface:    #151B18; /* Secondary dark surface */
+  --bg-elevated:   #1C2420; /* Inputs, code blocks, modals */
 
-### What to avoid
+  --ink-primary:   #F5F7F5; /* Archival chalk — 17.76:1 on canvas */
+  --ink-secondary: #CCD6D1; /* Narrative prose — 12.85:1 on canvas */
+  --ink-muted:     #AEBCB5; /* Metadata, dates — 9.71:1 on canvas */
 
-- No warm reds, oranges, or bright yellows anywhere in the palette.
-- No purple accents.
-- No saturated greens.
-- No neon colours or gradient fills.
-- Never use more than 3 colours in a single layout section.
-- No heavy vignettes, lens flare effects, or HDR-style treatments.
+  --accent:        #7ADBB9; /* Luminous Mineral Pine — 11.53:1 on canvas */
+  --accent-hover:  #A1EBD1; /* Brighter pine highlight — 13.95:1 on canvas */
+  --accent-subtle: #142B23; /* Deep pine wash */
+  --accent-ink:    #0A1410; /* On solid --accent — 11.30:1 */
+
+  --border-subtle: #28332E; /* Architectural hairline dividers */
+  --border-strong: #84948C; /* Interactive borders — 4.99:1 on elevated */
+  --border-ink:    #E6ECE8; /* Structural anchor rules */
+
+  --error:         #FF9DA3; /* Validation error ink — 9.66:1 */
+  --error-bg:      #2B1416;
+  --focus-ring:    #7ADBB9;
+}
+```
+
+### Colour Rules
+
+- Use **Graphite Ink on Stone-White** (Light) and **Archival Chalk on Obsidian Pine** (Dark) for 90%+ of every layout.
+- Reserve **Deep Signal Pine / Mineral Pine** strictly for interactive links, active navigation indicators, primary actions, focus rings, and deliberate architectural markers.
+- Never convey state, links, or active navigation by colour alone: pair with underlines, structural bars, icons, or text labels.
+- No gradients, neon accents, purple tints, glow halos, or low-contrast grey text.
 
 ---
 
 ## 3. Typography
 
-### Font stack recommendations
-
-```css
-/* Display / headings — serif for authority and character */
---font-display: 'Playfair', 'Times New Roman', serif;
-
-/* Body / paragraphs — clean system sans for readability */
---font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-/* Code / mono — system monospace */
---font-mono: 'Fira Code', 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
-```
-
-> If importing web fonts, prefer: Playfair Display or Cormorant Garamond for display; Inter for body; Fira Code for code snippets.
-
-### Type scale
+Self-hosted variable WOFF2 fonts live in `assets/fonts/` (SIL Open Font License 1.1):
 
 ```css
 :root {
-  --text-xs:   11px;
-  --text-sm:   13px;
-  --text-base: 16px;
-  --text-lg:   18px;
-  --text-xl:   22px;
-  --text-2xl:  28px;
-  --text-3xl:  36px;
-  --text-4xl:  48px;
-
-  --leading-tight:  1.2;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.7;
-
-  --tracking-tight:  -0.02em;
-  --tracking-normal:  0;
-  --tracking-wide:    0.05em;
-  --tracking-widest:  0.08em;
+  --font-display: 'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif:   'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 ```
 
-### Typography rules
+### Typographic Rules
 
-- H1: display font, `--text-3xl` or larger, `font-weight: 500`, `--leading-tight`, `--tracking-tight`.
-- H2: display font, `--text-2xl`, `font-weight: 500`.
-- H3–H4: body font, `--text-lg` or `--text-xl`, `font-weight: 500`.
-- Body: body font, `--text-base`, `font-weight: 400`, `--leading-relaxed`.
-- Captions / labels: body font, `--text-sm` or `--text-xs`, `color: var(--color-storm)`, `letter-spacing: var(--tracking-wide)`.
-- Code: mono font, `--text-sm`.
-- Never use `font-weight: 700` or heavier — use `500` for emphasis.
-- Use sentence case for all headings and labels. Never all-caps except for small UI labels (`text-transform: uppercase` with `--tracking-widest`).
+- **Bold architectural display:** `H1` uses `Familjen Grotesk` at `font-weight: 700` with tight tracking (`-0.03em` to `-0.035em`), tight leading (`1.04–1.08`), and `text-wrap: balance`.
+- **Editorial reading comfort:** Long-form writing and case study essays use `Source Serif 4` at `1.125rem` (`18px`), `line-height: 1.72`, capped at `66ch` line length (WCAG AAA SC 1.4.8).
+- **Honest monospace:** Use `JetBrains Mono` strictly for code, technical identifiers, ISO/tabular dates, and numerical metrics (`font-variant-numeric: tabular-nums`) — never for decorative eyebrow labels.
+- **No tiny text:** Minimum font size across the entire site is `0.8125rem` (`13px`).
+- **Sentence case:** Use natural sentence case for all headings and navigation labels.
 
 ---
 
-## 4. Logo & mark
+## 4. Wordmark, Portrait & Third-Party Logos
 
-- The primary mark is a monogram (initials) on a circular or square background.
-- Background colour: `#1C1D21` (Obsidian). Text colour: `#FFFFFF`.
-- Shape variant: circl
-- Minimum rendered size: 32px.
-- Always place on a dark background. Never stretch, rotate, or apply colour filters.
-- Do not place the mark on the accent colour or any light fill.
-
-```css
-.brand-mark {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%; /* circle variant */
-  background: #1C1D21;
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  font-weight: 500;
-  font-family: var(--font-display);
-  letter-spacing: 0.02em;
-  flex-shrink: 0;
-}
-```
+- **Wordmark:** Pure typographic wordmark (`Tom Kuhn`) set in `Familjen Grotesk` `700` with tight tracking and a subtle structural pine rule/square register mark — no circular monogram avatar badge.
+- **Portrait (`assets/images/tk.jpeg`):** Styled as a crisp monochrome high-contrast editorial portrait (`grayscale(100%) contrast(1.08)`), square or 4:5 frame, sharp `2px` corners, framed within a `1px` architectural hairline border.
+- **Company & University Logos:** Always display American Express, Bupa Global, Thales, and University of Sussex logos in their **original brand colours** inside uniform white square/rectangular plates (`background: #FFFFFF; border: 1px solid var(--border-subtle);`) so they stay legible in both Light and Dark themes.
 
 ---
 
-## 5. Photography & imagery
+## 5. Tone of Voice
 
-### Visual mood
-
-**Clean & minimal** — the primary direction. Sparse, considered, cool-toned. Prefer images that feel intentional and uncluttered.
-
-Secondary direction: **Dark & editorial** for hero and feature imagery where more drama is appropriate.
-
-### Image treatments
-
-| Treatment       | Description                                    | When to use                     |
-|-----------------|------------------------------------------------|---------------------------------|
-| Dark overlay    | Obsidian (`#1C1D21`) at 60% opacity over image | Hero sections, full-bleed banners |
-| Slate tint      | Accent blue (`#4D7287`) at 35% opacity         | Feature images, card covers     |
-| Monochrome      | Desaturated, cool-toned greyscale              | Profile photos, editorial images |
-
-```css
-/* Dark overlay — apply to a wrapper with the image as background */
-.img-overlay-dark::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(28, 29, 33, 0.60); /* Obsidian 60% */
-}
-
-/* Slate tint */
-.img-overlay-tint::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(77, 114, 135, 0.35); /* Accent 600 35% */
-}
-
-/* Monochrome */
-.img-mono {
-  filter: grayscale(100%) contrast(1.05);
-}
-```
-
-### Aspect ratios
-
-| Ratio  | Use case                       |
-|--------|-------------------------------|
-| 1 : 1  | Profile photo, avatar          |
-| 16 : 9 | Hero banner, video thumbnail   |
-| 3 : 4  | Portrait card, project thumbnail |
-| 3 : 2  | Editorial / blog post image    |
-
-### Photography do's
-
-- Natural, available light.
-- Genuine, unposed moments.
-- Cool or neutral colour casts (not warm/orange).
-- Considered negative space.
-- Sharp focus on subject.
-- Eye-level or slightly below camera angle for a confident feel.
-- Wide, open environments: studios, architecture, open outdoor spaces.
-- Leave a clean edge in the frame for text overlays.
-- Consistent aspect ratio per context — do not mix portrait and landscape in the same layout grid.
-
-### Photography avoid
-
-- Heavy warm filters or orange colour casts.
-- Busy, cluttered backgrounds.
-- Oversaturated or HDR edits.
-- Heavy vignettes or lens flare.
-- Low resolution or heavily compressed images.
-
-### Composition notes
-
-- Lead with the subject — place people or key objects in the upper third.
-- Shoot at eye level or slightly below for a confident, grounded feel.
-- Prefer wide-open environments: studios, architecture, open outdoor spaces.
-- Leave room for text overlays — keep one edge of the frame clean.
-- Consistent aspect ratio per context — do not mix portrait and landscape in the same layout.
+- Write in first person ("I", not "we").
+- Direct, specific, grounded in real engineering outcomes and trade-offs.
+- Prefer short, clear sentences in active voice; avoid corporate filler, hype, and unverified metrics.
+- Retain the employer disclaimer in the site footer on every page.
 
 ---
 
-## 6. Tone of voice
+## 6. Layout, Components & Accessibility Floor
 
-### Voice spectrum
-
-| Axis             | Position                        |
-|------------------|---------------------------------|
-| Formal ↔ Casual  | Slightly formal (35/100)        |
-| Serious ↔ Playful | Mostly serious (40/100)        |
-| Concise ↔ Expansive | Concise (30/100)             |
-| Professional ↔ Personal | Balanced-personal (55/100) |
-
-### Writing rules
-
-1. Write in first person — "I" not "we".
-2. Keep sentences under 20 words.
-3. No jargon — explain everything simply.
-4. Use active voice wherever possible.
-5. End calls-to-action with a verb.
-
----
-
-## 7. UI components
-
-### Spacing scale
-
-```css
-:root {
-  --space-1:  4px;
-  --space-2:  8px;
-  --space-3:  12px;
-  --space-4:  16px;
-  --space-5:  20px;
-  --space-6:  24px;
-  --space-8:  32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-}
-```
-
-### Border radius
-
-```css
-:root {
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-full: 9999px;
-}
-```
-
-### Borders
-
-```css
-/* Default — all borders use 0.5px and mist colour */
-border: 0.5px solid var(--color-mist);
-
-/* Emphasis (hover, focus context) */
-border: 0.5px solid var(--color-storm);
-
-/* Featured item accent — the ONLY case where 2px is used */
-border: 2px solid var(--color-accent-600);
-```
-
-### Buttons
-
-```css
-/* Primary — Obsidian fill */
-.btn-primary {
-  background: var(--color-obsidian);
-  color: var(--color-white);
-  border: none;
-  border-radius: var(--radius-md);
-  padding: 10px 20px;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-.btn-primary:hover { opacity: 0.85; }
-
-/* Outline — Obsidian border */
-.btn-outline {
-  background: transparent;
-  color: var(--color-obsidian);
-  border: 0.5px solid var(--color-obsidian);
-  border-radius: var(--radius-md);
-  padding: 10px 20px;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.btn-outline:hover { background: var(--color-cloud); }
-
-/* Accent — slate blue fill */
-.btn-accent {
-  background: var(--color-accent-600);
-  color: var(--color-white);
-  border: none;
-  border-radius: var(--radius-md);
-  padding: 10px 20px;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.btn-accent:hover { background: var(--color-accent-800); }
-```
-
-### Cards
-
-```css
-.card {
-  background: var(--color-white);
-  border: 0.5px solid var(--color-mist);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-5);
-}
-
-.card-surface {
-  background: var(--color-cloud);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-5);
-}
-```
-
-### Form inputs
-
-```css
-.input {
-  width: 100%;
-  background: var(--color-white);
-  border: 0.5px solid var(--color-mist);
-  border-radius: var(--radius-md);
-  padding: 8px 12px;
-  font-size: var(--text-base);
-  color: var(--color-obsidian);
-  transition: border-color 0.15s;
-}
-.input::placeholder { color: var(--color-storm); }
-.input:focus {
-  outline: none;
-  border-color: var(--color-accent-600);
-  box-shadow: 0 0 0 3px rgba(77, 114, 135, 0.15);
-}
-```
-
-### Badges
-
-```css
-.badge {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: 500;
-}
-
-/* Available / positive */
-.badge-available {
-  background: var(--color-accent-50);
-  color: var(--color-accent-800);
-}
-
-/* Dark / primary */
-.badge-dark {
-  background: var(--color-slate);
-  color: var(--color-mist);
-}
-
-/* Neutral / draft */
-.badge-neutral {
-  background: var(--color-cloud);
-  color: var(--color-storm);
-  border: 0.5px solid var(--color-mist);
-}
-```
-
-### Navigation
-
-```css
-.nav {
-  background: var(--color-obsidian);
-  color: var(--color-white);
-  padding: var(--space-4) var(--space-8);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-link {
-  color: var(--color-mist);
-  font-size: var(--text-sm);
-  font-weight: 400;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.nav-link:hover { color: var(--color-white); }
-.nav-link.active { color: var(--color-accent-400); }
-```
-
----
-
-## 8. Layout principles
-
-- Maximum content width: `1200px`, centred with auto margins.
-- Default page background: `var(--color-white)`.
-- Section alternates: `var(--color-cloud)` for contrast without colour.
-- Generous whitespace — prefer `var(--space-16)` vertical padding on sections.
-- No more than 3 colours in a single layout section.
-- No gradients. No box shadows except subtle focus rings on interactive elements.
-- All layouts must be responsive. Mobile-first breakpoints recommended.
-
----
-
-## 9. Do's and don'ts summary
-
-| Do | Avoid |
-|----|-------|
-| Use Obsidian and White as the dominant pairing | Warm or saturated accent colours |
-| Keep accent usage sparse and intentional | Purple, green, or yellow accents |
-| Use `font-weight: 500` for emphasis | `font-weight: 700` or heavier |
-| Sentence case for all headings | Title Case or ALL CAPS headings |
-| 0.5px borders throughout | Thick borders (except 2px featured accent) |
-| Cool, desaturated image treatments | Warm filters or HDR photography |
-| Active voice in all copy | Passive constructions |
-| Generous negative space | Cluttered, dense layouts |
-
----
-
-*Last updated from interactive style guide session with Claude.*
+- **Single unified chrome:** Top architectural header + footer across every page; never reintroduce a collapsible sidebar or third-party CSS CDN (no Tailwind Play CDN, UIKit, or Font Awesome).
+- **Architectural rules over cards:** Separate entries using crisp `1px` hairline rules and grid columns instead of rounded drop-shadow cards or tag pill clouds.
+- **Touch targets:** All interactive controls (nav links, buttons, toggles, form inputs, disclosure rows) enforce `min-block-size: 44px` (48px on form inputs) per WCAG 2.2 AAA SC 2.5.5.
+- **Native HTML first:** `<details>`/`<summary>` for career role disclosures, `<dialog>` for mobile navigation, `<search>` landmark for search, `<form>` with explicit `<label for>` and `aria-describedby` validation.
+- **Forced Colors & Motion:** Support `@media (forced-colors: active)` and `@media (prefers-reduced-motion: reduce)` everywhere.

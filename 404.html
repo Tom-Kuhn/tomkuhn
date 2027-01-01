@@ -2,16 +2,22 @@
 permalink: /404.html
 layout: default
 title: "Page Not Found"
-description: "This page doesn't exist on tomkuhn.co.uk."
+description: "This page does not exist on tomkuhn.co.uk."
 robots: "noindex, follow"
+sitemap: false
 ---
-
-<div class="error-page">
-  <p class="error-code" aria-hidden="true">404</p>
-  <h1 class="error-title">Page not found</h1>
-  <p class="body-text" style="margin-bottom: 2rem">The page you're looking for doesn't exist or has been moved.</p>
-  <a href="{{ "/" | relative_url }}" class="icon-link" style="font-weight: 500">
-    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-    Back to home
-  </a>
+<div class="container">
+  <section class="error-shell" aria-labelledby="error-heading">
+    <p class="error-code" aria-hidden="true">404</p>
+    <h1 id="error-heading">Page not found</h1>
+    <p class="page-masthead-subtitle">
+      The address you followed does not exist or has been moved. Use the navigation above or jump straight to one of the main sections below.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ '/' | relative_url }}" class="btn btn-primary">Return to profile</a>
+      <a href="{{ '/work/' | relative_url }}" class="btn btn-secondary">Selected work</a>
+      <a href="{{ '/writing/' | relative_url }}" class="btn btn-secondary">Writing</a>
+      <a href="{{ '/search/' | relative_url }}" class="btn btn-secondary">Search</a>
+    </div>
+  </section>
 </div>

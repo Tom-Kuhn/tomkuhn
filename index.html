@@ -1,212 +1,305 @@
 ---
 layout: default
-title: "Tom Kuhn — Staff Engineer & Architect"
-heading: Tom Kuhn
-subtitle: "Staff Engineer &nbsp;·&nbsp; Architect &nbsp;·&nbsp; Problem solver"
-show_page_header: true
 permalink: /
-description: "Tom Kuhn — Staff Engineer and architect with a passion for building scalable, resilient systems and
-growing high-performing engineering teams."
+description: "Tom Kuhn — Staff Engineer and systems architect designing resilient distributed systems, enterprise platforms, and high-leverage engineering organisations."
 ---
-
 {% assign profile = site.data.profile %}
-
-<!-- Social links -->
-<div class="social-links">
-  <a href="mailto:{{ site.email }}" class="icon-link">
-    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-    {{ site.email }}
-  </a>
-  {% if site.phone %}
-  <a href="tel:{{ site.phone }}" class="icon-link">
-    <i class="fa-solid fa-phone" aria-hidden="true"></i>
-    {{ site.phone }}
-  </a>
-  {% endif %}
-  <a href="https://github.com/{{ site.github_username }}" class="icon-link" target="_blank" rel="noopener">
-    <i class="fa-brands fa-github" aria-hidden="true"></i>
-    GitHub
-  </a>
-  <a href="https://linkedin.com/in/{{ site.linkedin_username }}" class="icon-link" target="_blank" rel="noopener">
-    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-    LinkedIn
-  </a>
-</div>
-
-<!-- Profile intro section -->
-<div class="profile-intro-section">
-  <div class="profile-avatar-wrap">
-    <img src="{{ '/assets/images/tk.jpeg' | relative_url }}" alt="Tom Kuhn" class="profile-avatar">
-  </div>
-  <div class="profile-intro-text">
-    <p class="profile-bio">{{ profile.bio }}</p>
-  </div>
-</div>
-
-<!-- Latest Writing -->
 {% assign real_posts = site.posts | where_exp: "post", "post.tags.size > 0" %}
-{% if real_posts.size > 0 %}
-<section class="profile-section" id="writing">
-  <h2 class="section-heading">Latest Writing</h2>
-  <div class="card-grid-3">
-    {% for post in real_posts limit:3 %}
-    <article class="writing-card">
-      <h3 class="card-title">
-        <a href="{{ post.url | relative_url }}" class="card-title-link">{{ post.title }}</a>
-      </h3>
-      <span class="post-date">{{ post.date | date: "%B %-d, %Y" }}</span>
-      {% if post.description %}
-      <p class="card-body-text">{{ post.description }}</p>
-      {% elsif post.excerpt %}
-      <p class="card-body-text">{{ post.excerpt | strip_html | truncate: 160 }}</p>
-      {% endif %}
-      {% if post.tags.size > 0 %}
-      <div class="tag-group">
-        {% for tag in post.tags %}
-        <a href="{{ site.baseurl }}/tag/{{ tag | slugify }}" class="tag-pill">{{ tag }}</a>
+
+<!-- Hero Storefront -->
+<section class="hero-storefront container" aria-labelledby="hero-heading">
+  <div class="hero-grid">
+    <div>
+      <h1 id="hero-heading" class="hero-headline">
+        Staff Engineer architecting resilient systems at enterprise scale.
+      </h1>
+      <p class="hero-lead">
+        Twenty years spanning regulated embedded systems, enterprise platforms, and strategic technical leadership — currently shaping architecture and engineering direction across 250+ engineers at American Express.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ '/work/' | relative_url }}" class="btn btn-primary">
+          Selected work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="{{ '/contact/' | relative_url }}" class="btn btn-secondary">Get in touch</a>
+        <button type="button" class="btn btn-secondary" data-print-cv>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Print CV
+        </button>
+      </div>
+    </div>
+
+    <figure class="portrait-plate">
+      <div class="portrait-frame">
+        <img
+          src="{{ '/assets/images/tk.jpeg' | relative_url }}"
+          alt="Portrait of Tom Kuhn outdoors"
+          width="400"
+          height="400"
+          fetchpriority="high"
+          class="portrait-img">
+      </div>
+      <figcaption class="portrait-caption">
+        <span class="portrait-caption-name">{{ site.title }}</span>
+        <span class="portrait-caption-role">Staff Engineer, United Kingdom</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Verified Scope Ledger (grounded strictly in _data/profile.yml) -->
+  <div class="scope-ledger" role="list" aria-label="Verified scope highlights">
+    <div class="scope-cell" role="listitem">
+      <span class="scope-value">250+ engineers</span>
+      <span class="scope-label">Influenced across 20+ teams within American Express Travel &amp; Lounge Services.</span>
+    </div>
+    <div class="scope-cell" role="listitem">
+      <span class="scope-value">5,400+ counsellors</span>
+      <span class="scope-label">Served globally by an LLM workflow platform cutting average call handling by ~60s.</span>
+    </div>
+    <div class="scope-cell" role="listitem">
+      <span class="scope-value">&gt;20% bookings</span>
+      <span class="scope-label">Supported by the Travel mobile application architected to enterprise mobile strategy.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Profile / About -->
+<section class="editorial-band container" id="about" aria-labelledby="about-heading">
+  <div class="editorial-band-grid">
+    <div class="band-aside">
+      <h2 id="about-heading">Profile</h2>
+      <p class="band-description">Operating at the intersection of architecture, hands-on engineering, and executive alignment.</p>
+    </div>
+
+    <div>
+      <div class="bio-prose">
+        {% assign bio_paragraphs = profile.bio | strip | split: "
+
+" %}
+        {% for para in bio_paragraphs %}
+          <p>{{ para | strip }}</p>
         {% endfor %}
       </div>
-      {% endif %}
-      <a href="{{ post.url | relative_url }}" aria-label="Read more about {{ post.title }}" class="read-more-link">
-        Read more
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-      </a>
-    </article>
-    {% endfor %}
+
+      <div class="direct-channels">
+        <a href="mailto:{{ site.email }}" class="text-action-link">{{ site.email }}</a>
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" class="text-action-link" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/{{ site.github_username }}" class="text-action-link" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
   </div>
-  <div class="mt-8">
-    <a href="{{ " /writing/" | relative_url }}" class="read-more-link">
-      View all writing
-      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-    </a>
+</section>
+
+<!-- Selected Impact Preview -->
+<section class="editorial-band container no-print" id="selected-work" aria-labelledby="work-preview-heading">
+  <div class="editorial-band-grid">
+    <div class="band-aside">
+      <h2 id="work-preview-heading">Selected work</h2>
+      <p class="band-description">Flagship systems, governance frameworks, and enterprise platform transformations.</p>
+      <a href="{{ '/work/' | relative_url }}" class="text-action-link">
+        Full case studies
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="index-list">
+      {% for item in site.data.work %}
+      <li class="index-row index-row--split">
+        <div class="index-meta">
+          <span>{{ item.period }}</span>
+          <span>{{ item.domain }}</span>
+        </div>
+        <div class="index-content">
+          <h3 class="index-title">
+            <a href="{{ '/work/#' | append: item.id | relative_url }}">{{ item.title }}</a>
+          </h3>
+          <p class="index-summary">{{ item.summary }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- Recent Writing -->
+{% if real_posts.size > 0 %}
+<section class="editorial-band container no-print" id="writing" aria-labelledby="writing-heading">
+  <div class="editorial-band-grid">
+    <div class="band-aside">
+      <h2 id="writing-heading">Recent writing</h2>
+      <p class="band-description">Notes on designing resilient systems, staying close to code, and engineering leverage.</p>
+      <a href="{{ '/writing/' | relative_url }}" class="text-action-link">
+        All writing
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="index-list">
+      {% for post in real_posts limit:3 %}
+      {% assign words = post.content | strip_html | number_of_words %}
+      {% assign mins = words | plus: 219 | divided_by: 220 %}
+      <li class="index-row index-row--split">
+        <div class="index-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <span>{{ mins }} min read</span>
+        </div>
+        <div class="index-content">
+          <h3 class="index-title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h3>
+          {% if post.description %}
+          <p class="index-summary">{{ post.description }}</p>
+          {% elsif post.excerpt %}
+          <p class="index-summary">{{ post.excerpt | strip_html | truncate: 180 }}</p>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 {% endif %}
 
-<!-- Experience -->
-<section class="profile-section" id="experience">
-  <h2 class="section-heading">Experience</h2>
+<!-- Experience Ledger -->
+<section class="editorial-band editorial-band--anchor container" id="experience" aria-labelledby="experience-heading">
+  <div class="editorial-band-grid">
+    <div class="band-aside">
+      <h2 id="experience-heading">Experience</h2>
+      <p class="band-description">Career progression from regulated embedded engineering to enterprise Staff architecture.</p>
+    </div>
 
-  <div class="experience-block">
-    {% for company in profile.experience %}
-    <div>
-      <div class="company-header-wrap">
-        {% if company.logo %}
-        <div class="company-logo-wrap">
-          <img src="{{ company.logo | relative_url }}" alt="" class="company-logo" aria-hidden="true">
+    <div class="career-list">
+      {% for company in profile.experience %}
+      {% assign group_id = "roles-" | append: company.company | slugify %}
+      <article class="career-company">
+        <div class="company-head">
+          <div class="company-identity">
+            {% if company.logo %}
+            <div class="logo-plate">
+              <img
+                src="{{ company.logo | replace: ' ', '%20' | relative_url }}"
+                alt="{{ company.company }} logo"
+                width="40"
+                height="40"
+                decoding="async">
+            </div>
+            {% endif %}
+            <div>
+              <h3 class="company-name">{{ company.company }}</h3>
+              {% if company.headline %}
+              <p class="company-headline">{{ company.headline }}</p>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if company.roles.size > 1 %}
+          <button type="button" class="toggle-all-btn" data-toggle-group="{{ group_id }}" aria-expanded="false">
+            <span class="label-expand">Expand all roles</span>
+            <span class="label-collapse">Collapse all roles</span>
+          </button>
+          {% endif %}
+        </div>
+
+        {% if company.summary %}
+        <div class="company-summary">
+          {% assign summary_paragraphs = company.summary | strip | split: "
+
+" %}
+          {% for spara in summary_paragraphs %}
+            <p>{{ spara | strip }}</p>
+          {% endfor %}
         </div>
         {% endif %}
-        <div>
-          <h3 class="company-name">{{ company.company }}</h3>
-          {% if company.headline %}
-          <p class="company-headline">{{ company.headline }}</p>
-          {% endif %}
-        </div>
-      </div>
-      <div class="timeline-border" role="list">
-        {% for role in company.roles %}
-        <div class="relative pl-4 {% if forloop.last %}pb-1{% else %}pb-3{% endif %}" role="listitem">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          {% if role.expandable %}
-          <button type="button" class="role-toggle" aria-expanded="{% if role.expanded %}true{% else %}false{% endif %}" aria-controls="{{ role.id }}"
-            aria-label="{{ role.title }} at {{ company.company }}">
-            <span class="flex items-center gap-2" aria-hidden="true">
-              <i class="fa-solid fa-chevron-down chevron" {% if role.expanded %}style="transform: rotate(180deg);"{% endif %} aria-hidden="true"></i>
-              <span class="role-name">{{ role.title }}</span>
-            </span>
-            <span class="role-date" aria-hidden="true">{{ role.dates }}</span>
-          </button>
-          <div id="{{ role.id }}" role="region" aria-label="{{ role.title }} role details"
-            class="role-details {% unless role.expanded %}hidden{% endunless %} mt-3">
-            <ul class="bullet-list" role="list">
+
+        <div id="{{ group_id }}" class="roles-stack">
+          {% for role in company.roles %}
+          <details class="role-disclosure" id="{{ role.id }}" {% if role.expanded %}open{% endif %}>
+            <summary class="role-summary">
+              <span class="role-summary-left">
+                <svg class="role-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+                <span class="role-title">{{ role.title }}</span>
+              </span>
+              <span class="role-dates">{{ role.dates }}</span>
+            </summary>
+            {% if role.bullets.size > 0 %}
+            <ul class="role-bullets">
               {% for bullet in role.bullets %}
-              <li class="bullet-item">{{ bullet }}</li>
+              <li>{{ bullet }}</li>
               {% endfor %}
             </ul>
-          </div>
-          {% else %}
-          <div class="flex items-center justify-between gap-4">
-            <span class="role-name">{{ role.title }}</span>
-            <span class="role-date" aria-hidden="true">{{ role.dates }}</span>
-          </div>
-          {% endif %}
+            {% endif %}
+          </details>
+          {% endfor %}
         </div>
-        {% endfor %}
-      </div>
-      {% if company.summary %}
-      <div style="margin-top: 1.5rem">
-        <p class="body-text">{{ company.summary }}</p>
-      </div>
-      {% endif %}
+      </article>
+      {% endfor %}
     </div>
-    {% endfor %}
   </div>
 </section>
 
 <!-- Education -->
-<section class="profile-section" id="education">
-  <h2 class="section-heading">Education</h2>
-
-  <div class="card-list">
-    {% for edu in profile.education %}
-    <div class="education-entry">
-      <div class="education-header-logo-wrap">
-        {% if edu.logo %}
-        <div class="company-logo-wrap">
-          <img src="{{ edu.logo | relative_url }}" alt="" class="company-logo" aria-hidden="true">
-        </div>
-        {% endif %}
-        <div class="education-header-text">
-          <span class="education-institution">{{ edu.institution }}</span>
-          <span class="role-date" aria-hidden="true">{{ edu.dates }}</span>
-        </div>
-      </div>
-      <p class="education-degree">{{ edu.degree }}</p>
-      {% if edu.bullets.size > 0 %}
-      <ul class="bullet-list" role="list">
-        {% for bullet in edu.bullets %}
-        <li class="bullet-item">{{ bullet }}</li>
-        {% endfor %}
-      </ul>
-      {% endif %}
+<section class="editorial-band container" id="education" aria-labelledby="education-heading">
+  <div class="editorial-band-grid">
+    <div class="band-aside">
+      <h2 id="education-heading">Education</h2>
     </div>
-    {% endfor %}
-  </div>
-</section>
 
-<!-- Skills -->
-<section class="profile-section" id="skills">
-  <h2 class="section-heading">Skills</h2>
-
-  <div class="skills-grid">
-    {% for group in profile.skills %}
     <div>
-      <p class="label-caps" style="margin-bottom: 1rem">{{ group.category }}</p>
-      <div class="tag-group">
-        {% for skill in group.items %}
-        <span class="tag-pill">{{ skill }}</span>
-        {% endfor %}
+      {% for edu in profile.education %}
+      <div class="education-row">
+        <div class="company-identity">
+          {% if edu.logo %}
+          <div class="logo-plate">
+            <img
+              src="{{ edu.logo | replace: ' ', '%20' | relative_url }}"
+              alt="{{ edu.institution }} logo"
+              width="40"
+              height="40"
+              decoding="async">
+          </div>
+          {% endif %}
+          <div>
+            <h3 class="company-name">{{ edu.institution }}</h3>
+            <p class="education-degree">{{ edu.degree }}</p>
+          </div>
+        </div>
+        <span class="role-dates">{{ edu.dates }}</span>
       </div>
+      {% endfor %}
     </div>
-    {% endfor %}
   </div>
 </section>
 
-<script>
-  document.querySelectorAll('.role-toggle').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var panelId = btn.getAttribute('aria-controls');
-      var details = document.getElementById(panelId);
-      var chevron = btn.querySelector('.chevron');
-      var expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!expanded));
-      if (expanded) {
-        details.classList.add('hidden');
-        chevron.style.transform = '';
-      } else {
-        details.classList.remove('hidden');
-        chevron.style.transform = 'rotate(180deg)';
-      }
-    });
-  });
-</script>
+<!-- Capabilities Matrix -->
+<section class="editorial-band container" id="capabilities" aria-labelledby="capabilities-heading">
+  <div class="editorial-band-grid">
+    <div class="band-aside">
+      <h2 id="capabilities-heading">Capabilities</h2>
+      <p class="band-description">Core leadership domains, systems architecture specialisms, and primary engineering stack.</p>
+    </div>
+
+    <div class="capabilities-grid">
+      {% for group in profile.skills %}
+      <div class="capability-group">
+        <h3 class="capability-heading">{{ group.category }}</h3>
+        <ul class="capability-list {% if group.category == 'Technologies' or group.category == 'Personal Interests' %}capability-list--inline{% endif %}">
+          {% for skill in group.items %}
+          <li>{{ skill }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

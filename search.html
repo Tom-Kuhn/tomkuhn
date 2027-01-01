@@ -1,141 +1,193 @@
 ---
 layout: default
-title: Search
-subtitle: "Find posts and projects by keyword."
-show_page_header: true
+title: "Search"
 permalink: /search/
-description: "Search posts and portfolio items on Tom Kuhn's site."
+description: "Search essays and architectural case studies across tomkuhn.co.uk."
 sitemap: false
 robots: "noindex, follow"
 ---
+<div class="container">
+  <header class="page-masthead">
+    <div class="page-masthead-grid">
+      <h1>Search</h1>
+      <p class="page-masthead-subtitle">
+        Find essays and architectural case studies by keyword or topic. Press <kbd>/</kbd> at any time to focus the search box.
+      </p>
+    </div>
+  </header>
 
-<div>
-  <input
-    type="search"
-    id="search-input"
-    class="uk-input"
-    style="width: 100%; margin-bottom: 2rem; margin-top: 1rem"
-    placeholder="Start typing to search..."
-    autocomplete="off"
-    aria-label="Search site content">
+  <search>
+    <form id="search-form" class="search-form" action="{{ '/search/' | relative_url }}" method="GET">
+      <label class="form-label" for="search-input">Search essays and selected work</label>
+      <div class="search-input-row">
+        <input
+          type="search"
+          id="search-input"
+          name="q"
+          class="form-control"
+          placeholder="Try distributed systems, governance, leverage, mobile..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="search">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+    </form>
 
-  <div id="search-results" aria-live="polite" aria-atomic="false">
-    <p class="body-text"></p>
-  </div>
+    <div id="search-status" class="search-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="search-results"></div>
+  </search>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js" defer></script>
 <script>
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+
   var searchData = [
     {% for post in site.posts %}
     {
+      "id": {{ post.url | relative_url | jsonify }},
       "title": {{ post.title | jsonify }},
       "url": {{ post.url | relative_url | jsonify }},
-      "excerpt": {{ post.excerpt | strip_html | truncate: 200 | jsonify }},
+      "excerpt": {{ post.description | default: post.excerpt | strip_html | truncate: 220 | jsonify }},
       "tags": {{ post.tags | join: " " | jsonify }},
-      "content": {{ post.content | strip_html | truncate: 800 | jsonify }},
-      "type": "post",
-      "date": {{ post.date | date: "%B %-d, %Y" | jsonify }}
+      "content": {{ post.content | strip_html | truncate: 1200 | jsonify }},
+      "type": "Essay",
+      "meta": {{ post.date | date: "%Y-%m-%d" | jsonify }}
+    },
+    {% endfor %}
+    {% for item in site.data.work %}
+    {
+      "id": {{ '/work/#' | append: item.id | relative_url | jsonify }},
+      "title": {{ item.title | jsonify }},
+      "url": {{ '/work/#' | append: item.id | relative_url | jsonify }},
+      "excerpt": {{ item.summary | jsonify }},
+      "tags": {{ item.topics | join: " " | jsonify }},
+      "content": {{ item.summary | append: " " | append: item.challenge | append: " " | append: item.approach | append: " " | append: item.outcome | jsonify }},
+      "type": "Case study",
+      "meta": {{ item.period | jsonify }}
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}
-    {% if site.posts.size > 0 %},{% endif %}
-    {
-      "title": "Payment platform migration",
-      "url": "#",
-      "excerpt": "An architectural case study on decomposing a legacy batch-processing settlement system into an event-driven microservices platform.",
-      "tags": "Kafka Java AWS",
-      "content": "An architectural case study on decomposing a legacy batch-processing settlement system into an event-driven microservices platform covering the trade-offs the failures and what I'd do differently.",
-      "type": "portfolio",
-      "date": ""
-    },
-    {
-      "title": "Event-driven microservices template",
-      "url": "https://github.com/{{ site.github_username }}",
-      "excerpt": "A production-ready project template for Java microservices with Kafka, Outbox Pattern, and Testcontainers-based integration testing.",
-      "tags": "Java Spring Boot Kafka Testcontainers",
-      "content": "A production-ready project template for Java microservices with Kafka Outbox Pattern and Testcontainers-based integration testing. Used as the starting point for five internal teams.",
-      "type": "portfolio",
-      "date": ""
-    },
-    {
-      "title": "Scaling engineering teams beyond the team",
-      "url": "#",
-      "excerpt": "A talk on how staff engineers multiply their impact by investing in process, documentation, and the engineers around them.",
-      "tags": "Leadership Staff engineering",
-      "content": "A talk given at Placeholder Conference 2025 on how staff engineers multiply their impact by investing in process documentation and the engineers around them rather than personal output.",
-      "type": "portfolio",
-      "date": ""
-    },
-    {
-      "title": "The practical guide to the Outbox Pattern",
-      "url": "#",
-      "excerpt": "A deep-dive article on implementing the Transactional Outbox Pattern in production, including failure modes, monitoring, and delivery guarantees.",
-      "tags": "Distributed systems Patterns",
-      "content": "A deep-dive article on implementing the Transactional Outbox Pattern in production including failure modes monitoring and a comparison of three common delivery guarantees.",
-      "type": "portfolio",
-      "date": ""
-    }
   ];
-
-  var idx = lunr(function () {
-    this.ref('url');
-    this.field('title', { boost: 10 });
-    this.field('tags', { boost: 5 });
-    this.field('content');
-
-    searchData.forEach(function (doc) {
-      this.add(doc);
-    }, this);
-  });
 
   var dataMap = {};
   searchData.forEach(function (doc) {
-    dataMap[doc.url] = doc;
+    dataMap[doc.id] = doc;
   });
 
-  var input = document.getElementById('search-input');
-  var resultsContainer = document.getElementById('search-results');
+  var input = document.getElementById("search-input");
+  var form = document.getElementById("search-form");
+  var statusEl = document.getElementById("search-status");
+  var resultsEl = document.getElementById("search-results");
 
-  input.addEventListener('input', function () {
-    var query = input.value.trim();
+  function buildIndex() {
+    if (typeof window.lunr !== "function") return null;
+    return window.lunr(function () {
+      this.ref("id");
+      this.field("title", { boost: 10 });
+      this.field("tags", { boost: 6 });
+      this.field("content");
+      searchData.forEach(function (doc) {
+        this.add(doc);
+      }, this);
+    });
+  }
+
+  var idx = buildIndex();
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function simpleFallbackSearch(q) {
+    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return searchData
+      .filter(function (doc) {
+        var hay = (doc.title + " " + doc.tags + " " + doc.content).toLowerCase();
+        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      })
+      .map(function (doc) { return { ref: doc.id }; });
+  }
+
+  function runSearch(rawQuery, syncUrl) {
+    var query = rawQuery.trim();
+
+    if (syncUrl && window.history && window.history.replaceState) {
+      var nextUrl = query ? "{{ '/search/' | relative_url }}?q=" + encodeURIComponent(query) : "{{ '/search/' | relative_url }}";
+      window.history.replaceState(null, "", nextUrl);
+    }
 
     if (!query) {
-      resultsContainer.innerHTML = '<p class="body-text"></p>';
+      statusEl.textContent = "Showing all " + searchData.length + " indexed essays and case studies.";
+      renderItems(searchData);
       return;
     }
 
-    var results;
-    try {
-      results = idx.search(query + '*');
-    } catch (e) {
-      results = idx.search(query);
+    if (!idx) idx = buildIndex();
+
+    var matches = [];
+    if (idx) {
+      try {
+        matches = idx.search(query + "*");
+      } catch (e) {
+        try {
+          matches = idx.search(query);
+        } catch (err) {
+          matches = simpleFallbackSearch(query);
+        }
+      }
+      if (matches.length === 0) {
+        matches = simpleFallbackSearch(query);
+      }
+    } else {
+      matches = simpleFallbackSearch(query);
     }
 
-    if (results.length === 0) {
-      resultsContainer.innerHTML = '<p class="body-text">No results found.</p>';
+    var items = matches.map(function (m) { return dataMap[m.ref]; }).filter(Boolean);
+    if (items.length === 0) {
+      statusEl.textContent = 'No results found for "' + query + '".';
+      resultsEl.innerHTML = '<p class="index-summary">Try a broader keyword such as architecture, resilience, governance, mobile, or leverage.</p>';
       return;
     }
 
-    var html = '<p class="sr-only">' + results.length + ' result' + (results.length !== 1 ? 's' : '') + ' found</p>';
-    html += '<div class="card-list">';
-    results.forEach(function (result) {
-      var item = dataMap[result.ref];
-      if (!item) return;
+    statusEl.textContent = items.length + " result" + (items.length === 1 ? "" : "s") + ' for "' + query + '".';
+    renderItems(items);
+  }
 
-      var typeLabel = item.type === 'post' ? 'Blog post' : 'Portfolio';
-      var dateLine = item.date ? '<p class="post-date">' + item.date + '</p>' : '';
-
-      html += '<article class="writing-card">';
-      html += '<p class="label-caps" style="margin-bottom: 0">' + typeLabel + '</p>';
-      html += '<h2 class="card-title" style="margin-top: 0"><a href="' + item.url + '" class="card-title-link">' + item.title + '</a></h2>';
-      html += dateLine;
-      html += '<p class="body-text">' + item.excerpt + '</p>';
-      html += '</article>';
+  function renderItems(items) {
+    var html = '<ul class="index-list">';
+    items.forEach(function (item) {
+      html += '<li class="index-row index-row--split">';
+      html += '<div class="index-meta"><span>' + escapeHtml(item.type) + '</span><span>' + escapeHtml(item.meta) + '</span></div>';
+      html += '<div class="index-content">';
+      html += '<h2 class="index-title"><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.title) + '</a></h2>';
+      html += '<p class="index-summary">' + escapeHtml(item.excerpt) + '</p>';
+      html += '</div></li>';
     });
-    html += '</div>';
+    html += '</ul>';
+    resultsEl.innerHTML = html;
+  }
 
-    resultsContainer.innerHTML = html;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    runSearch(input.value, true);
   });
-})();
+
+  input.addEventListener("input", function () {
+    runSearch(input.value, true);
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  var initialQuery = params.get("q") || "";
+  if (initialQuery) {
+    input.value = initialQuery;
+  }
+  runSearch(initialQuery, false);
+});
 </script>

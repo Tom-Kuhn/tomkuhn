@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Print-Optimised Executive CV Stylesheet (@media print)
+   Prints cleanly as a crisp black-on-white architectural CV on A4 / Letter.
+   ========================================================================== */
+
+@layer print {
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 14mm 15mm;
+    }
+
+    :root {
+      color-scheme: light !important;
+      --bg-canvas:     #FFFFFF !important;
+      --bg-surface:    #FFFFFF !important;
+      --bg-elevated:   #FFFFFF !important;
+      --ink-primary:   #000000 !important;
+      --ink-secondary: #1A1A1A !important;
+      --ink-muted:     #333333 !important;
+      --accent:        #0A4F3C !important;
+      --border-subtle: #CCCCCC !important;
+      --border-strong: #666666 !important;
+      --border-ink:    #000000 !important;
+    }
+
+    body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-size: 10pt;
+      line-height: 1.45;
+    }
+
+    /* Hide screen-only navigation chrome & interactive toggles */
+    .skip-link,
+    .site-header,
+    .mobile-drawer,
+    .hero-actions,
+    .toggle-all-btn,
+    .no-print,
+    .site-footer .footer-grid,
+    .article-pager {
+      display: none !important;
+    }
+
+    .container {
+      max-inline-size: none;
+      padding-inline: 0;
+    }
+
+    .hero-storefront {
+      padding-block: 0 12pt;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr 110pt;
+      gap: 16pt;
+    }
+
+    .hero-headline {
+      font-size: 24pt;
+      margin-block-end: 8pt;
+    }
+
+    .hero-lead {
+      font-size: 10.5pt;
+      margin-block-end: 8pt;
+    }
+
+    .portrait-plate {
+      max-inline-size: 100pt;
+    }
+
+    .portrait-frame {
+      padding: 2pt;
+    }
+
+    .scope-ledger {
+      margin-block-start: 10pt;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .scope-cell {
+      padding-block: 8pt;
+    }
+
+    .scope-value {
+      font-size: 15pt;
+    }
+
+    .editorial-band {
+      padding-block: 14pt;
+    }
+
+    .editorial-band-grid {
+      grid-template-columns: 120pt 1fr;
+      gap: 16pt;
+    }
+
+    .band-aside {
+      position: static;
+    }
+
+    .career-company,
+    .role-disclosure,
+    .education-row,
+    .capability-group,
+    .dossier-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .role-chevron {
+      display: none !important;
+    }
+
+    .role-disclosure::details-content {
+      block-size: auto !important;
+      content-visibility: visible !important;
+    }
+
+    .role-bullets {
+      padding-inline-start: 0.75rem;
+    }
+
+    .site-footer {
+      background: transparent !important;
+      border-block-start: 1px solid #000000;
+      padding-block: 8pt 0;
+    }
+
+    .footer-bottom {
+      padding-block-start: 0;
+    }
+
+    a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    a[href^="mailto:"]::after {
+      content: "";
+    }
+  }
+}

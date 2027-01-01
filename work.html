@@ -1,90 +1,92 @@
 ---
 layout: default
-title: "Work — Projects & Talks"
-subtitle: "A selection of projects, talks, and technical writing."
-show_page_header: true
+title: "Selected Work"
 permalink: /work/
-description: "Selected work by Tom Kuhn — Staff Engineer and architect. Projects spanning distributed systems, platform engineering, and engineering leadership."
+description: "Selected architectural case studies by Tom Kuhn — Staff Engineer and systems architect covering AI operational platforms, Travel mobile architecture, governance across 20+ teams, and Global Pay."
 ---
-
-<div>
-
-  <div class="card-grid">
-
-    <article class="writing-card">
-      <h2 class="card-title">Payment platform migration</h2>
-      <span class="label-caps">Case study</span>
-      <p class="card-body-text">
-        An architectural case study on decomposing a legacy batch-processing settlement system into an event-driven microservices platform — covering the trade-offs, the failures, and what I'd do differently.
+<div class="container">
+  <header class="page-masthead">
+    <div class="page-masthead-grid">
+      <h1>Selected work</h1>
+      <p class="page-masthead-subtitle">
+        Architectural case studies drawn directly from enterprise delivery across distributed systems, platform modernisation, and cross-organisational technical leadership.
       </p>
-      <div class="tag-group">
-        <span class="tag-pill">Kafka</span>
-        <span class="tag-pill">Java</span>
-        <span class="tag-pill">AWS</span>
-      </div>
-      <div>
-        <a href="#" class="uk-button uk-button-default card-action-btn" target="_blank" rel="noopener" aria-label="Read: Payment platform migration case study">
-          Read
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
+    </div>
+  </header>
+
+  <div class="dossier-list">
+    {% for item in site.data.work %}
+    <article class="dossier-item" id="{{ item.id }}">
+      <aside class="dossier-rail" aria-label="Case study metadata for {{ item.title }}">
+        <dl class="dossier-facts">
+          <div class="dossier-fact">
+            <dt>Organisation</dt>
+            <dd>{{ item.organisation }} &mdash; {{ item.division }}</dd>
+          </div>
+          <div class="dossier-fact">
+            <dt>Role</dt>
+            <dd>{{ item.role }}</dd>
+          </div>
+          <div class="dossier-fact">
+            <dt>Period</dt>
+            <dd class="tabular">{{ item.period }}</dd>
+          </div>
+          <div class="dossier-fact">
+            <dt>Domain</dt>
+            <dd>{{ item.domain }}</dd>
+          </div>
+        </dl>
+
+        <figure class="dossier-schematic">
+          {% include work-schematic.html type=item.schematic %}
+          <figcaption class="dossier-schematic-caption">{{ item.schematic_caption }}</figcaption>
+        </figure>
+      </aside>
+
+      <div class="dossier-body">
+        <h2 class="dossier-title">{{ item.title }}</h2>
+        <p class="dossier-lead">{{ item.summary }}</p>
+
+        <div class="dossier-columns">
+          <div>
+            <h3 class="dossier-subhead">Context &amp; constraints</h3>
+            <p class="dossier-text">{{ item.challenge }}</p>
+          </div>
+          <div>
+            <h3 class="dossier-subhead">Architectural approach</h3>
+            <p class="dossier-text">{{ item.approach }}</p>
+          </div>
+        </div>
+
+        <div class="dossier-outcome">
+          <p class="dossier-outcome-label">Verified outcome</p>
+          <p class="dossier-outcome-text">{{ item.outcome }}</p>
+        </div>
+
+        <ul class="topic-list" aria-label="Key architectural themes">
+          {% for topic in item.topics %}
+          <li class="topic-static">{{ topic }}</li>
+          {% endfor %}
+        </ul>
       </div>
     </article>
-
-    <article class="writing-card">
-      <h2 class="card-title">Event-driven microservices template</h2>
-      <span class="label-caps">Open source</span>
-      <p class="card-body-text">
-        A production-ready project template for Java microservices with Kafka, Outbox Pattern, and Testcontainers-based integration testing. Used as the starting point for five internal teams.
-      </p>
-      <div class="tag-group">
-        <span class="tag-pill">Java</span>
-        <span class="tag-pill">Spring Boot</span>
-        <span class="tag-pill">Kafka</span>
-        <span class="tag-pill">Testcontainers</span>
-      </div>
-      <div>
-        <a href="https://github.com/{{ site.github_username }}" class="uk-button uk-button-default card-action-btn" target="_blank" rel="noopener" aria-label="View Event-driven microservices template on GitHub">
-          View on GitHub
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-      </div>
-    </article>
-
-    <article class="writing-card">
-      <h2 class="card-title">Scaling engineering teams beyond the team</h2>
-      <span class="label-caps">Conference talk</span>
-      <p class="card-body-text">
-        A talk given at Placeholder Conference 2025 on how staff engineers multiply their impact by investing in process, documentation, and the engineers around them rather than personal output.
-      </p>
-      <div class="tag-group">
-        <span class="tag-pill">Leadership</span>
-        <span class="tag-pill">Staff engineering</span>
-      </div>
-      <div>
-        <a href="#" class="uk-button uk-button-default card-action-btn" target="_blank" rel="noopener" aria-label="Watch: Scaling engineering teams beyond the team">
-          Watch
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
-      </div>
-    </article>
-
-    <article class="writing-card">
-      <h2 class="card-title">The practical guide to the Outbox Pattern</h2>
-      <span class="label-caps">Technical writing</span>
-      <p class="card-body-text">
-        A deep-dive article on implementing the Transactional Outbox Pattern in production, including failure modes, monitoring, and a comparison of three common delivery guarantees.
-      </p>
-      <div class="tag-group">
-        <span class="tag-pill">Distributed systems</span>
-        <span class="tag-pill">Patterns</span>
-      </div>
-      <div>
-        <a href="#" class="uk-button uk-button-default card-action-btn" target="_blank" rel="noopener" aria-label="Read: The practical guide to the Outbox Pattern">
-          Read
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
-      </div>
-    </article>
-
+    {% endfor %}
   </div>
+
+  <section class="editorial-band" aria-labelledby="work-cta-heading">
+    <div class="editorial-band-grid">
+      <div class="band-aside">
+        <h2 id="work-cta-heading">Further detail</h2>
+      </div>
+      <div>
+        <p class="dossier-lead dossier-cta-lead">
+          For full role history across American Express, Bupa Global, and Thales, review the complete profile or reach out directly to discuss systems architecture and Principal-level roles.
+        </p>
+        <div class="hero-actions">
+          <a href="{{ '/#experience' | relative_url }}" class="btn btn-secondary">View full experience</a>
+          <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>

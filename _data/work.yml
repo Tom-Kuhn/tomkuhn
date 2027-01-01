@@ -1,0 +1,125 @@
+# =============================================================================
+# Selected Impact & Architectural Case Studies
+# Derived strictly from verified achievements in _data/profile.yml.
+# Used as single source of truth across /work/, homepage preview, and /search/.
+# =============================================================================
+
+- id: ai-counsellor-platform
+  title: "Global AI-enabled travel-counsellor workflow platform"
+  organisation: "American Express"
+  division: "Travel & Lounge Services"
+  role: "Staff Engineer"
+  period: "2022 — present"
+  domain: "AI Platform Architecture"
+  schematic: "ai-platform"
+  schematic_caption: "FIG. 01 — LLM servicing workflow with enterprise compliance guardrails."
+  summary: >-
+    Defined the engineering and architectural direction for one of American Express'
+    earliest AI-enabled operational platforms, bringing LLM-driven workflow assistance
+    into globally distributed servicing operations.
+  challenge: >-
+    Travel counsellors operate across distributed global servicing centres under strict
+    enterprise reliability, privacy, and regulatory compliance requirements. Introducing
+    large language model assistance required aligning multiple engineering teams and
+    leaders on a shared workflow platform while proving production viability within tight timelines.
+  approach: >-
+    Led cross-team architectural alignment across engineering and product leadership to
+    establish a unified travel-counsellor workflow assistant platform. Defined clear
+    architectural boundaries, operational reliability standards, and compliance-first
+    integration patterns that enabled rapid delivery of the initial production demonstration
+    and subsequent global rollout.
+  outcome: >-
+    Deployed globally to more than 5,400 travel counsellors, reducing average call handling
+    time by approximately 60 seconds while meeting enterprise compliance and reliability standards.
+  topics:
+    - AI-Enabled Platform Architecture
+    - Distributed Systems
+    - Cross-Organisational Leadership
+
+- id: travel-mobile-platform
+  title: "Enterprise Travel mobile app & partner identity architecture"
+  organisation: "American Express"
+  division: "Travel & Lounge Services"
+  role: "Staff Engineer"
+  period: "2022 — present"
+  domain: "Mobile & Identity Architecture"
+  schematic: "mobile-identity"
+  schematic_caption: "FIG. 02 — Partner Identity token flow bridging external and internal APIs."
+  summary: >-
+    Architected a new Travel mobile application aligned to enterprise mobile strategy and
+    introduced a Partner Identity token capability enabling secure third-party initiated
+    calls into internal American Express APIs.
+  challenge: >-
+    Delivering a modern Travel mobile experience at enterprise scale meant balancing native
+    mobile platform standards with complex cross-boundary security requirements, including
+    integrating external partners that needed governed, auditable access to internal APIs.
+  approach: >-
+    Designed the target application architecture aligned with enterprise mobile strategy,
+    and partnered with Enterprise Identity and external partner teams through technical
+    influence to specify and introduce a new Partner Identity token mechanism bridging
+    third-party calls safely into internal API ecosystems.
+  outcome: >-
+    Production Travel mobile application supporting more than 20% of Travel bookings,
+    backed by a reusable Partner Identity token pattern across internal and external boundaries.
+  topics:
+    - Mobile Platform Architecture
+    - Enterprise Identity & Security
+    - Enterprise API Ecosystems
+
+- id: tls-architecture-governance
+  title: "Domain-wide architectural governance across 20+ teams"
+  organisation: "American Express"
+  division: "Travel & Lounge Services"
+  role: "Staff Engineer"
+  period: "2022 — present"
+  domain: "Architectural Governance"
+  schematic: "governance"
+  schematic_caption: "FIG. 03 — Guardrails and review feedback loop spanning 20+ engineering teams."
+  summary: >-
+    Defined and institutionalised a Travel & Lounge Services architectural governance
+    framework and review board spanning more than 20 teams and influencing over 250 engineers.
+  challenge: >-
+    At enterprise scale across dozens of autonomous delivery teams, architectural decisions
+    easily fragment — leading to duplicated integration patterns, inconsistent operational
+    standards, and opaque technical risk for product and technology leadership.
+  approach: >-
+    Partnered with Product and Technology Directors, VPs, and Enterprise Architecture to
+    establish pragmatic architectural guardrails, decision-making standards, and a lightweight
+    domain review board built on influence and clarity rather than top-down bureaucracy.
+  outcome: >-
+    Institutionalised consistent architectural governance across 20+ teams and 250+ engineers,
+    improving cross-team alignment, decision traceability, and long-term platform coherence.
+  topics:
+    - Architectural Governance
+    - Engineering Transformation
+    - Executive Stakeholder Influence
+
+- id: global-pay-platform
+  title: "Global Pay international money movement architecture"
+  organisation: "American Express"
+  division: "Commercial Services"
+  role: "Solutions Architect"
+  period: "2019 — 2021"
+  domain: "Distributed Systems & DDD"
+  schematic: "global-pay"
+  schematic_caption: "FIG. 04 — Bounded contexts and C4 modelling for international money movement."
+  summary: >-
+    Owned architectural direction and governance for the Global Pay international money
+    movement platform, introducing Domain-Driven Design, C4 modelling, and modern
+    distributed systems practices.
+  challenge: >-
+    International commercial money movement spans complex settlement workflows, strict
+    resiliency expectations, and multiple internal and external platform organisations with
+    competing technical and commercial priorities.
+  approach: >-
+    Defined clear solution architectures aligned with enterprise strategic direction and
+    modern distributed system principles. Introduced Domain-Driven Design and C4 modelling
+    to give senior stakeholders, engineering teams, and external platform partners a shared,
+    precise architectural vocabulary.
+  outcome: >-
+    Aligned engineering teams, senior stakeholders, and external platform organisations around
+    resilient target architectures and modern architecture communication standards.
+  topics:
+    - Domain-Driven Design
+    - Distributed Systems Architecture
+    - Event-Driven Architectures
