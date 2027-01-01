@@ -344,9 +344,17 @@
       gap: 2.5pt;
     }
 
-    .capability-list--tech li {
+    .tech-chip {
+      min-inline-size: 0;
+      min-block-size: 0;
+    }
+
+    .tech-chip-pill {
+      min-inline-size: 0;
       padding: 1.5pt 4.5pt;
       font-size: 6.75pt;
+      border-color: #CCCCCC;
+      background: #FFFFFF;
     }
 
     .site-footer {

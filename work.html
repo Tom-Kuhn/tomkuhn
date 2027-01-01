@@ -17,6 +17,19 @@ description: "Architectural case studies by Tom Kuhn covering global AI platform
   </header>
 </div>
 
+<div class="work-jump-bar no-print">
+  <div class="container">
+    <nav class="work-jump-nav" aria-label="Case study index">
+      {% for item in site.data.work %}
+      <a href="#{{ item.id }}" class="work-jump-link" data-jump-target="{{ item.id }}"{% if forloop.first %} aria-current="location"{% endif %}>
+        <span class="work-jump-num">0{{ forloop.index }}</span>
+        <span>{{ item.short_label }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+  </div>
+</div>
+
 <section class="surface-band dossier-section" aria-label="Architectural case studies">
   <div class="container dossier-list">
     {% for item in site.data.work %}
@@ -52,10 +65,7 @@ description: "Architectural case studies by Tom Kuhn covering global AI platform
         <h2 class="dossier-title">{{ item.title }}</h2>
         <p class="dossier-lead">{{ item.summary }}</p>
 
-        <figure class="dossier-schematic">
-          {% include work-schematic.html type=item.schematic %}
-          <figcaption class="dossier-schematic-caption">{{ item.schematic_caption }}</figcaption>
-        </figure>
+        {% include work-schematic.html item=item %}
 
         <div class="dossier-columns">
           <div>

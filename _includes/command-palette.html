@@ -1,0 +1,96 @@
+{% assign palette_posts = site.posts | where_exp: "post", "post.tags.size > 0" %}
+<dialog id="command-palette" class="cmd-palette no-print" aria-label="Quick search and navigation">
+  <div class="cmd-panel">
+    <div class="cmd-header">
+      <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.8-3.8"/>
+      </svg>
+      <label for="cmd-input" class="visually-hidden">Search essays, case studies, career roles, or quick actions</label>
+      <input
+        type="search"
+        id="cmd-input"
+        class="cmd-input"
+        placeholder="Search essays, case studies, roles, or actions..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-autocomplete="list"
+        aria-controls="cmd-results">
+      <button type="button" id="cmd-close" class="cmd-close-btn" aria-label="Close command palette">
+        <kbd>Esc</kbd>
+      </button>
+    </div>
+
+    <div id="cmd-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <ul id="cmd-results" class="cmd-results" role="listbox" aria-label="Search results and actions"></ul>
+
+    <div class="cmd-footer">
+      <span class="cmd-hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span class="cmd-hint"><kbd>↵</kbd> Open</span>
+      <span class="cmd-hint"><kbd>Esc</kbd> Close</span>
+      <a href="{{ '/search/' | relative_url }}" class="cmd-full-search">Full search page</a>
+    </div>
+  </div>
+</dialog>
+
+<script id="cmd-index-data" type="application/json">
+[
+  {
+    "group": "Quick actions",
+    "title": "Toggle light / obsidian dark theme",
+    "meta": "Action",
+    "action": "toggle-theme",
+    "keywords": "theme dark light mode obsidian cobalt colour color appearance"
+  },
+  {
+    "group": "Quick actions",
+    "title": "Print executive CV (2-page A4)",
+    "meta": "Action",
+    "action": "print-cv",
+    "url": "{{ '/' | relative_url }}",
+    "keywords": "print cv resume pdf a4 download"
+  },
+  {
+    "group": "Quick actions",
+    "title": "Jump to career experience",
+    "meta": "Profile",
+    "url": "{{ '/#experience' | relative_url }}",
+    "keywords": "experience career roles american express bupa thales cv"
+  },
+  {
+    "group": "Quick actions",
+    "title": "Contact Tom Kuhn",
+    "meta": "Page",
+    "url": "{{ '/contact/' | relative_url }}",
+    "keywords": "contact email message linkedin github hire principal staff"
+  }{% for item in site.data.work %}{% assign item_topics = item.topics | join: " " %},
+  {
+    "group": "Selected work",
+    "title": {{ item.title | jsonify }},
+    "meta": {{ item.domain | jsonify }},
+    "url": {{ '/work/#' | append: item.id | relative_url | jsonify }},
+    "keywords": {{ item.summary | append: " " | append: item_topics | append: " " | append: item.organisation | jsonify }}
+  }{% endfor %}{% for post in palette_posts %}{% assign post_tags = post.tags | join: " " %},
+  {
+    "group": "Essays",
+    "title": {{ post.title | jsonify }},
+    "meta": {{ post.date | date: "%-d %b %Y" | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "keywords": {{ post_tags | append: " " | append: post.description | jsonify }}
+  }{% endfor %}{% for company in site.data.profile.experience %}{% for role in company.roles %}{% assign role_bullets = role.bullets | join: " " %},
+  {
+    "group": "Experience",
+    "title": {{ role.title | append: " — " | append: company.company | jsonify }},
+    "meta": {{ role.dates | jsonify }},
+    "url": {{ '/#' | append: role.id | relative_url | jsonify }},
+    "keywords": {{ company.company | append: " " | append: role_bullets | jsonify }}
+  }{% endfor %}{% endfor %}{% for skill_group in site.data.profile.skills %}{% if skill_group.category == "Technologies" %}{% for tech in skill_group.items %}{% assign tech_q = tech | url_encode %},
+  {
+    "group": "Technologies",
+    "title": {{ tech | jsonify }},
+    "meta": "Search stack",
+    "url": {{ '/search/?q=' | append: tech_q | relative_url | jsonify }},
+    "keywords": {{ tech | append: " technology stack skill" | jsonify }}
+  }{% endfor %}{% endif %}{% endfor %}
+]
+</script>

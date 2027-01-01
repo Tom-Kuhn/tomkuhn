@@ -1,10 +1,11 @@
 # =============================================================================
 # Selected Impact & Architectural Case Studies
 # Derived strictly from verified achievements in _data/profile.yml.
-# Single source of truth across /work/, homepage preview, and /search/.
+# Single source of truth across /work/, homepage preview, /search/, and Command Palette.
 # =============================================================================
 
 - id: ai-counsellor-platform
+  short_label: "AI Platform"
   title: "Global AI-enabled travel-counsellor workflow platform"
   organisation: "American Express"
   division: "Travel & Lounge Services"
@@ -12,7 +13,26 @@
   period: "2022 — present"
   domain: "AI Platform Architecture"
   schematic: "ai-platform"
+  fig_code: "FIG 01"
+  fig_title: "AI WORKFLOW BOUNDARY"
   schematic_caption: "System boundary separating counsellor servicing workflows, compliance guardrails, LLM orchestration, and core enterprise APIs."
+  nodes:
+    - id: "n1"
+      code: "01"
+      label: "Counsellors"
+      detail: "5,400+ globally distributed travel counsellors invoke workflow assistance inline without leaving core servicing tools."
+    - id: "n2"
+      code: "02"
+      label: "Workflow Assistant"
+      detail: "Orchestrates prompt assembly, context scoping, and deterministic guardrails to reduce average call handling time by ~60 seconds."
+    - id: "n3"
+      code: "03"
+      label: "Core Amex APIs"
+      detail: "Authoritative enterprise servicing mesh enforcing transactional consistency, access control, and reliability standards."
+    - id: "n4"
+      code: "04"
+      label: "Policy & Audit Boundary"
+      detail: "Applies deterministic compliance checks, data-boundary controls, and audit logging around every model interaction."
   summary: >-
     Engineering and architectural direction for one of American Express' earliest
     globally deployed LLM-driven operational platforms under strict reliability and
@@ -40,6 +60,7 @@
     - Cross-Team Alignment
 
 - id: travel-mobile-platform
+  short_label: "Mobile & Identity"
   title: "Enterprise Travel mobile app & partner identity architecture"
   organisation: "American Express"
   division: "Travel & Lounge Services"
@@ -47,7 +68,26 @@
   period: "2022 — present"
   domain: "Mobile & Identity Architecture"
   schematic: "mobile-identity"
+  fig_code: "FIG 02"
+  fig_title: "PARTNER IDENTITY TRUST"
   schematic_caption: "Partner Identity token trust boundary governing third-party initiated calls into internal American Express APIs."
+  nodes:
+    - id: "n1"
+      code: "01"
+      label: "Travel Mobile App"
+      detail: "Architected to enterprise mobile strategy, supporting more than 20% of Travel bookings on shared mobile foundations."
+    - id: "n2"
+      code: "02"
+      label: "Partner Identity"
+      detail: "Issues scoped delegated tokens enabling governed third-party initiated calls without bespoke per-partner credential bridges."
+    - id: "n3"
+      code: "03"
+      label: "Internal Amex APIs"
+      detail: "Consumes a reusable Enterprise Identity token standard consistently across internal and partner-initiated flows."
+    - id: "n4"
+      code: "04"
+      label: "Trust Boundary"
+      detail: "Cross-organisational contract shaped with Enterprise Identity and external partner teams for auditable API governance."
   summary: >-
     Architected a new Travel mobile application aligned to enterprise mobile strategy and
     introduced a Partner Identity token capability bridging third-party calls into internal APIs.
@@ -71,6 +111,7 @@
     - API Ecosystems
 
 - id: tls-architecture-governance
+  short_label: "Governance"
   title: "Domain-wide architectural governance across 20+ teams"
   organisation: "American Express"
   division: "Travel & Lounge Services"
@@ -78,7 +119,26 @@
   period: "2022 — present"
   domain: "Architectural Governance"
   schematic: "governance"
+  fig_code: "FIG 03"
+  fig_title: "DOMAIN GOVERNANCE LOOP"
   schematic_caption: "Feedback loop translating Enterprise Architecture principles into lightweight domain guardrails across 20+ delivery teams."
+  nodes:
+    - id: "n1"
+      code: "01"
+      label: "Enterprise Principles"
+      detail: "Enterprise security, reliability, and platform principles translated into actionable domain engineering standards."
+    - id: "n2"
+      code: "02"
+      label: "TLS Review Board"
+      detail: "Focused review gates on cross-team contracts and hard-to-reverse decisions, keeping routine team delivery autonomous."
+    - id: "n3"
+      code: "03"
+      label: "20+ Delivery Teams"
+      detail: "More than 250 engineers delivering autonomously inside clear guardrails and shared integration patterns."
+    - id: "n4"
+      code: "04"
+      label: "Traceable Decisions"
+      detail: "Concise architectural records linking domain trade-offs directly to enterprise principles and operational constraints."
   summary: >-
     Defined and institutionalised a Travel & Lounge Services architectural governance
     framework and review board spanning 20+ teams and influencing more than 250 engineers.
@@ -102,6 +162,7 @@
     - Technical Leadership
 
 - id: global-pay-platform
+  short_label: "Global Pay"
   title: "Global Pay international money movement architecture"
   organisation: "American Express"
   division: "Commercial Services"
@@ -109,7 +170,26 @@
   period: "2019 — 2021"
   domain: "Distributed Systems & DDD"
   schematic: "global-pay"
+  fig_code: "FIG 04"
+  fig_title: "GLOBAL PAY BOUNDED CONTEXTS"
   schematic_caption: "Domain-Driven Design bounded contexts and C4 modelling aligning internal and external commercial payment platforms."
+  nodes:
+    - id: "n1"
+      code: "01"
+      label: "Payment Initiation"
+      detail: "Explicit bounded context separating commercial payment intake and validation from downstream settlement workflows."
+    - id: "n2"
+      code: "02"
+      label: "Global Pay Core"
+      detail: "Domain-driven, event-driven core orchestrating international payment state cleanly across partner boundaries."
+    - id: "n3"
+      code: "03"
+      label: "FX & Settlement"
+      detail: "External commercial payment rails and partner platforms integrated behind explicit anti-corruption contracts."
+    - id: "n4"
+      code: "04"
+      label: "C4 Architecture Views"
+      detail: "Layered C4 views matching abstraction to audience, from executive context down to container and component detail."
   summary: >-
     Owned architectural direction and governance for the Global Pay international money
     movement platform, introducing Domain-Driven Design and C4 modelling across partner groups.

@@ -82,8 +82,42 @@ platforms, and high-leverage engineering teams."
   </div>
 </section>
 
+<!-- Sticky Profile Section Sub-Navigation -->
+<div class="work-jump-bar work-jump-bar--flush no-print">
+  <div class="container">
+    <nav class="work-jump-nav" aria-label="Profile sections">
+      <a href="#about" class="work-jump-link" data-jump-target="about" aria-current="location">
+        <span class="work-jump-num">01</span>
+        <span>Profile</span>
+      </a>
+      <a href="#selected-work" class="work-jump-link" data-jump-target="selected-work">
+        <span class="work-jump-num">02</span>
+        <span>Selected work</span>
+      </a>
+      {% if real_posts.size > 0 %}
+      <a href="#writing" class="work-jump-link" data-jump-target="writing">
+        <span class="work-jump-num">03</span>
+        <span>Writing</span>
+      </a>
+      {% endif %}
+      <a href="#experience" class="work-jump-link" data-jump-target="experience">
+        <span class="work-jump-num">{% if real_posts.size > 0 %}04{% else %}03{% endif %}</span>
+        <span>Experience</span>
+      </a>
+      <a href="#education" class="work-jump-link" data-jump-target="education">
+        <span class="work-jump-num">{% if real_posts.size > 0 %}05{% else %}04{% endif %}</span>
+        <span>Education</span>
+      </a>
+      <a href="#capabilities" class="work-jump-link" data-jump-target="capabilities">
+        <span class="work-jump-num">{% if real_posts.size > 0 %}06{% else %}05{% endif %}</span>
+        <span>Capabilities</span>
+      </a>
+    </nav>
+  </div>
+</div>
+
 <!-- Profile / About -->
-<section class="surface-band" id="about" aria-labelledby="about-heading">
+<section class="surface-band home-section" id="about" aria-labelledby="about-heading">
   <div class="container editorial-band-grid">
     <div class="band-aside">
       <h2 id="about-heading">Profile</h2>
@@ -339,7 +373,16 @@ platforms, and high-leverage engineering teams."
         <ul
           class="capability-list{% if group.category == 'Technologies' %} capability-list--tech{% elsif group.category == 'Personal Interests' %} capability-list--prose{% endif %}">
           {% for skill in group.items %}
+          {% if group.category == 'Technologies' %}
+          {% assign skill_q = skill | url_encode %}
+          <li>
+            <a href="{{ '/search/?q=' | append: skill_q | relative_url }}" class="tech-chip" aria-label="Search site for {{ skill }}">
+              <span class="tech-chip-pill">{{ skill }}</span>
+            </a>
+          </li>
+          {% else %}
           <li>{{ skill }}</li>
+          {% endif %}
           {% endfor %}
         </ul>
       </div>
@@ -347,4 +390,3 @@ platforms, and high-leverage engineering teams."
     </div>
   </div>
 </section>
-                                                                                                                                        
