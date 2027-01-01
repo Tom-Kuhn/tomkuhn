@@ -53,8 +53,8 @@
     introduced a Partner Identity token capability bridging third-party calls into internal APIs.
   challenge: >-
     Delivering a modern Travel mobile experience at enterprise scale meant balancing native
-    mobile platform standards with cross-boundary security constraints — specifically enabling
-    external partner journeys to invoke internal APIs safely and auditably.
+    mobile platform standards with cross-boundary security constraints, enabling external
+    partner journeys to invoke internal APIs safely and auditably.
   approach: >-
     Defined the target mobile application architecture aligned to enterprise mobile strategy
     and partnered through technical influence with Enterprise Identity and external partner
@@ -83,18 +83,18 @@
     Defined and institutionalised a Travel & Lounge Services architectural governance
     framework and review board spanning 20+ teams and influencing more than 250 engineers.
   challenge: >-
-    Across dozens of autonomous enterprise teams, architectural decisions easily drift —
+    Across dozens of autonomous enterprise teams, architectural decisions easily drift,
     producing duplicated integration patterns, inconsistent reliability standards, and poor
     visibility into cross-domain technical risk for product and technology leaders.
   approach: >-
     Partnered with Product and Technology Directors, VPs, and Enterprise Architecture to
-    establish pragmatic architectural guardrails, repeatable decision standards, and a domain
+    establish practical architectural guardrails, repeatable decision standards, and a domain
     review board built on technical clarity and influence rather than heavy bureaucracy.
   tradeoffs:
     - "Guardrails vs. centralised approval bottlenecks: focused review-board gates on high-blast-radius cross-team contracts and non-reversible decisions so teams kept day-to-day autonomy."
     - "Decision traceability vs. documentation overhead: standardised concise architectural records tied to enterprise principles instead of heavyweight specification packs no engineer reads."
   outcome: >-
-    Institutionalised consistent architectural governance across 20+ teams and 250+ engineers,
+    Established consistent architectural governance across 20+ teams and 250+ engineers,
     improving cross-team alignment, decision traceability, and long-term platform coherence.
   topics:
     - Architectural Governance

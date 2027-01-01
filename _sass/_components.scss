@@ -189,7 +189,7 @@
     aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: center 20%;
-    border-radius: 1px;
+    border-radius: var(--radius-xs);
   }
 
   .portrait-caption {
@@ -486,9 +486,9 @@
 
   .company-name {
     font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2vw, 1.6875rem);
+    font-size: clamp(1.3125rem, 2vw, 1.625rem);
     font-weight: 500;
-    line-height: 1.18;
+    line-height: 1.22;
     letter-spacing: -0.015em;
     color: var(--ink-primary);
   }
@@ -756,6 +756,10 @@
   }
 
   /* ── Work / Selected Impact Case Study Dossier ── */
+  .dossier-section {
+    padding-block-start: 0;
+  }
+
   .dossier-list {
     display: flex;
     flex-direction: column;
@@ -895,7 +899,7 @@
 
   .dossier-subhead {
     font-family: var(--font-body);
-    font-size: var(--text-sm);
+    font-size: var(--text-body);
     font-weight: 600;
     color: var(--ink-primary);
     margin-block-end: var(--space-2);
@@ -1013,9 +1017,9 @@
 
   .article-title {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 4.8vw, 3.625rem);
+    font-size: var(--text-h1);
     font-weight: 400;
-    line-height: 1.1;
+    line-height: var(--leading-tight);
     letter-spacing: -0.025em;
     max-inline-size: 22ch;
     margin-block-end: var(--space-5);
@@ -1469,6 +1473,16 @@
     inline-size: 1px;
     block-size: 1px;
     overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .form-honeypot input {
+    inline-size: 1px;
+    block-size: 1px;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
   }
 
   /* ── Search Page ── */
