@@ -125,12 +125,15 @@
     color: var(--ink-secondary);
     text-decoration: none;
     white-space: nowrap;
-    transition: color var(--dur-fast) var(--ease-out);
+    border: 1px solid transparent;
+    border-radius: var(--radius-xs);
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
   .site-nav-link:hover,
   .site-nav-link:focus-visible {
-    color: var(--ink-primary);
+    background-color: var(--accent-subtle);
+    color: var(--accent);
     text-decoration: none;
   }
 
@@ -141,12 +144,19 @@
     font-weight: 600;
   }
 
+  .site-nav-link[aria-current="page"]:hover,
+  .site-nav-link.is-section-active:hover,
+  .site-nav-link[aria-current="page"]:focus-visible,
+  .site-nav-link.is-section-active:focus-visible {
+    color: var(--accent-hover);
+  }
+
   .site-nav-link[aria-current="page"]::after,
   .site-nav-link.is-section-active::after {
     content: "";
     position: absolute;
     inset-inline: 0.875rem;
-    inset-block-end: 0;
+    inset-block-end: -1px;
     block-size: 2.5px;
     background-color: var(--accent);
   }
@@ -176,7 +186,7 @@
     min-inline-size: 44px;
     min-block-size: 44px;
     padding-inline: 0.5rem;
-    color: var(--ink-primary);
+    color: var(--ink-secondary);
     text-decoration: none;
     border: 1px solid transparent;
     border-radius: var(--radius-xs);
@@ -184,21 +194,25 @@
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 500;
-    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
-  /* Uses --bg-elevated so hover is visibly distinct against --bg-surface header */
+  /* Unified hover state matching .site-nav-link across text, Search, and Theme controls */
   .header-icon-btn:hover,
   .header-icon-btn:focus-visible {
-    background-color: var(--bg-elevated);
-    border-color: var(--border-strong);
-    color: var(--ink-primary);
+    background-color: var(--accent-subtle);
+    color: var(--accent);
     text-decoration: none;
   }
 
   /* Consistent bottom-bar active indicator matching text nav links */
   .header-icon-btn[aria-current="page"] {
     color: var(--accent);
+  }
+
+  .header-icon-btn[aria-current="page"]:hover,
+  .header-icon-btn[aria-current="page"]:focus-visible {
+    color: var(--accent-hover);
   }
 
   .header-icon-btn[aria-current="page"]::after {
@@ -240,6 +254,11 @@
   .mobile-menu-trigger {
     display: inline-flex;
     border-color: var(--border-strong);
+  }
+
+  .mobile-menu-trigger:hover,
+  .mobile-menu-trigger:focus-visible {
+    border-color: var(--accent);
   }
 
   /* Compact 320px header fit while preserving 44x44px touch target */

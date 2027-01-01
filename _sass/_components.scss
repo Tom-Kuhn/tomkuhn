@@ -188,12 +188,15 @@
     color: var(--ink-muted);
   }
 
-  /* Verified Scope Ledger below hero (native <ul>) */
+  /* Verified Scope Ledger Band below hero (native <ul> inside tinted surface band) */
+  .scope-band {
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
   .scope-ledger {
     list-style: none;
-    margin: clamp(2.5rem, 5vw, 3.75rem) 0 0;
-    padding: var(--space-6) 0 0;
-    border-block-start: 1px solid var(--border-subtle);
+    margin: 0;
+    padding: 0;
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-6);

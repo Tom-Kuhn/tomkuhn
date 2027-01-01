@@ -38,7 +38,7 @@
 
 - **Wordmark:** Clean `Newsreader` `500` typographic wordmark (`Tom Kuhn`) with no decorative bar or avatar icon.
 - **Favicons & OG Card:** Unified `TK` Newsreader monogram on Obsidian `#1C1D21` with `#9CC4FF` Luminous Cobalt top accent rule (`favicon.svg`, root `/favicon.ico`, PNG icons) and synced 1200×630 `og-image.png`.
-- **Portrait (`assets/images/tk.jpeg`):** Full-colour 1:1 editorial crop inside a `--bg-surface` frame on screen; monochrome in `@media print`.
+- **Portrait (`assets/images/tk.jpeg`):** Full-colour 1:1 editorial crop inside a `--bg-surface` frame across both screen and `@media print`.
 - **Employer & University logos:** Original brand colours inside white plates (`amex_logo.png`, `bupa-logo.png`, `sussex_logo.jpg`; `.logo-plate--wide` for `Thales_Logo.svg`).
 
 ---

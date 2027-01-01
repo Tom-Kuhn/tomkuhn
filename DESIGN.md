@@ -77,7 +77,7 @@ Self-hosted SIL OFL variable WOFF2 fonts live in `assets/fonts/` (zero external 
 
 ## 4. Imagery, Schematics & Print CV
 
-- **Portrait (`assets/images/tk.jpeg`):** Full-colour 1:1 crop framed inside a clean `--bg-surface` border plate on screen; renders grayscale in `@media print` for crisp monochrome printing.
+- **Portrait (`assets/images/tk.jpeg`):** Full-colour 1:1 crop framed inside a clean `--bg-surface` border plate across both screen and print.
 - **Employer & University logos:** Preserved in original brand colours inside crisp white `.logo-plate` containers (`amex_logo.png`, `bupa-logo.png`, `sussex_logo.jpg` square; `Thales_Logo.svg` in `.logo-plate--wide` so the wide wordmark remains legible).
 - **Architectural schematics (`_includes/work-schematic.html`):** Full-width (`640×164`) adaptive SVG system boundary diagrams on `/work/` pairing with concrete NDA-safe architectural trade-offs and delivered outcomes.
 - **Print CV (`_sass/_print.scss`):** Compact 2-page A4 executive layout with `.print-only` contact letterhead, auto-expanded `<details>` role bullets, and `break-after: avoid` on company headers without trapping multi-role employers across page boundaries.
