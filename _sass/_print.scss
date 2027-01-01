@@ -1,13 +1,17 @@
 /* ==========================================================================
    Print-Optimised Executive CV Stylesheet (@media print)
-   Prints cleanly as a sharp black-on-white architectural CV on A4 / Letter.
+   Compact A4 typography & spacing so the full profile fits cleanly on 2–3 pages.
    ========================================================================== */
 
 @layer print {
   @media print {
     @page {
       size: A4 portrait;
-      margin: 14mm 15mm;
+      margin: 10mm 12mm;
+    }
+
+    html {
+      font-size: 10.5px !important;
     }
 
     :root {
@@ -22,21 +26,39 @@
       --border-subtle: #CCCCCC !important;
       --border-strong: #666666 !important;
       --border-ink:    #000000 !important;
+
+      /* Compact print type scale (pt) */
+      --text-display:  17pt;
+      --text-h1:       15pt;
+      --text-h2:       11.5pt;
+      --text-h3:       9.25pt;
+      --text-lead:     8.5pt;
+      --text-body:     8pt;
+      --text-prose:    8pt;
+      --text-sm:       7.5pt;
+      --text-xs:       7pt;
+
+      --leading-display: 1.08;
+      --leading-tight:   1.15;
+      --leading-snug:    1.25;
+      --leading-body:    1.36;
+      --leading-prose:   1.4;
     }
 
     body {
       background: #FFFFFF !important;
       color: #000000 !important;
-      font-size: 9.75pt;
-      line-height: 1.45;
+      font-size: 8pt;
+      line-height: 1.36;
     }
 
-    /* Hide screen-only chrome & interactive toggles */
+    /* Hide screen-only chrome, interactive toggles & screen-only index links */
     .skip-link,
     .site-header,
     .mobile-drawer,
     .hero-actions,
     .toggle-all-btn,
+    .band-aside-link,
     .no-print,
     .site-footer .footer-grid,
     .article-pager {
@@ -46,9 +68,9 @@
     .print-only {
       display: flex !important;
       flex-wrap: wrap;
-      gap: 4pt 14pt;
-      margin-block-start: 6pt;
-      font-size: 9pt;
+      gap: 3pt 12pt;
+      margin-block-start: 5pt;
+      font-size: 7.75pt;
       color: #1A1A1A;
     }
 
@@ -60,64 +82,189 @@
     .surface-band,
     .surface-band--tinted {
       background: #FFFFFF !important;
-      padding-block: 12pt;
+      padding-block: 7pt;
+      border-block-start: 0.5pt solid #D4D9D5;
     }
 
     .hero-storefront {
-      padding-block: 0 10pt;
+      padding-block: 0 7pt;
     }
 
     .hero-grid {
-      grid-template-columns: 1fr 96pt;
-      gap: 14pt;
+      grid-template-columns: 1fr 72pt;
+      gap: 10pt;
+      align-items: start;
     }
 
     .hero-headline {
-      font-size: 22pt;
-      margin-block-end: 6pt;
+      max-inline-size: none;
+      font-size: 16.5pt;
+      margin-block-end: 4pt;
     }
 
     .hero-lead {
-      font-size: 10pt;
-      margin-block-end: 6pt;
+      font-size: 8.5pt;
+      line-height: 1.38;
+      margin-block-end: 4pt;
     }
 
     .portrait-plate {
-      max-inline-size: 92pt;
+      max-inline-size: 70pt;
     }
 
     .portrait-frame {
-      padding: 2pt;
+      padding: 1.5pt;
     }
 
     .portrait-img {
       filter: grayscale(100%) contrast(1.06);
     }
 
+    .portrait-caption {
+      font-size: 6.5pt;
+      line-height: 1.25;
+      margin-block-start: 2pt;
+    }
+
     .scope-ledger {
-      margin-block-start: 10pt;
-      padding-block-start: 8pt;
+      margin-block-start: 7pt;
+      padding-block-start: 6pt;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12pt;
+      gap: 10pt;
     }
 
     .scope-value {
-      font-size: 13.5pt;
+      font-size: 10.5pt;
+      margin-block-end: 1.5pt;
+    }
+
+    .scope-label {
+      font-size: 7.25pt;
+      line-height: 1.3;
     }
 
     .editorial-band-grid {
-      grid-template-columns: 112pt 1fr;
-      gap: 14pt;
+      grid-template-columns: 92pt 1fr;
+      gap: 10pt;
     }
 
     .band-aside {
       position: static;
     }
 
-    /* Never keep entire multi-role .career-company glued together across A4 pages */
+    .band-aside h2 {
+      margin-block-end: 3pt;
+    }
+
+    .band-aside-copy {
+      font-size: 7.25pt;
+      line-height: 1.32;
+    }
+
+    .bio-prose {
+      gap: 4pt;
+    }
+
+    .bio-prose p {
+      font-size: 8pt;
+      line-height: 1.38;
+    }
+
+    .bio-links {
+      margin-block-start: 4pt;
+      gap: 2pt 12pt;
+      font-size: 7.25pt;
+    }
+
+    .bio-links a {
+      min-block-size: 0;
+      padding-block: 0;
+    }
+
+    .index-row {
+      padding-block: 4.5pt;
+      gap: 2pt 10pt;
+      grid-template-columns: 74pt 1fr;
+    }
+
+    .index-meta {
+      font-size: 6.75pt;
+      line-height: 1.3;
+      padding-block-start: 1pt;
+    }
+
+    .index-title {
+      font-size: 9pt;
+    }
+
+    .index-title a {
+      min-block-size: 0;
+      padding-block: 0;
+    }
+
+    .index-excerpt {
+      font-size: 7.5pt;
+      line-height: 1.34;
+      margin-block-start: 1.5pt;
+    }
+
+    .career-list {
+      gap: 9pt;
+    }
+
+    .career-company {
+      padding-block-end: 7pt;
+    }
+
     .company-head {
+      gap: 8pt;
+      margin-block-end: 4pt;
       break-after: avoid;
       page-break-after: avoid;
+    }
+
+    .logo-plate {
+      inline-size: 26pt;
+      block-size: 26pt;
+      padding: 2.5pt;
+    }
+
+    .logo-plate--wide {
+      inline-size: 54pt;
+      block-size: 22pt;
+      padding: 2.5pt 4pt;
+    }
+
+    .company-name {
+      font-size: 10pt;
+    }
+
+    .company-period {
+      font-size: 7.25pt;
+    }
+
+    .company-summary {
+      gap: 3.5pt;
+      margin-block-end: 5pt;
+    }
+
+    .company-summary p {
+      font-size: 7.75pt;
+      line-height: 1.36;
+    }
+
+    .role-summary {
+      padding-block: 3.5pt;
+      min-block-size: 0;
+      gap: 8pt;
+    }
+
+    .role-title {
+      font-size: 8.5pt;
+    }
+
+    .role-dates {
+      font-size: 7pt;
     }
 
     .role-disclosure,
@@ -138,23 +285,81 @@
     }
 
     .role-bullets {
-      padding-inline-start: 0.5rem;
+      padding: 0 0 4.5pt 8pt;
+      gap: 2pt;
+    }
+
+    .role-bullets li {
+      padding-inline-start: 8pt;
+      font-size: 7.75pt;
+      line-height: 1.34;
+    }
+
+    .role-bullets li::before {
+      inset-block-start: 0.6em;
+      inline-size: 4pt;
+    }
+
+    .education-row {
+      padding-block: 3pt;
+      gap: 8pt;
+    }
+
+    .education-institution {
+      font-size: 9pt;
+    }
+
+    .education-degree,
+    .education-dates {
+      font-size: 7.5pt;
+    }
+
+    .capabilities-grid {
+      gap: 7pt 14pt;
+    }
+
+    .capability-group h3 {
+      font-size: 8pt;
+      margin-block-end: 3pt;
+    }
+
+    .capability-list {
+      gap: 1.5pt;
+    }
+
+    .capability-list li {
+      font-size: 7.5pt;
+      line-height: 1.3;
+    }
+
+    .capability-list--prose {
+      gap: 2pt 10pt;
+    }
+
+    .capability-list--tech {
+      gap: 2.5pt;
+    }
+
+    .capability-list--tech li {
+      padding: 1.5pt 4.5pt;
+      font-size: 6.75pt;
     }
 
     .site-footer {
       background: transparent !important;
-      border-block-start: 1px solid #000000;
-      padding-block: 8pt 0;
+      border-block-start: 0.75pt solid #000000;
+      padding-block: 5pt 0;
     }
 
     .footer-bottom {
       padding-block-start: 0;
+      font-size: 6.75pt;
     }
 
     a[href^="http"]::after {
       content: " (" attr(href) ")";
       font-family: var(--font-mono);
-      font-size: 8pt;
+      font-size: 6.5pt;
       color: #333333;
     }
 
