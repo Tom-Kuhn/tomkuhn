@@ -1,43 +1,45 @@
 /* ==========================================================================
    Formal Precision — Design Tokens & WCAG 2.2 AAA Light/Dark Theme Mapping
+   Palette: Architectural Cobalt + Obsidian (#1C1D21)
    Default polarity: Light. Dark theme activates via explicit toggle.
-   Every text/ground combination is verified >= 7.6:1 (WCAG 2.2 AAA).
-   Interactive boundaries and focus indicators are verified >= 4.9:1.
+   Every text/ground combination is verified >= 7.65:1 (WCAG 2.2 AAA).
+   Interactive boundaries and focus indicators are verified >= 4.98:1.
    ========================================================================== */
 
 @layer tokens {
   :root {
     color-scheme: light;
 
-    /* ── Light Theme (Default) ── */
-    --bg-canvas:     #FAFBF9;
-    --bg-surface:    #F1F3EF;
+    /* ── Light Theme (Default — Cool Alabaster + Obsidian Ink) ── */
+    --bg-canvas:     #F8F9FB;
+    --bg-surface:    #EFF2F6;
     --bg-elevated:   #FFFFFF;
 
-    --ink-primary:   #111312;
-    --ink-secondary: #353D39;
-    --ink-muted:     #444E49;
+    /* Obsidian #1C1D21: 15.98:1 on canvas, 15.00:1 on surface */
+    --ink-primary:   #1C1D21;
+    --ink-secondary: #383C47;
+    --ink-muted:     #474C59;
 
-    /* Signal Pine: 8.25:1 on canvas, 7.67:1 on surface, 7.64:1 on accent-subtle */
-    --accent:        #03573B;
-    --accent-hover:  #023D29;
-    --accent-subtle: #E4F3EC;
+    /* Architectural Cobalt: 9.24:1 on canvas, 8.67:1 on surface, 8.33:1 on accent-subtle */
+    --accent:        #134287;
+    --accent-hover:  #0D2F63;
+    --accent-subtle: #E6EEF9;
     --accent-ink:    #FFFFFF;
 
-    --border-subtle: #D4D9D5;
-    --border-strong: #59635D;
-    --border-ink:    #111312;
+    --border-subtle: #D4DAE3;
+    --border-strong: #5A6170;
+    --border-ink:    #1C1D21;
 
-    --error:         #8C161D;
-    --error-bg:      #FBF0F1;
-    --focus-ring:    #03573B;
+    --error:         #8E1722;
+    --error-bg:      #FBF0F2;
+    --focus-ring:    #134287;
 
-    /* Syntax tokens (WCAG AAA on --bg-surface #F1F3EF) */
-    --code-keyword:  #03573B;
-    --code-string:   #6B2D0F;
-    --code-comment:  #444E49;
-    --code-number:   #1B437A;
-    --code-type:     #582266;
+    /* Syntax tokens (WCAG AAA >= 7.65:1 on --bg-surface #EFF2F6) */
+    --code-keyword:  #134287;
+    --code-string:   #6E2D12;
+    --code-comment:  #474C59;
+    --code-number:   #0B4D5C;
+    --code-type:     #55256E;
 
     /* ── Typography (Strictly separated voices) ── */
     --font-display: "Newsreader", Georgia, "Times New Roman", serif;
@@ -87,37 +89,38 @@
     --dur-med:  240ms;
   }
 
-  /* Explicit Dark Theme (toggled via <meta name="color-scheme" content="dark">) */
+  /* Explicit Dark Theme (Obsidian #1C1D21 canvas, toggled via <meta name="color-scheme" content="dark">) */
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
 
-    --bg-canvas:     #0D100F;
-    --bg-surface:    #151B18;
-    --bg-elevated:   #1C2420;
+    --bg-canvas:     #1C1D21;
+    --bg-surface:    #23252B;
+    --bg-elevated:   #2A2D35;
 
-    --ink-primary:   #F5F7F5;
-    --ink-secondary: #CCD6D1;
-    --ink-muted:     #AEBCB5;
+    --ink-primary:   #F4F6FA;
+    --ink-secondary: #D0D6E2;
+    --ink-muted:     #B3BCCA;
 
-    /* Luminous Mineral Pine: 11.53:1 on canvas, 10.53:1 on surface, 9.57:1 on elevated */
-    --accent:        #7ADBB9;
-    --accent-hover:  #A1EBD1;
-    --accent-subtle: #142B23;
-    --accent-ink:    #0A1410;
+    /* Luminous Cobalt: 9.42:1 on canvas, 8.57:1 on surface, 7.71:1 on elevated, 7.75:1 on subtle */
+    --accent:        #9CC4FF;
+    --accent-hover:  #BDDAFF;
+    --accent-subtle: #1E2D45;
+    --accent-ink:    #101622;
 
-    --border-subtle: #28332E;
-    --border-strong: #84948C;
-    --border-ink:    #E6ECE8;
+    --border-subtle: #323640;
+    --border-strong: #939CAD;
+    --border-ink:    #E6EAF2;
 
-    --error:         #FF9DA3;
-    --error-bg:      #2B1416;
-    --focus-ring:    #7ADBB9;
+    --error:         #FFA3AB;
+    --error-bg:      #331A1F;
+    --focus-ring:    #9CC4FF;
 
-    --code-keyword:  #7ADBB9;
-    --code-string:   #F2C58F;
-    --code-comment:  #AEBCB5;
-    --code-number:   #9BC8FF;
-    --code-type:     #DDB4F6;
+    /* Syntax tokens (WCAG AAA >= 8.00:1 on --bg-surface #23252B) */
+    --code-keyword:  #9CC4FF;
+    --code-string:   #F2C994;
+    --code-comment:  #B3BCCA;
+    --code-number:   #85DCDA;
+    --code-type:     #D9B6F8;
   }
 
   /* Forced Colors Mode (Windows High Contrast) */

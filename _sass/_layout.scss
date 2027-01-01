@@ -134,7 +134,7 @@
     text-decoration: none;
   }
 
-  /* Active route or active section: Signal Pine ink + structural underline bar */
+  /* Active route or active section: Architectural Cobalt ink + structural underline bar */
   .site-nav-link[aria-current="page"],
   .site-nav-link.is-section-active {
     color: var(--accent);
@@ -280,7 +280,7 @@
   }
 
   .mobile-drawer::backdrop {
-    background-color: rgba(13, 16, 15, 0.65);
+    background-color: rgba(28, 29, 33, 0.65);
   }
 
   .mobile-drawer-panel {

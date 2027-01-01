@@ -19,13 +19,13 @@
       --bg-canvas:     #FFFFFF !important;
       --bg-surface:    #FFFFFF !important;
       --bg-elevated:   #FFFFFF !important;
-      --ink-primary:   #000000 !important;
-      --ink-secondary: #1A1A1A !important;
-      --ink-muted:     #333333 !important;
-      --accent:        #03573B !important;
-      --border-subtle: #CCCCCC !important;
-      --border-strong: #666666 !important;
-      --border-ink:    #000000 !important;
+      --ink-primary:   #1C1D21 !important;
+      --ink-secondary: #2B2E36 !important;
+      --ink-muted:     #474C59 !important;
+      --accent:        #134287 !important;
+      --border-subtle: #D4DAE3 !important;
+      --border-strong: #5A6170 !important;
+      --border-ink:    #1C1D21 !important;
 
       /* Compact print type scale (pt) */
       --text-display:  17pt;
@@ -83,7 +83,7 @@
     .surface-band--tinted {
       background: #FFFFFF !important;
       padding-block: 7pt;
-      border-block-start: 0.5pt solid #D4D9D5;
+      border-block-start: 0.5pt solid #D4DAE3;
     }
 
     .hero-storefront {
@@ -347,7 +347,7 @@
 
     .site-footer {
       background: transparent !important;
-      border-block-start: 0.75pt solid #000000;
+      border-block-start: 0.75pt solid #1C1D21;
       padding-block: 5pt 0;
     }
 

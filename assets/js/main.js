@@ -30,7 +30,7 @@
       colorSchemeMeta.content = scheme;
     }
     if (themeColorMeta) {
-      themeColorMeta.content = scheme === "dark" ? "#0D100F" : "#FAFBF9";
+      themeColorMeta.content = scheme === "dark" ? "#1C1D21" : "#F8F9FB";
     }
     if (themeToggle) {
       themeToggle.setAttribute("aria-pressed", String(scheme === "dark"));

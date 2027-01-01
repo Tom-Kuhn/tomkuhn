@@ -209,10 +209,12 @@
   .scope-cell {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 0.35rem;
   }
 
   .scope-value {
+    inline-size: 100%;
     font-family: var(--font-body);
     font-size: clamp(1.5rem, 2.4vw, 2rem);
     font-weight: 600;
@@ -223,10 +225,11 @@
   }
 
   .scope-label {
+    inline-size: 100%;
     font-size: var(--text-sm);
     line-height: 1.55;
     color: var(--ink-secondary);
-    max-inline-size: 30ch;
+    text-wrap: pretty;
   }
 
   /* ── Editorial Bio Band ── */
@@ -369,7 +372,7 @@
     gap: var(--space-1) var(--space-4);
   }
 
-  /* Interactive topic tags: JetBrains Mono + clear Signal Pine link affordance + 44px target */
+  /* Interactive topic tags: JetBrains Mono + clear Architectural Cobalt link affordance + 44px target */
   .topic-link {
     display: inline-flex;
     align-items: center;

@@ -36,7 +36,7 @@ Over 20 years of progression from regulated embedded communications engineering 
 ## Brand Commitments
 
 - **Name & domain:** Tom Kuhn (`tomkuhn.co.uk`, `tom@tomkuhn.co.uk`).
-- **Identity world:** *Formal Precision* — light-first architectural editorial (with explicit dark mode toggle), alternating stone-white and mineral surface bands, Signal Pine (`#03573B` / `#7ADBB9`) accent, and strict three-voice typography (`Newsreader` display serif, `Public Sans` body/UI, `JetBrains Mono` code/tags).
+- **Identity world:** *Formal Precision* — light-first architectural editorial (with explicit Obsidian `#1C1D21` dark mode toggle), alternating cool alabaster and slate surface bands, Obsidian `#1C1D21` primary ink, Architectural Cobalt (`#134287` / `#9CC4FF`) accent, and strict three-voice typography (`Newsreader` display serif, `Public Sans` body/UI, `JetBrains Mono` code/tags).
 - **Voice:** First person ("I"), concise, active, grounded, free of CV buzzwords and invented claims.
 - **Imagery:** Full-colour portrait (`assets/images/tk.jpeg`) cleanly framed on screen (grayscale in `@media print`). Original brand colours preserved on employer and university logos (`amex_logo.png`, `bupa-logo.png`, `Thales_Logo.svg`, `sussex_logo.jpg`) inside white plates.
 
@@ -50,5 +50,5 @@ Over 20 years of progression from regulated embedded communications engineering 
 ## Accessibility & Inclusion
 
 - **Target standard:** WCAG 2.2 Level AAA across every page in both Light and Dark themes.
-- **Contrast:** ≥ 7.6:1 for all text/ground pairs (including Signal Pine on subtle surface washes), ≥ 4.9:1 for interactive borders and focus rings, ≥ 3:1 (using `currentColor`) for link underlines.
+- **Contrast:** ≥ 7.65:1 for all text/ground pairs (including Architectural Cobalt / Luminous Cobalt on subtle surface washes), ≥ 4.98:1 for interactive borders and focus rings, ≥ 3:1 (using `currentColor`) for link underlines.
 - **Interaction:** ≥ 44×44px target sizes (SC 2.5.5), 320px reflow without horizontal overflow (SC 1.4.10), `<= 65ch` prose measure & `>= 1.55` line-height (SC 1.4.8), explicit new-tab cues (SC 3.2.5), progressive form validation with error summary, Forced Colors Mode, and `prefers-reduced-motion` / `prefers-reduced-transparency` compliance.

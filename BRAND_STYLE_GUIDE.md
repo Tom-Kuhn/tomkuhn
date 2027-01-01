@@ -13,14 +13,14 @@
 | Tagline | Staff Engineer & Systems Architect |
 | Domain | `https://tomkuhn.co.uk` |
 | Brand Values | Technical precision, architectural authority, quiet clarity, craftsmanship, accessibility |
-| Visual World | **Formal Precision** — light-first architectural editorial with Signal Pine (`#03573B` / `#7ADBB9`) and explicit dark mode |
+| Visual World | **Formal Precision** — light-first architectural editorial anchored by Obsidian (`#1C1D21`) and Architectural Cobalt (`#134287` / `#9CC4FF`) with explicit dark mode |
 
 ---
 
 ## 2. Colour Tokens (WCAG 2.2 AAA Verified)
 
-- **Light (Default):** Canvas `#FAFBF9`, Surface `#F1F3EF`, Elevated `#FFFFFF`, Primary Ink `#111312` (17.97:1), Secondary Ink `#353D39` (10.77:1), Muted Ink `#444E49` (8.32:1), **Signal Pine** `#03573B` (8.25:1 on canvas, 7.67:1 on surface, 7.64:1 on `#E4F3EC`), Hover `#023D29` (11.73:1), Strong Border `#59635D` (6.01:1), Error `#8C161D` (9.00:1).
-- **Dark (Toggle):** Canvas `#0D100F`, Surface `#151B18`, Elevated `#1C2420`, Primary Ink `#F5F7F5` (17.76:1), Secondary Ink `#CCD6D1` (12.85:1), Muted Ink `#AEBCB5` (9.71:1), **Mineral Pine** `#7ADBB9` (11.53:1), Hover `#A1EBD1` (13.95:1), Subtle `#142B23`, Strong Border `#84948C` (6.01:1), Error `#FF9DA3` (9.66:1).
+- **Light (Default):** Canvas `#F8F9FB`, Surface `#EFF2F6`, Elevated `#FFFFFF`, Primary Ink **Obsidian** `#1C1D21` (15.98:1), Secondary Ink `#383C47` (10.46:1), Muted Ink `#474C59` (8.15:1), **Architectural Cobalt** `#134287` (9.24:1 on canvas, 8.67:1 on surface, 8.33:1 on `#E6EEF9`), Hover `#0D2F63` (12.43:1), Strong Border `#5A6170` (5.90:1), Error `#8E1722` (8.68:1).
+- **Dark (Toggle):** Canvas **Obsidian** `#1C1D21`, Surface `#23252B`, Elevated `#2A2D35`, Primary Ink `#F4F6FA` (15.56:1), Secondary Ink `#D0D6E2` (11.55:1), Muted Ink `#B3BCCA` (8.79:1), **Luminous Cobalt** `#9CC4FF` (9.42:1 on canvas, 8.57:1 on surface, 7.71:1 on elevated), Hover `#BDDAFF` (11.74:1), Subtle `#1E2D45`, Strong Border `#939CAD` (6.09:1), Error `#FFA3AB` (8.88:1).
 - **Rules:** Never convey links or states by colour alone; never place interactive controls on invisible hover backgrounds; keep gradients, drop shadows, and neon accents out of the palette.
 
 ---
@@ -37,7 +37,7 @@
 ## 4. Wordmark, Favicons, Portrait & Third-Party Logos
 
 - **Wordmark:** Clean `Newsreader` `500` typographic wordmark (`Tom Kuhn`) with no decorative bar or avatar icon.
-- **Favicons & OG Card:** Unified `TK` Newsreader monogram on `#0D100F` with `#03573B` top accent rule (`favicon.svg`, root `/favicon.ico`, PNG icons) and synced 1200×630 `og-image.png`.
+- **Favicons & OG Card:** Unified `TK` Newsreader monogram on Obsidian `#1C1D21` with `#9CC4FF` Luminous Cobalt top accent rule (`favicon.svg`, root `/favicon.ico`, PNG icons) and synced 1200×630 `og-image.png`.
 - **Portrait (`assets/images/tk.jpeg`):** Full-colour 1:1 editorial crop inside a `--bg-surface` frame on screen; monochrome in `@media print`.
 - **Employer & University logos:** Original brand colours inside white plates (`amex_logo.png`, `bupa-logo.png`, `sussex_logo.jpg`; `.logo-plate--wide` for `Thales_Logo.svg`).
 
